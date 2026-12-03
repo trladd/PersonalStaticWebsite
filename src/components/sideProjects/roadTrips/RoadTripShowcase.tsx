@@ -261,7 +261,7 @@ function RoadTripShowcase({
     try {
       setIsExportingImage(true);
       const dataUrl = await toPng(mapShellRef.current, {
-        cacheBust: true,
+        includeQueryParams: true,
         pixelRatio: Math.max(window.devicePixelRatio || 1, 2.5),
         backgroundColor: "#f7f2ea",
       });
@@ -451,6 +451,7 @@ function RoadTripShowcase({
         >
           <MapResizerAndViewport trips={visibleTrips} />
           <TileLayer
+            key={mapTileConfig.style}
             {...({
               attribution: mapTileConfig.attribution,
               crossOrigin: "anonymous",

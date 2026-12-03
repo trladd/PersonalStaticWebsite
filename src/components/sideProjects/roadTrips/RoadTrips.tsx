@@ -13,7 +13,7 @@ import {
 import {
   getCategoryDefaultLineColor,
   getRoadTripMapTileConfig,
-  ROAD_TRIP_MAP_STYLE_OPTIONS,
+  AVAILABLE_ROAD_TRIP_MAP_STYLE_OPTIONS,
   RoadTripAppearanceSettings,
   resolveTripLineColor,
 } from "./appearance";
@@ -1285,6 +1285,7 @@ function RoadTrips({ navWrapperRef: _navWrapperRef }: RoadTripsProps) {
                   <DraftMapViewport draftTrip={draftTrip} />
                   <DraftMapClickHandler onAddWaypoint={handleAddWaypoint} />
                   <TileLayer
+                    key={mapTileConfig.style}
                     {...({
                       attribution: mapTileConfig.attribution,
                       url: mapTileConfig.url,
@@ -1743,7 +1744,7 @@ function RoadTrips({ navWrapperRef: _navWrapperRef }: RoadTripsProps) {
                 <span className="roadTrips__fieldLabel">Map style</span>
                 <select
                   className="browser-default"
-                  value={appearanceSettings.mapStyle}
+                  value={mapTileConfig.style}
                   onChange={(event) =>
                     updateAppearanceSettings((current) => ({
                       ...current,
@@ -1752,7 +1753,7 @@ function RoadTrips({ navWrapperRef: _navWrapperRef }: RoadTripsProps) {
                     }))
                   }
                 >
-                  {ROAD_TRIP_MAP_STYLE_OPTIONS.map((option) => (
+                  {AVAILABLE_ROAD_TRIP_MAP_STYLE_OPTIONS.map((option) => (
                     <option key={option.value} value={option.value}>
                       {option.label}
                     </option>

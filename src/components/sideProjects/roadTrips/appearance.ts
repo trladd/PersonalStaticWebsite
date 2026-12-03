@@ -14,6 +14,7 @@ export interface RoadTripAppearanceSettings {
 }
 
 export interface RoadTripMapTileConfig {
+  style: RoadTripMapStyle;
   attribution: string;
   url: string;
 }
@@ -46,37 +47,34 @@ export const ROAD_TRIP_MAP_STYLE_OPTIONS: {
   { label: "OpenStreetMap", value: "osm" },
 ];
 
+const cartoBasemapsKey = process.env.REACT_APP_CARTO_BASEMAPS_KEY?.trim();
+const openStreetMapAttribution =
+  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+const cartoTilePaths = {
+  light: "light_all",
+  voyager: "rastertiles/voyager",
+  dark: "dark_all",
+};
+
+export const AVAILABLE_ROAD_TRIP_MAP_STYLE_OPTIONS = cartoBasemapsKey
+  ? ROAD_TRIP_MAP_STYLE_OPTIONS
+  : ROAD_TRIP_MAP_STYLE_OPTIONS.filter(({ value }) => value === "osm");
+
 export function getRoadTripMapTileConfig(
   mapStyle: RoadTripMapStyle
 ): RoadTripMapTileConfig {
-  if (mapStyle === "voyager") {
+  if (!cartoBasemapsKey || mapStyle === "osm") {
     return {
-      attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; CARTO',
-      url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
-    };
-  }
-
-  if (mapStyle === "dark") {
-    return {
-      attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; CARTO',
-      url: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
-    };
-  }
-
-  if (mapStyle === "osm") {
-    return {
-      attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-      url: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+      style: "osm",
+      attribution: openStreetMapAttribution,
+      url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
     };
   }
 
   return {
-    attribution:
-      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; CARTO',
-    url: "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+    style: mapStyle,
+    attribution: `${openStreetMapAttribution} &copy; CARTO`,
+    url: `https://basemaps.cartocdn.com/${cartoTilePaths[mapStyle]}/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(cartoBasemapsKey)}`,
   };
 }
 
