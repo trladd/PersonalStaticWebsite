@@ -305,6 +305,16 @@ function ModalShell({
 
 function RoadTrips({ navWrapperRef: _navWrapperRef }: RoadTripsProps) {
   const [currentView, setCurrentView] = useState<RoadTripsView>("atlas");
+  const [hasPausedDraft, setHasPausedDraft] = useState(false);
+  const viewHeadingRef = useRef<HTMLHeadingElement>(null);
+  const previousViewRef = useRef(currentView);
+
+  useEffect(() => {
+    if (previousViewRef.current !== currentView) {
+      previousViewRef.current = currentView;
+      viewHeadingRef.current?.focus();
+    }
+  }, [currentView]);
   const [appearanceSettings, setAppearanceSettings] =
     useState<RoadTripAppearanceSettings>(() => loadAppearanceSettings());
   const [savedTrips, setSavedTrips] = useState<RoadTrip[]>(() =>
@@ -486,10 +496,11 @@ function RoadTrips({ navWrapperRef: _navWrapperRef }: RoadTripsProps) {
     }));
   };
 
-  const handleStartNewDraft = () => {
-    setDraftTrip(createEmptyDraft(homeBase));
+  const resetEditor = (trip = createEmptyDraft(homeBase)) => {
+    setDraftTrip(trip);
     setEditingWaypointIndex(null);
     setWaypointEditor(null);
+    setAddressQuery("");
     setAddressResults([]);
   };
 
@@ -922,7 +933,9 @@ function RoadTrips({ navWrapperRef: _navWrapperRef }: RoadTripsProps) {
       : [...savedTrips, nextTrip];
 
     applySavedTrips(nextTrips);
-    setDraftTrip(createEmptyDraft(homeBase));
+    resetEditor();
+    setHasPausedDraft(false);
+    setCurrentView("atlas");
     M.toast({
       html: isEditingExistingTrip
         ? "Trip updated in local storage."
@@ -987,10 +1000,17 @@ function RoadTrips({ navWrapperRef: _navWrapperRef }: RoadTripsProps) {
   };
 
   const handleLoadTrip = (trip: RoadTrip) => {
-    setDraftTrip(cloneTrip(trip));
+    if (
+      hasPausedDraft &&
+      !window.confirm("Replace your current draft with this saved trip?")
+    ) {
+      return;
+    }
+
+    resetEditor(cloneTrip(trip));
+    setHasPausedDraft(false);
     setIsTripLibraryOpen(false);
     setCurrentView("manage");
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleDeleteTrip = (tripId: string) => {
@@ -1006,7 +1026,8 @@ function RoadTrips({ navWrapperRef: _navWrapperRef }: RoadTripsProps) {
     const nextTrips = savedTrips.filter((trip) => trip.id !== tripId);
     applySavedTrips(nextTrips);
     if (draftTrip.id === tripId) {
-      setDraftTrip(createEmptyDraft(homeBase));
+      resetEditor();
+      setHasPausedDraft(false);
     }
     M.toast({ html: "Trip removed from local storage.", displayLength: 2200 });
   };
@@ -1024,104 +1045,136 @@ function RoadTrips({ navWrapperRef: _navWrapperRef }: RoadTripsProps) {
   );
 
   return (
-    <div className="roadTrips">
-      <section className="roadTrips__topNav card-panel">
-        <div
-          className="roadTrips__tabBar"
-          role="tablist"
-          aria-label="Road trip views"
-        >
-          <button
-            type="button"
-            className={`roadTrips__tabButton${currentView === "atlas" ? " roadTrips__tabButton--active" : ""}`}
-            aria-pressed={currentView === "atlas"}
-            onClick={() => setCurrentView("atlas")}
-          >
-            Atlas
-          </button>
-          <button
-            type="button"
-            className={`roadTrips__tabButton${currentView === "manage" ? " roadTrips__tabButton--active" : ""}`}
-            aria-pressed={currentView === "manage"}
-            onClick={() => setCurrentView("manage")}
-          >
-            Make / Edit Trips
-          </button>
-        </div>
-        <p className="roadTrips__sectionCopy roadTrips__topNavCopy">
-          Local trips stay in this browser, while the homepage snapshot remains
-          driven by shipped data.
-        </p>
-      </section>
-
+    <div className="roadTrips roadTrips--workspace">
       {currentView === "atlas" ? (
-        <RoadTripShowcase
-          title="Your Saved Road Trip Atlas"
-          intro="Everything saved in this browser renders here with cumulative miles, trip counts, state completion, and exact routes cached locally so repeat visits load faster."
-          trips={savedTrips}
-          appearanceSettings={appearanceSettings}
-          headerActions={settingsButton}
-          showImageExport
-          showHint={false}
-        />
-      ) : (
         <>
-          <section className="roadTrips__hero card-panel">
-            <div className="roadTrips__sectionHeader">
-              <div>
-                <p className="roadTrips__eyebrow">Side Project Builder</p>
-                <h1 className="roadTrips__title">Build or Edit a Trip</h1>
-                <p className="roadTrips__intro">
-                  Click the map to add stops, drag waypoint markers to refine
-                  the route, search for addresses when you know the place name,
-                  and share a trip link that saves into someone else's atlas.
-                </p>
-              </div>
-              <div className="roadTrips__heroActions">
-                {settingsButton}
+          <header className="roadTrips__workspaceHeader">
+            <h1
+              className="roadTrips__workspaceTitle"
+              ref={viewHeadingRef}
+              tabIndex={-1}
+            >
+              Trip Atlas
+            </h1>
+            <div className="roadTrips__workspaceActions">
+              {settingsButton}
+              {savedTrips.length > 0 ? (
                 <button
                   type="button"
                   className="btn-flat"
-                  disabled={savedTrips.length === 0}
                   onClick={() => setIsTripLibraryOpen(true)}
                 >
-                  Load trip
+                  Manage trips
                 </button>
+              ) : null}
+              {hasPausedDraft ? (
                 <button
                   type="button"
                   className="btn-flat"
-                  onClick={handleStartNewDraft}
+                  onClick={() => {
+                    setHasPausedDraft(false);
+                    setCurrentView("manage");
+                  }}
                 >
-                  New draft
+                  Resume draft
                 </button>
-              </div>
+              ) : null}
+              <button
+                type="button"
+                className="btn roadTrips__primaryAction"
+                onClick={() => {
+                  if (
+                    hasPausedDraft &&
+                    !window.confirm(
+                      "Discard the current draft and start a new trip?",
+                    )
+                  ) {
+                    return;
+                  }
+                  resetEditor();
+                  setHasPausedDraft(false);
+                  setCurrentView("manage");
+                }}
+              >
+                Add trip
+              </button>
             </div>
-          </section>
+          </header>
+          <RoadTripShowcase
+            title="Trip Atlas"
+            intro=""
+            trips={savedTrips}
+            appearanceSettings={appearanceSettings}
+            className="roadTrips--atlas"
+            compactSummary
+            mapFirst
+            showHeader={false}
+            showImageExport
+            showHint={false}
+          />
+        </>
+      ) : (
+        <>
+          <header className="roadTrips__workspaceHeader">
+            <div>
+              <button
+                type="button"
+                className="roadTrips__backButton"
+                onClick={() => {
+                  setHasPausedDraft(true);
+                  setCurrentView("atlas");
+                }}
+              >
+                <span aria-hidden="true">←</span> Trip Atlas
+              </button>
+              <h1
+                className="roadTrips__workspaceTitle"
+                ref={viewHeadingRef}
+                tabIndex={-1}
+              >
+                {isEditingExistingTrip ? "Edit trip" : "Add trip"}
+              </h1>
+            </div>
+            <div className="roadTrips__workspaceActions">
+              <span
+                className="roadTrips__buttonTooltipWrapper"
+                title={isShareDisabled ? shareDisabledReason : undefined}
+              >
+                <button
+                  type="button"
+                  className="btn-flat roadTrips__shareButton"
+                  onClick={() => {
+                    void handleShareTrip();
+                  }}
+                  disabled={isShareDisabled}
+                >
+                  <i className="material-icons tiny">ios_share</i>
+                  Share trip
+                </button>
+              </span>
+              <span
+                className="roadTrips__buttonTooltipWrapper"
+                title={isSaveDisabled ? saveDisabledReason : undefined}
+              >
+                <button
+                  type="button"
+                  className="btn roadTrips__primaryAction"
+                  onClick={handleSaveTrip}
+                  disabled={isSaveDisabled}
+                  aria-label={
+                    isSaveDisabled
+                      ? `${isEditingExistingTrip ? "Save changes" : "Save trip"} unavailable: ${saveDisabledReason}`
+                      : undefined
+                  }
+                >
+                  {isEditingExistingTrip ? "Save changes" : "Save trip"}
+                </button>
+              </span>
+            </div>
+          </header>
 
-          <section className="roadTrips__manageLayout">
-            <article className="roadTrips__editorCard card-panel">
-              <div className="roadTrips__sectionHeader">
-                <div>
-                  <h2 className="roadTrips__sectionTitle">Trip Details</h2>
-                  <p className="roadTrips__sectionCopy">
-                    Save only waypoint data, then let the atlas calculate exact
-                    road geometry when it is viewed.
-                  </p>
-                </div>
-                <div className="roadTrips__tripPills">
-                  {isEditingExistingTrip ? (
-                    <span className="roadTrips__tripPill roadTrips__tripPill--taken">
-                      Editing saved trip
-                    </span>
-                  ) : null}
-                  {draftTrip.isShared ? (
-                    <span className="roadTrips__tripPill roadTrips__tripPill--shared">
-                      Shared trip
-                    </span>
-                  ) : null}
-                </div>
-              </div>
-
+          <section className="roadTrips__editor">
+            <div className="roadTrips__editorDetails">
               <div className="roadTrips__editorFields">
                 <label className="roadTrips__field">
                   <span className="roadTrips__fieldLabel">Trip name</span>
@@ -1135,21 +1188,6 @@ function RoadTrips({ navWrapperRef: _navWrapperRef }: RoadTripsProps) {
                       }))
                     }
                     placeholder="Western Expedition 2018"
-                  />
-                </label>
-
-                <label className="roadTrips__field">
-                  <span className="roadTrips__fieldLabel">Date or label</span>
-                  <input
-                    type="text"
-                    value={draftTrip.dateLabel ?? ""}
-                    onChange={(event) =>
-                      updateDraftTrip((current) => ({
-                        ...current,
-                        dateLabel: event.target.value,
-                      }))
-                    }
-                    placeholder="Summer 2018"
                   />
                 </label>
 
@@ -1180,178 +1218,163 @@ function RoadTrips({ navWrapperRef: _navWrapperRef }: RoadTripsProps) {
                     <option value="wishlist">Trip Wishlist</option>
                   </select>
                 </label>
-
-                <label className="roadTrips__field">
-                  <span className="roadTrips__fieldLabel">Line color</span>
-                  <input
-                    type="color"
-                    value={draftLineColor}
-                    onChange={(event) =>
-                      updateDraftTrip((current) => ({
-                        ...current,
-                        lineColor: event.target.value,
-                      }))
-                    }
-                  />
-                </label>
-
-                <label className="roadTrips__field roadTrips__field--full">
-                  <span className="roadTrips__fieldLabel">Description</span>
-                  <textarea
-                    className="materialize-textarea"
-                    value={draftTrip.description ?? ""}
-                    onChange={(event) =>
-                      updateDraftTrip((current) => ({
-                        ...current,
-                        description: event.target.value,
-                      }))
-                    }
-                    placeholder="A cross-country family trip with desert and mountain stops."
-                  />
-                </label>
               </div>
+              <details className="roadTrips__optionalDetails">
+                <summary>More trip details</summary>
+                <div className="roadTrips__editorFields">
+                  <label className="roadTrips__field">
+                    <span className="roadTrips__fieldLabel">Date or label</span>
+                    <input
+                      type="text"
+                      value={draftTrip.dateLabel ?? ""}
+                      onChange={(event) =>
+                        updateDraftTrip((current) => ({
+                          ...current,
+                          dateLabel: event.target.value,
+                        }))
+                      }
+                      placeholder="Summer 2018"
+                    />
+                  </label>
 
-              <div className="roadTrips__editorActions">
-                <button
-                  type="button"
-                  className="btn"
-                  onClick={handlePreviewRoute}
-                  disabled={isResolvingRoute}
-                >
-                  {isResolvingRoute ? "Calculating..." : "Refresh route now"}
-                </button>
-                <button
-                  type="button"
-                  className="btn-flat"
-                  onClick={handleHeadBackHome}
-                  disabled={!homeBase}
-                >
-                  Head back home
-                </button>
-                <span
-                  className="roadTrips__buttonTooltipWrapper"
-                  title={isShareDisabled ? shareDisabledReason : undefined}
-                >
+                  <label className="roadTrips__field">
+                    <span className="roadTrips__fieldLabel">Line color</span>
+                    <input
+                      type="color"
+                      value={draftLineColor}
+                      onChange={(event) =>
+                        updateDraftTrip((current) => ({
+                          ...current,
+                          lineColor: event.target.value,
+                        }))
+                      }
+                    />
+                  </label>
+
+                  <label className="roadTrips__field roadTrips__field--full">
+                    <span className="roadTrips__fieldLabel">Description</span>
+                    <textarea
+                      className="materialize-textarea"
+                      value={draftTrip.description ?? ""}
+                      onChange={(event) =>
+                        updateDraftTrip((current) => ({
+                          ...current,
+                          description: event.target.value,
+                        }))
+                      }
+                      placeholder="A cross-country family trip with desert and mountain stops."
+                    />
+                  </label>
+                </div>
+              </details>
+            </div>
+            <div className="roadTrips__editorGrid">
+              <section className="roadTrips__editorMap" aria-label="Trip route">
+                <div className="roadTrips__routeBar">
+                  <span className="roadTrips__draftMeta" role="status">
+                    {isResolvingRoute
+                      ? "Calculating route…"
+                      : `${formatNumber(draftTrip.miles)} miles`}
+                  </span>
                   <button
                     type="button"
-                    className="btn-flat roadTrips__shareButton"
-                    onClick={() => {
-                      void handleShareTrip();
-                    }}
-                    disabled={isShareDisabled}
-                  >
-                    <i className="material-icons tiny">ios_share</i>
-                    Share trip
-                  </button>
-                </span>
-                <span
-                  className="roadTrips__buttonTooltipWrapper"
-                  title={isSaveDisabled ? saveDisabledReason : undefined}
-                >
-                  <button
-                    type="button"
-                    className="btn roadTrips__saveButton"
-                    onClick={handleSaveTrip}
-                    disabled={isSaveDisabled}
-                    aria-label={
-                      isSaveDisabled
-                        ? `${isEditingExistingTrip ? "Update saved trip" : "Save trip locally"} unavailable: ${saveDisabledReason}`
-                        : undefined
+                    className="btn-flat"
+                    onClick={handlePreviewRoute}
+                    disabled={
+                      isResolvingRoute || draftTrip.waypoints.length < 2
                     }
                   >
-                    {isEditingExistingTrip
-                      ? "Update saved trip"
-                      : "Save trip locally"}
+                    Refresh route
                   </button>
-                </span>
-                <span className="roadTrips__draftMeta">
-                  {draftTrip.waypoints.length} waypoints /{" "}
-                  {formatNumber(draftTrip.miles)} miles
-                </span>
-                <span className="roadTrips__draftMeta">
-                  Exact roads update automatically after waypoint changes.
-                </span>
-              </div>
-
-              <div className="roadTrips__mapShell roadTrips__mapShell--editor">
-                <MapContainer
-                  {...({
-                    center: DEFAULT_EDITOR_CENTER,
-                    zoom: DEFAULT_EDITOR_ZOOM,
-                    style: { height: "100%", width: "100%" },
-                    scrollWheelZoom: true,
-                  } as any)}
-                >
-                  <DraftMapViewport draftTrip={draftTrip} />
-                  <DraftMapClickHandler onAddWaypoint={handleAddWaypoint} />
-                  <TileLayer
-                    key={mapTileConfig.style}
+                </div>
+                <div className="roadTrips__mapShell roadTrips__mapShell--editor">
+                  <MapContainer
                     {...({
-                      attribution: mapTileConfig.attribution,
-                      url: mapTileConfig.url,
+                      center: DEFAULT_EDITOR_CENTER,
+                      zoom: DEFAULT_EDITOR_ZOOM,
+                      style: { height: "100%", width: "100%" },
+                      scrollWheelZoom: true,
                     } as any)}
-                  />
-                  {draftTrip.waypoints.length >= 2 ? (
-                    <Polyline
+                  >
+                    <DraftMapViewport draftTrip={draftTrip} />
+                    <DraftMapClickHandler onAddWaypoint={handleAddWaypoint} />
+                    <TileLayer
+                      key={mapTileConfig.style}
                       {...({
-                        positions: getTripRenderCoordinates(draftTrip),
-                        pathOptions: {
-                          color: draftLineColor,
-                          weight: 4,
-                          opacity: 0.88,
-                          dashArray:
-                            draftTrip.category === "wishlist"
-                              ? "10 10"
-                              : undefined,
-                        },
+                        attribution: mapTileConfig.attribution,
+                        url: mapTileConfig.url,
                       } as any)}
                     />
-                  ) : null}
-                  {draftTrip.waypoints.map((waypoint, index) => (
-                    <Marker
-                      key={`${draftTrip.id}-${index}`}
-                      {...({
-                        position: [waypoint.latitude, waypoint.longitude],
-                        draggable: true,
-                        icon: draggableWaypointIcon,
-                        eventHandlers: {
-                          dragend: (event: L.LeafletEvent) => {
-                            const target = event.target as L.Marker;
-                            const position = target.getLatLng();
-                            handleWaypointDrag(
-                              index,
-                              position.lat,
-                              position.lng,
-                            );
+                    {draftTrip.waypoints.length >= 2 ? (
+                      <Polyline
+                        {...({
+                          positions: getTripRenderCoordinates(draftTrip),
+                          pathOptions: {
+                            color: draftLineColor,
+                            weight: 4,
+                            opacity: 0.88,
+                            dashArray:
+                              draftTrip.category === "wishlist"
+                                ? "10 10"
+                                : undefined,
                           },
-                        },
-                      } as any)}
-                    >
-                      <Tooltip direction="top" offset={[0, -8]}>
-                        {waypoint.name || `Waypoint ${index + 1}`}
-                      </Tooltip>
-                    </Marker>
-                  ))}
-                </MapContainer>
-              </div>
+                        } as any)}
+                      />
+                    ) : null}
+                    {draftTrip.waypoints.map((waypoint, index) => (
+                      <Marker
+                        key={`${draftTrip.id}-${index}`}
+                        {...({
+                          position: [waypoint.latitude, waypoint.longitude],
+                          draggable: true,
+                          icon: draggableWaypointIcon,
+                          eventHandlers: {
+                            dragend: (event: L.LeafletEvent) => {
+                              const target = event.target as L.Marker;
+                              const position = target.getLatLng();
+                              handleWaypointDrag(
+                                index,
+                                position.lat,
+                                position.lng,
+                              );
+                            },
+                          },
+                        } as any)}
+                      >
+                        <Tooltip direction="top" offset={[0, -8]}>
+                          {waypoint.name || `Waypoint ${index + 1}`}
+                        </Tooltip>
+                      </Marker>
+                    ))}
+                  </MapContainer>
+                </div>
+              </section>
               <section className="roadTrips__waypointSection">
-                <div className="roadTrips__sectionHeader roadTrips__sectionHeader--stacked">
-                  <div>
-                    <h3 className="roadTrips__sectionTitle">Waypoints</h3>
-                    <p className="roadTrips__sectionCopy">
-                      Add stops by clicking the map or searching for a place,
-                      then drag the rows to reorder them. Use Edit for names,
-                      notes, and state details.
-                    </p>
-                  </div>
+                <div className="roadTrips__stopsHeader">
+                  <h2>
+                    Stops <span>{draftTrip.waypoints.length}</span>
+                  </h2>
+                  {homeBase ? (
+                    <button
+                      type="button"
+                      className="btn-flat"
+                      onClick={handleHeadBackHome}
+                    >
+                      Add return home
+                    </button>
+                  ) : null}
                 </div>
                 <div className="roadTrips__editorFields">
-                  <label className="roadTrips__field roadTrips__field--wide">
-                    <span className="roadTrips__fieldLabel">
-                      Address lookup
-                    </span>
+                  <div className="roadTrips__field roadTrips__field--wide">
+                    <label
+                      className="roadTrips__fieldLabel"
+                      htmlFor="road-trip-stop-search"
+                    >
+                      Find a stop
+                    </label>
                     <div className="roadTrips__searchRow">
                       <input
+                        id="road-trip-stop-search"
                         type="text"
                         value={addressQuery}
                         onChange={(event) =>
@@ -1363,7 +1386,7 @@ function RoadTrips({ navWrapperRef: _navWrapperRef }: RoadTripsProps) {
                             void handleAddressSearch();
                           }
                         }}
-                        placeholder="Search for a city, park, attraction, or full address"
+                        placeholder="City, attraction, or address"
                       />
                       <button
                         type="button"
@@ -1373,16 +1396,10 @@ function RoadTrips({ navWrapperRef: _navWrapperRef }: RoadTripsProps) {
                         }}
                         disabled={isSearchingAddresses}
                       >
-                        {isSearchingAddresses
-                          ? "Searching..."
-                          : "Search address"}
+                        {isSearchingAddresses ? "Searching..." : "Search"}
                       </button>
                     </div>
-                    <span className="roadTrips__fieldHelp">
-                      Search is button-triggered to stay friendly to the public
-                      OpenStreetMap Nominatim policy.
-                    </span>
-                  </label>
+                  </div>
 
                   {addressResults.length > 0 ? (
                     <div className="roadTrips__lookupPanel roadTrips__lookupPanel--results">
@@ -1421,89 +1438,70 @@ function RoadTrips({ navWrapperRef: _navWrapperRef }: RoadTripsProps) {
                     </div>
                   ) : null}
                 </div>
-                <div className="roadTrips__lookupDivider" aria-hidden="true">
-                  <span className="roadTrips__lookupDividerLine" />
-                  <span className="roadTrips__lookupDividerLabel">
-                    Current trip stops
-                  </span>
-                  <span className="roadTrips__lookupDividerLine" />
-                </div>
-                <div className="roadTrips__lookupPanel roadTrips__lookupPanel--waypoints">
-                  <div className="roadTrips__miniSectionHeader">
-                    <span className="roadTrips__miniSectionEyebrow">
-                      Active waypoints
-                    </span>
-                    <span className="roadTrips__miniSectionCount">
-                      {draftTrip.waypoints.length} stop
-                      {draftTrip.waypoints.length === 1 ? "" : "s"}
-                    </span>
-                  </div>
-                  <div className="roadTrips__compactWaypointList">
-                    {draftTrip.waypoints.length === 0 ? (
-                      <p className="roadTrips__sectionCopy roadTrips__emptyState">
-                        Click on the map or use address lookup to add your first
-                        waypoint.
-                      </p>
-                    ) : (
-                      draftTrip.waypoints.map((waypoint, index) => (
-                        <article
-                          key={`${waypoint.latitude}-${waypoint.longitude}-${index}`}
-                          className={`roadTrips__compactWaypointCard${draggedWaypointIndex === index ? " roadTrips__compactWaypointCard--dragging" : ""}`}
-                          draggable
-                          onDragStart={() => setDraggedWaypointIndex(index)}
-                          onDragEnd={() => setDraggedWaypointIndex(null)}
-                          onDragOver={(event) => event.preventDefault()}
-                          onDrop={() => {
-                            if (draggedWaypointIndex === null) {
-                              return;
-                            }
+                <div className="roadTrips__compactWaypointList">
+                  {draftTrip.waypoints.length === 0 ? (
+                    <p className="roadTrips__sectionCopy roadTrips__emptyState">
+                      Click the map or search to add a stop.
+                    </p>
+                  ) : (
+                    draftTrip.waypoints.map((waypoint, index) => (
+                      <article
+                        key={`${waypoint.latitude}-${waypoint.longitude}-${index}`}
+                        className={`roadTrips__compactWaypointCard${draggedWaypointIndex === index ? " roadTrips__compactWaypointCard--dragging" : ""}`}
+                        draggable
+                        onDragStart={() => setDraggedWaypointIndex(index)}
+                        onDragEnd={() => setDraggedWaypointIndex(null)}
+                        onDragOver={(event) => event.preventDefault()}
+                        onDrop={() => {
+                          if (draggedWaypointIndex === null) {
+                            return;
+                          }
 
-                            reorderWaypoint(draggedWaypointIndex, index);
-                            setDraggedWaypointIndex(null);
-                          }}
+                          reorderWaypoint(draggedWaypointIndex, index);
+                          setDraggedWaypointIndex(null);
+                        }}
+                      >
+                        <button
+                          type="button"
+                          className="btn-flat roadTrips__dragHandle"
+                          aria-label={`Drag waypoint ${index + 1}`}
+                          title="Drag to reorder"
                         >
+                          <i className="material-icons">drag_indicator</i>
+                        </button>
+                        <div className="roadTrips__compactWaypointMain">
+                          <strong>
+                            Stop {index + 1}:{" "}
+                            {waypoint.name || `Waypoint ${index + 1}`}
+                          </strong>
+                          <p className="roadTrips__compactWaypointMeta">
+                            {waypoint.state || "State not set"} /{" "}
+                            {waypoint.latitude.toFixed(5)},{" "}
+                            {waypoint.longitude.toFixed(5)}
+                          </p>
+                        </div>
+                        <div className="roadTrips__waypointActions">
                           <button
                             type="button"
-                            className="btn-flat roadTrips__dragHandle"
-                            aria-label={`Drag waypoint ${index + 1}`}
-                            title="Drag to reorder"
+                            className="btn-flat"
+                            onClick={() => handleOpenWaypointEditor(index)}
                           >
-                            <i className="material-icons">drag_indicator</i>
+                            Edit
                           </button>
-                          <div className="roadTrips__compactWaypointMain">
-                            <strong>
-                              Stop {index + 1}:{" "}
-                              {waypoint.name || `Waypoint ${index + 1}`}
-                            </strong>
-                            <p className="roadTrips__compactWaypointMeta">
-                              {waypoint.state || "State not set"} /{" "}
-                              {waypoint.latitude.toFixed(5)},{" "}
-                              {waypoint.longitude.toFixed(5)}
-                            </p>
-                          </div>
-                          <div className="roadTrips__waypointActions">
-                            <button
-                              type="button"
-                              className="btn-flat"
-                              onClick={() => handleOpenWaypointEditor(index)}
-                            >
-                              Edit
-                            </button>
-                            <button
-                              type="button"
-                              className="btn-flat"
-                              onClick={() => removeWaypoint(index)}
-                            >
-                              Delete
-                            </button>
-                          </div>
-                        </article>
-                      ))
-                    )}
-                  </div>
+                          <button
+                            type="button"
+                            className="btn-flat"
+                            onClick={() => removeWaypoint(index)}
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      </article>
+                    ))
+                  )}
                 </div>
               </section>
-            </article>
+            </div>
           </section>
         </>
       )}
@@ -1766,8 +1764,8 @@ function RoadTrips({ navWrapperRef: _navWrapperRef }: RoadTripsProps) {
       ) : null}
       {isTripLibraryOpen ? (
         <ModalShell
-          title="Load a Saved Trip"
-          description="Pick a locally saved trip to load it into the editor, or delete one you no longer want."
+          title="Manage trips"
+          description="Trips saved in this browser."
           onClose={() => setIsTripLibraryOpen(false)}
         >
           <div className="roadTrips__savedTripList">
@@ -1801,7 +1799,7 @@ function RoadTrips({ navWrapperRef: _navWrapperRef }: RoadTripsProps) {
                       className="btn-flat"
                       onClick={() => handleLoadTrip(trip)}
                     >
-                      Load
+                      Edit
                     </button>
                     <button
                       type="button"
