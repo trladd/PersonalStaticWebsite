@@ -708,7 +708,7 @@ function RoadTrips({ navWrapperRef: _navWrapperRef }: RoadTripsProps) {
 
     const timeoutId = window.setTimeout(() => {
       void resolveDraftRoute(latestDraftWaypointsRef.current);
-    }, 900);
+    }, 250);
 
     return () => window.clearTimeout(timeoutId);
   }, [

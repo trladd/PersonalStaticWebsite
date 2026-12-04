@@ -5,9 +5,11 @@ import { RoadTripCoordinate, RoadTripWaypoint } from "./types";
 const OSRM_ROUTE_ENDPOINT = "https://router.project-osrm.org/route/v1/driving";
 const MAX_WAYPOINTS_PER_REQUEST = 20;
 const REQUEST_DELAY_MS = 1050;
-const MAX_PERSISTED_ROUTE_CACHE_ENTRIES = 320;
+const MAX_ROUTE_CACHE_ENTRIES = 320;
 const COMPRESSED_ROUTE_CACHE_PREFIX = "lz:";
 const routeCache = new Map<string, CachedRoute>();
+const chunkRouteCache = new Map<string, ResolvedRoute>();
+const pendingChunkRoutes = new Map<string, Promise<ResolvedRoute>>();
 let hasHydratedRouteCache = false;
 
 interface OsrmRouteResponse {
@@ -150,7 +152,7 @@ function persistRouteCache() {
   }
 
   const entries = Array.from(routeCache.entries())
-    .slice(-MAX_PERSISTED_ROUTE_CACHE_ENTRIES)
+    .slice(-MAX_ROUTE_CACHE_ENTRIES)
     .map(([key, route]) => ({
       key,
       miles: route.miles,
@@ -232,6 +234,8 @@ export function primeRouteCache(
 
 export function resetRouteCacheForTests() {
   routeCache.clear();
+  chunkRouteCache.clear();
+  pendingChunkRoutes.clear();
   hasHydratedRouteCache = false;
 }
 
@@ -295,6 +299,31 @@ async function requestChunkRoute(
   };
 }
 
+function getChunkRoute(
+  key: string,
+  waypoints: RoadTripWaypoint[],
+): Promise<ResolvedRoute> {
+  const pending = pendingChunkRoutes.get(key);
+  if (pending) {
+    return pending;
+  }
+
+  const request = requestChunkRoute(waypoints)
+    .then((route) => {
+      if (chunkRouteCache.size >= MAX_ROUTE_CACHE_ENTRIES) {
+        const oldest = chunkRouteCache.keys().next();
+        if (!oldest.done) {
+          chunkRouteCache.delete(oldest.value);
+        }
+      }
+      chunkRouteCache.set(key, route);
+      return route;
+    })
+    .finally(() => pendingChunkRoutes.delete(key));
+  pendingChunkRoutes.set(key, request);
+  return request;
+}
+
 export async function fetchDrivingRoute(
   waypoints: RoadTripWaypoint[],
 ): Promise<ResolvedRoute> {
@@ -312,18 +341,28 @@ export async function fetchDrivingRoute(
   const chunks = buildWaypointChunks(waypoints);
   let mergedPathCoordinates: RoadTripCoordinate[] = [];
   let totalMiles = 0;
+  let nextRequestAt = 0;
 
   for (let chunkIndex = 0; chunkIndex < chunks.length; chunkIndex += 1) {
-    const route = await requestChunkRoute(chunks[chunkIndex]);
+    const chunk = chunks[chunkIndex];
+    const key = buildRouteCacheKey(chunk);
+    if (!chunkRouteCache.has(key) && !pendingChunkRoutes.has(key)) {
+      const remainingDelay = nextRequestAt - Date.now();
+      if (remainingDelay > 0) {
+        await wait(remainingDelay);
+      }
+    }
+
+    let route = chunkRouteCache.get(key);
+    if (!route) {
+      route = await getChunkRoute(key, chunk);
+      nextRequestAt = Date.now() + REQUEST_DELAY_MS;
+    }
     totalMiles += route.miles;
     mergedPathCoordinates =
       chunkIndex === 0
         ? route.pathCoordinates
         : mergedPathCoordinates.concat(route.pathCoordinates.slice(1));
-
-    if (chunkIndex < chunks.length - 1) {
-      await wait(REQUEST_DELAY_MS);
-    }
   }
 
   const resolvedRoute: ResolvedRoute = {
