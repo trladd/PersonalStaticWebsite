@@ -52,6 +52,16 @@ const duration = (months: number) => {
     .join(" ");
 };
 
+function fullDuration(months: number) {
+  const years = Math.floor(months / 12);
+  const remaining = months % 12;
+  const parts = [];
+  if (years) parts.push(`${years} ${years === 1 ? "year" : "years"}`);
+  if (remaining)
+    parts.push(`${remaining} ${remaining === 1 ? "month" : "months"}`);
+  return parts.join(", ");
+}
+
 function periodLabel(month: number, startDate: string) {
   if (month === 0)
     return startDate
@@ -97,10 +107,17 @@ interface ChartPoint {
 type PaymentMetric = [label: string, amount: keyof PaymentAmounts];
 type InvestmentBalances = ReturnType<typeof compareMortgage>["investments"];
 type InvestmentPoint = NonNullable<InvestmentBalances>[number];
+const chartViews = [
+  ["balance", "Mortgage balance"],
+  ["paid", "Principal & interest paid"],
+  ["investments", "Investments"],
+  ["all", "All balances"],
+] as const;
+type ChartView = (typeof chartViews)[number][0];
 
 function ChartAmounts({ plan, minimum }: { plan: number; minimum: number }) {
   return (
-    <div className="mortgage__tooltipPair">
+    <div className="mortgage__paymentPair">
       <span>{money(plan)}</span>
       <span>{money(minimum)}</span>
     </div>
@@ -111,20 +128,21 @@ function ChartDetails({
   point,
   previousInvestment,
   metrics,
-  startDate,
 }: {
   point: ChartPoint;
   previousInvestment?: InvestmentPoint;
   metrics: PaymentMetric[];
-  startDate: string;
 }) {
   const { baseline, plan, month, investment } = point;
   const planPayment = plan.month === month ? plan : emptyPayment;
   const baselinePayment = baseline.month === month ? baseline : emptyPayment;
   const minimumLabel = investment ? "Minimum + invest" : "Minimum";
   return (
-    <div className="mortgage__tooltip">
-      <strong>{periodLabel(month, startDate)}</strong>
+    <div
+      className="mortgage__paymentDetailsTable"
+      tabIndex={0}
+      aria-label="Scrollable payment comparison"
+    >
       <table>
         <thead>
           <tr>
@@ -132,7 +150,7 @@ function ChartDetails({
             {["This period", "To date"].map((label) => (
               <th scope="col" key={label}>
                 {label}
-                <div className="mortgage__tooltipPair mortgage__tooltipLabels">
+                <div className="mortgage__paymentPair mortgage__paymentLabels">
                   <span>Your plan</span>
                   <span>{minimumLabel}</span>
                 </div>
@@ -206,6 +224,49 @@ function ChartDetails({
   );
 }
 
+function ChartPreview({
+  point,
+  previousInvestment,
+  startDate,
+  view,
+}: {
+  point: ChartPoint;
+  previousInvestment?: InvestmentPoint;
+  startDate: string;
+  view: ChartView;
+}) {
+  const payment = point.plan.month === point.month ? point.plan : emptyPayment;
+  const rows =
+    view === "investments" && point.investment
+      ? ([
+          ["Investment balance", point.investment.plan],
+          [
+            "Deposited this period",
+            point.investment.planDeposits -
+              (previousInvestment?.planDeposits ?? 0),
+          ],
+        ] as const)
+      : ([
+          ["Balance remaining", point.plan.balance],
+          ["Principal this period", payment.principal],
+          ["Interest this period", payment.interest],
+        ] as const);
+  return (
+    <div className="mortgage__tooltip">
+      <strong>{periodLabel(point.month, startDate)}</strong>
+      <dl>
+        {rows.map(([label, amount]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{money(amount)}</dd>
+          </div>
+        ))}
+      </dl>
+      <small>Select this point for the full comparison</small>
+    </div>
+  );
+}
+
 export function MortgageChart({
   baseline,
   plan,
@@ -222,9 +283,12 @@ export function MortgageChart({
   investments: InvestmentBalances;
   hasHoa: boolean;
 }) {
-  const [view, setView] = useState<"balance" | "paid">("balance");
+  const [view, setView] = useState<ChartView>("balance");
   const [expanded, setExpanded] = useState(false);
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const [selectedMonth, setSelectedMonth] = useState(1);
   const dialog = useRef<HTMLDialogElement>(null);
+  const paymentDialog = useRef<HTMLDialogElement>(null);
   const points = useMemo(() => {
     const start = {
       month: 0,
@@ -254,6 +318,14 @@ export function MortgageChart({
     });
   }, [balance, baseline, investments, plan]);
   const finalMonth = points.length - 1;
+  const selectedPoint = points[Math.min(selectedMonth, finalMonth)];
+  const activeView =
+    investments || view === "balance" || view === "paid" ? view : "balance";
+  const openPaymentDetails = (month: number) => {
+    setSelectedMonth(month);
+    paymentDialog.current?.showModal();
+    setDetailsOpen(true);
+  };
   const tickInterval = finalMonth > 24 ? 12 : finalMonth > 6 ? 3 : 1;
   const ticks = points
     .filter(({ month }) => month % tickInterval === 0 || month === finalMonth)
@@ -275,21 +347,30 @@ export function MortgageChart({
 
   const viewControls = (
     <div className="mortgage__choice" role="group" aria-label="Chart view">
-      <button
-        type="button"
-        aria-pressed={view === "balance"}
-        onClick={() => setView("balance")}
-      >
-        Balance
-      </button>
-      <button
-        type="button"
-        aria-pressed={view === "paid"}
-        onClick={() => setView("paid")}
-      >
-        Principal &amp; interest paid
-      </button>
+      {(investments ? chartViews : chartViews.slice(0, 2)).map(
+        ([key, label]) => (
+          <button
+            key={key}
+            type="button"
+            aria-pressed={activeView === key}
+            onClick={() => setView(key)}
+          >
+            {label}
+          </button>
+        ),
+      )}
     </div>
+  );
+  const inspectPayment = (
+    <button
+      className="mortgage__textButton"
+      type="button"
+      aria-haspopup="dialog"
+      aria-controls="mortgage-payment-dialog"
+      onClick={() => openPaymentDetails(selectedPoint.month)}
+    >
+      Inspect a payment
+    </button>
   );
   const chart = (
     <ResponsiveContainer width="100%" height="100%">
@@ -297,6 +378,10 @@ export function MortgageChart({
         data={points}
         margin={{ top: 12, right: 20, left: 1, bottom: 4 }}
         accessibilityLayer
+        onClick={({ activeTooltipIndex }) => {
+          if (activeTooltipIndex !== undefined && points[activeTooltipIndex])
+            openPaymentDetails(activeTooltipIndex);
+        }}
       >
         <CartesianGrid vertical={false} stroke="var(--mortgage-line)" />
         <XAxis
@@ -328,21 +413,25 @@ export function MortgageChart({
             const point: ChartPoint | undefined = payload?.[0]?.payload;
             if (!active || !point) return null;
             return (
-              <ChartDetails
+              <ChartPreview
                 point={point}
                 previousInvestment={investments?.[point.month - 1]}
-                metrics={metrics}
                 startDate={startDate}
+                view={activeView}
               />
             );
           }}
         />
         <Legend wrapperStyle={{ fontSize: 13 }} />
-        {view === "balance" ? (
+        {(activeView === "balance" || activeView === "all") && (
           <>
             <Line
               dataKey="baselineBalance"
-              name="Mortgage · minimum payments"
+              name={
+                activeView === "all"
+                  ? "Mortgage · minimum"
+                  : "Paying the minimum"
+              }
               stroke="var(--mortgage-baseline)"
               strokeDasharray="6 4"
               strokeWidth={2}
@@ -351,35 +440,36 @@ export function MortgageChart({
             />
             <Line
               dataKey="planBalance"
-              name="Mortgage · your plan"
+              name={activeView === "all" ? "Mortgage · your plan" : "Your plan"}
               stroke="var(--mortgage-accent)"
               strokeWidth={3}
               dot={false}
               isAnimationActive={false}
             />
-            {investments && (
-              <>
-                <Line
-                  dataKey="investment.plan"
-                  name="Investments · your plan"
-                  stroke="var(--mortgage-investment)"
-                  strokeWidth={3}
-                  dot={false}
-                  isAnimationActive={false}
-                />
-                <Line
-                  dataKey="investment.investInstead"
-                  name="Investments · minimum + invest"
-                  stroke="var(--mortgage-alternate)"
-                  strokeDasharray="6 4"
-                  strokeWidth={2}
-                  dot={false}
-                  isAnimationActive={false}
-                />
-              </>
-            )}
           </>
-        ) : (
+        )}
+        {(activeView === "investments" || activeView === "all") && (
+          <>
+            <Line
+              dataKey="investment.plan"
+              name="Investments · your plan"
+              stroke="var(--mortgage-investment)"
+              strokeWidth={3}
+              dot={false}
+              isAnimationActive={false}
+            />
+            <Line
+              dataKey="investment.investInstead"
+              name="Investments · minimum + invest"
+              stroke="var(--mortgage-alternate)"
+              strokeDasharray="6 4"
+              strokeWidth={2}
+              dot={false}
+              isAnimationActive={false}
+            />
+          </>
+        )}
+        {activeView === "paid" && (
           <>
             <Line
               dataKey="planPrincipal"
@@ -434,6 +524,7 @@ export function MortgageChart({
       </div>
       <div className="mortgage__chartView">{!expanded && viewControls}</div>
       <div className="mortgage__chart">{!expanded && chart}</div>
+      {!expanded && inspectPayment}
       <dialog
         id="mortgage-chart-dialog"
         className="mortgage__chartDialog"
@@ -453,6 +544,50 @@ export function MortgageChart({
         </div>
         <div className="mortgage__chartView">{expanded && viewControls}</div>
         <div className="mortgage__chart">{expanded && chart}</div>
+        {expanded && inspectPayment}
+      </dialog>
+      <dialog
+        id="mortgage-payment-dialog"
+        className="mortgage__paymentDialog"
+        ref={paymentDialog}
+        aria-labelledby="mortgage-payment-dialog-title"
+        onClose={() => setDetailsOpen(false)}
+      >
+        <div className="mortgage__sectionHead">
+          <h2 id="mortgage-payment-dialog-title">Payment details</h2>
+          <button
+            type="button"
+            className="mortgage__button"
+            onClick={() => paymentDialog.current?.close()}
+          >
+            Close payment details
+          </button>
+        </div>
+        {detailsOpen && (
+          <>
+            <label className="mortgage__field mortgage__paymentPeriod">
+              <span>Period</span>
+              <select
+                className="browser-default"
+                value={selectedPoint.month}
+                onChange={(event) =>
+                  setSelectedMonth(Number(event.target.value))
+                }
+              >
+                {points.map(({ month }) => (
+                  <option key={month} value={month}>
+                    {periodLabel(month, startDate)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <ChartDetails
+              point={selectedPoint}
+              previousInvestment={investments?.[selectedPoint.month - 1]}
+              metrics={metrics}
+            />
+          </>
+        )}
       </dialog>
     </section>
   );
@@ -493,99 +628,100 @@ export function PaymentSchedule({
   columns.push(["Balance", "balance"]);
 
   return (
-    <section
-      className="mortgage__card"
-      aria-labelledby="mortgage-schedule-title"
-    >
-      <div className="mortgage__sectionHead">
-        <h2 id="mortgage-schedule-title">Payment schedule</h2>
-        <div className="mortgage__scheduleControls">
-          <select
-            className="browser-default"
-            aria-label="Schedule scenario"
-            value={showBaseline ? "minimum" : "plan"}
-            onChange={(event) => {
-              setShowBaseline(event.target.value === "minimum");
-              setPage(0);
-            }}
-          >
-            <option value="plan">Your payment plan</option>
-            <option value="minimum">Minimum payment</option>
-          </select>
-          <select
-            className="browser-default"
-            aria-label="Schedule interval"
-            value={yearly ? "year" : "month"}
-            onChange={(event) => {
-              setYearly(event.target.value === "year");
-              setPage(0);
-            }}
-          >
-            <option value="month">Monthly</option>
-            <option value="year">Yearly</option>
-          </select>
+    <details className="mortgage__card mortgage__disclosure mortgage__schedule">
+      <summary>View payment schedule</summary>
+      <section aria-label="Payment schedule">
+        <div className="mortgage__sectionHead">
+          <div className="mortgage__scheduleControls">
+            <select
+              className="browser-default"
+              aria-label="Schedule scenario"
+              value={showBaseline ? "minimum" : "plan"}
+              onChange={(event) => {
+                setShowBaseline(event.target.value === "minimum");
+                setPage(0);
+              }}
+            >
+              <option value="plan">Your payment plan</option>
+              <option value="minimum">Minimum payment</option>
+            </select>
+            <select
+              className="browser-default"
+              aria-label="Schedule interval"
+              value={yearly ? "year" : "month"}
+              onChange={(event) => {
+                setYearly(event.target.value === "year");
+                setPage(0);
+              }}
+            >
+              <option value="month">Monthly</option>
+              <option value="year">Yearly</option>
+            </select>
+          </div>
         </div>
-      </div>
-      {(splitEscrow || !showBaseline) && (
-        <p className="mortgage__note">
-          {showBaseline ? "" : "Extra principal is included in principal. "}
-          {splitEscrow
-            ? "Tax and insurance allocations are included in escrow."
-            : ""}
-        </p>
-      )}
-      <div
-        className="mortgage__tableScroll"
-        tabIndex={0}
-        aria-label="Scrollable amortization schedule"
-      >
-        <table className="mortgage__table">
-          <thead>
-            <tr>
-              <th scope="col">{yearly ? "Through" : "Period"}</th>
-              {columns.map(([label]) => (
-                <th key={label} scope="col">
-                  {label}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.slice(currentPage * 12, currentPage * 12 + 12).map((row) => (
-              <tr key={row.month}>
-                <th scope="row">{periodLabel(row.month, startDate)}</th>
-                {columns.map(([label, key]) => (
-                  <td key={label}>{money(row[key])}</td>
+        {(splitEscrow || !showBaseline) && (
+          <p className="mortgage__note">
+            {showBaseline ? "" : "Extra principal is included in principal. "}
+            {splitEscrow
+              ? "Tax and insurance allocations are included in escrow."
+              : ""}
+          </p>
+        )}
+        <div
+          className="mortgage__tableScroll"
+          tabIndex={0}
+          aria-label="Scrollable amortization schedule"
+        >
+          <table className="mortgage__table">
+            <thead>
+              <tr>
+                <th scope="col">{yearly ? "Through" : "Period"}</th>
+                {columns.map(([label]) => (
+                  <th key={label} scope="col">
+                    {label}
+                  </th>
                 ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      {pages > 1 && (
-        <div className="mortgage__pagination">
-          <button
-            type="button"
-            className="mortgage__button"
-            disabled={currentPage === 0}
-            onClick={() => setPage(currentPage - 1)}
-          >
-            Previous
-          </button>
-          <span aria-live="polite">
-            Page {currentPage + 1} of {pages}
-          </span>
-          <button
-            type="button"
-            className="mortgage__button"
-            disabled={currentPage + 1 === pages}
-            onClick={() => setPage(currentPage + 1)}
-          >
-            Next
-          </button>
+            </thead>
+            <tbody>
+              {rows
+                .slice(currentPage * 12, currentPage * 12 + 12)
+                .map((row) => (
+                  <tr key={row.month}>
+                    <th scope="row">{periodLabel(row.month, startDate)}</th>
+                    {columns.map(([label, key]) => (
+                      <td key={label}>{money(row[key])}</td>
+                    ))}
+                  </tr>
+                ))}
+            </tbody>
+          </table>
         </div>
-      )}
-    </section>
+        {pages > 1 && (
+          <div className="mortgage__pagination">
+            <button
+              type="button"
+              className="mortgage__button"
+              disabled={currentPage === 0}
+              onClick={() => setPage(currentPage - 1)}
+            >
+              Previous
+            </button>
+            <span aria-live="polite">
+              Page {currentPage + 1} of {pages}
+            </span>
+            <button
+              type="button"
+              className="mortgage__button"
+              disabled={currentPage + 1 === pages}
+              onClick={() => setPage(currentPage + 1)}
+            >
+              Next
+            </button>
+          </div>
+        )}
+      </section>
+    </details>
   );
 }
 
@@ -602,92 +738,96 @@ export default function MortgageResults({
   const before = lastPayment(baseline);
   const after = lastPayment(plan);
   const interestSaved = before.cumulative.interest - after.cumulative.interest;
+  const monthsSaved = before.month - after.month;
+  const payoffLabel = (row: PaymentRow) =>
+    startDate ? periodLabel(row.month, startDate) : fullDuration(row.month);
   const investmentAtEnd = investments?.[input.termMonths];
   const investmentDifference = investmentAtEnd
     ? investmentAtEnd.plan - investmentAtEnd.investInstead
     : 0;
 
   return (
-    <>
-      <section className="mortgage__card" aria-labelledby="mortgage-comparison">
-        <h2 id="mortgage-comparison">Payoff comparison</h2>
-        <dl className="mortgage__metrics">
-          <div>
-            <dt>Minimum payoff</dt>
-            <dd>
-              {startDate
-                ? periodLabel(before.month, startDate)
-                : duration(before.month)}
-            </dd>
-          </div>
-          <div>
-            <dt>Your plan payoff</dt>
-            <dd>
-              {startDate
-                ? periodLabel(after.month, startDate)
-                : duration(after.month)}
-            </dd>
-          </div>
-          <div>
-            <dt>Time saved</dt>
-            <dd>{duration(before.month - after.month)}</dd>
-          </div>
-          <div>
-            <dt>Interest saved</dt>
-            <dd>{money(interestSaved)}</dd>
-          </div>
-          <div>
-            <dt>Extra principal paid</dt>
-            <dd>{money(after.cumulative.extra)}</dd>
-          </div>
-        </dl>
-        <p className="mortgage__note">
-          Minimum-payment interest totals {money(before.cumulative.interest)}.
-          Your plan pays {money(after.cumulative.interest)} in interest.
-        </p>
-        {input.targetHousingPayment !== undefined && (
+    <section
+      className="mortgage__card mortgage__outcome"
+      aria-label="Payoff comparison"
+    >
+      <h2>
+        {monthsSaved > 0
+          ? `Pay off your mortgage ${fullDuration(monthsSaved)} sooner`
+          : "Your projected payoff"}
+      </h2>
+      <p className="mortgage__outcomeLead">
+        {interestSaved > 0 ? (
+          <>
+            <strong>{money(interestSaved)} less interest</strong> with{" "}
+            {money(after.cumulative.extra)} in extra principal.
+          </>
+        ) : after.cumulative.extra > 0 ? (
+          <>
+            <strong>{money(after.cumulative.extra)} in extra principal</strong>{" "}
+            under your plan.
+          </>
+        ) : (
+          <>
+            <strong>{money(after.cumulative.interest)}</strong> in interest with
+            your current plan.
+          </>
+        )}
+      </p>
+      <dl className="mortgage__outcomeDates">
+        <div>
+          <dt>Your plan</dt>
+          <dd>{payoffLabel(after)}</dd>
+        </div>
+        <div>
+          <dt>Paying the minimum</dt>
+          <dd>{payoffLabel(before)}</dd>
+        </div>
+      </dl>
+      {input.targetHousingPayment !== undefined &&
+        input.targetHousingPayment < minimumHousingPayment && (
           <p className="mortgage__note">
-            {input.targetHousingPayment < minimumHousingPayment
-              ? "Your monthly target is below the starting budget for the loan and housing costs. It contributes no monthly extra principal."
-              : "If projected housing costs exceed your target, the required payment continues and the monthly extra falls to zero."}
+            Your monthly target is below the starting payment budget. Increase
+            it to add extra principal each month.
           </p>
         )}
-      </section>
+      <details className="mortgage__resultDetails">
+        <summary>Compare total interest</summary>
+        <p className="mortgage__note">
+          Your plan pays {money(after.cumulative.interest)} in interest. Paying
+          the minimum costs {money(before.cumulative.interest)} in interest.
+        </p>
+      </details>
       {investmentAtEnd && (
         <section
-          className="mortgage__card"
-          aria-labelledby="mortgage-investment-results"
+          className="mortgage__investmentResult"
+          aria-label="Investment comparison"
         >
-          <h2 id="mortgage-investment-results">Investment comparison</h2>
-          <dl className="mortgage__metrics">
-            <div>
-              <dt>Your plan · investment balance</dt>
-              <dd>{money(investmentAtEnd.plan)}</dd>
-            </div>
-            <div>
-              <dt>Minimum + invest · investment balance</dt>
-              <dd>{money(investmentAtEnd.investInstead)}</dd>
-            </div>
-            <div>
-              <dt>
-                {investmentDifference === 0
-                  ? "Difference"
-                  : investmentDifference > 0
-                    ? "More with your plan"
-                    : "More with minimum + invest"}
-              </dt>
-              <dd>{money(Math.abs(investmentDifference))}</dd>
-            </div>
-          </dl>
-          <p className="mortgage__note">
-            Balances are shown at the end of the {duration(input.termMonths)}{" "}
-            loan term. Both scenarios use the same budget and include the
-            deposits you direct to investments. The minimum-payment scenario
-            invests any extra you set aside for the mortgage. After payoff, each
-            scenario invests the freed loan payment.
-          </p>
+          <details className="mortgage__resultDetails">
+            <summary>
+              {investmentDifference === 0
+                ? "Both plans end with the same investment balance"
+                : `${investmentDifference > 0 ? "Your plan" : "Minimum + invest"} ends with ${money(Math.abs(investmentDifference))} more in investments`}
+            </summary>
+            <dl className="mortgage__outcomeDates">
+              <div>
+                <dt>Your plan</dt>
+                <dd>{money(investmentAtEnd.plan)}</dd>
+              </div>
+              <div>
+                <dt>Minimum + invest</dt>
+                <dd>{money(investmentAtEnd.investInstead)}</dd>
+              </div>
+            </dl>
+            <p className="mortgage__note">
+              Projected after {fullDuration(input.termMonths)}. Both plans use
+              the same budget. Minimum + invest puts extra mortgage money into
+              investments, and both plans invest the freed loan payment after
+              payoff.
+            </p>
+          </details>
         </section>
       )}
-    </>
+    </section>
   );
 }

@@ -82,7 +82,37 @@ export const scenarioLabels = {
   risingCosts: "$3,000 monthly budget with rising taxes and annual HOA",
   lowRate: "Low-rate mortgage, quarterly investing",
   highRate: "High-rate mortgage, lower market returns",
+  roundUp: "Round the monthly payment up to $2,000",
+  annualExtra: "Make one extra mortgage payment each year",
+  retirement: "Pay off an existing loan in about 10 years",
+  splitMonthly: "Split $500 a month between principal and investing",
+  flatMarket: "Compare extra payments in a flat stock market",
 };
+
+export const scenarioGroups = [
+  {
+    label: "Extra mortgage payments",
+    keys: ["lumpSum", "roundUp", "annualExtra", "recurring"],
+  },
+  {
+    label: "Existing loans and housing costs",
+    keys: ["retirement", "risingCosts"],
+  },
+  {
+    label: "Mortgage or investing",
+    keys: [
+      "splitMonthly",
+      "flatMarket",
+      "investWindfall",
+      "splitWindfalls",
+      "lowRate",
+      "highRate",
+    ],
+  },
+] as const satisfies readonly {
+  label: string;
+  keys: readonly Exclude<keyof typeof scenarioLabels, "custom">[];
+}[];
 
 const extraExample = (
   id: number,
@@ -160,6 +190,42 @@ export const initialScenarios: Record<
     marketReturn: "4",
     investmentContribution: "200",
     extras: [extraExample(6, "20000", "3", "12")],
+  },
+  roundUp: {
+    ...exampleLoan,
+    balance: "300000",
+    target: "2000",
+  },
+  annualExtra: {
+    ...exampleLoan,
+    balance: "300000",
+    extras: [extraExample(8, "1798.65", "1", "12", "mortgage", "12")],
+  },
+  retirement: {
+    ...exampleLoan,
+    balance: "185000",
+    rate: "4.25",
+    years: "18",
+    months: "6",
+    target: "1900",
+    useDates: true,
+    startDate: "2027-01-31",
+  },
+  splitMonthly: {
+    ...exampleLoan,
+    balance: "300000",
+    target: "2048.65",
+    includeInvestment: true,
+    marketReturn: "7",
+    investmentContribution: "250",
+  },
+  flatMarket: {
+    ...exampleLoan,
+    balance: "300000",
+    target: "2100",
+    includeInvestment: true,
+    marketReturn: "0",
+    investmentBalance: "10000",
   },
 };
 
