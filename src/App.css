@@ -62,6 +62,46 @@
   border-radius: 8px;
 }
 
+.portfolio-cards {
+  display: grid;
+  gap: 16px;
+  margin: 16px 0 24px;
+}
+
+.portfolio-cards .card {
+  margin: 0;
+}
+
+.portfolio-cards .card-image {
+  background: rgba(67, 55, 40, 0.05);
+}
+
+.portfolio-cards .card-image img {
+  width: 100%;
+  aspect-ratio: 2.2;
+  object-fit: contain;
+}
+
+.portfolio-cards .card-image .portfolio-cardPhoto {
+  object-fit: cover;
+}
+
+.portfolio-cards .card-content,
+.portfolio-cards .card-reveal {
+  padding: 16px;
+}
+
+.portfolio-cards .card-title {
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  line-height: 1.35;
+}
+
+@media (min-width: 900px) {
+  .portfolio-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* Numeronym input layout */
 .numeronym-input {
   width: 100%;

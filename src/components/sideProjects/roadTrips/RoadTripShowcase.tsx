@@ -288,75 +288,67 @@ function RoadTripShowcase({
       setIsExportingImage(false);
     }
   };
+  const completionMeter = (
+    <div
+      className="roadTrips__completionMeter"
+      role="progressbar"
+      aria-label="State completion"
+      aria-valuemin={0}
+      aria-valuemax={stateCompletion.totalStates}
+      aria-valuenow={stateCompletion.visitedCount}
+      aria-valuetext={`${stateCompletion.visitedCount} of ${stateCompletion.totalStates} states visited`}
+    >
+      <div
+        className="roadTrips__completionFill"
+        style={{
+          width: `${stateCompletion.completionPercent}%`,
+          background: `linear-gradient(90deg, ${effectiveAppearanceSettings.takenLineColor} 0%, ${effectiveAppearanceSettings.takenStateFillColor} 100%)`,
+        }}
+      />
+    </div>
+  );
   const summarySection = (
     <section
-      className={`roadTrips__summaryGrid${
-        compactSummary ? " roadTrips__summaryGrid--compact" : ""
-      }`}
+      className={`roadTrips__summaryGrid${compactSummary ? " roadTrips__summaryGrid--compact" : ""}`}
     >
-      {isMinimalEmbeddedView ? (
-        <>
-          <article className="roadTrips__statCard">
-            <span className="roadTrips__statLabel">Taken Trips</span>
-            <strong className="roadTrips__statValue">
-              {formatNumber(summary.taken.tripCount)}
-            </strong>
-          </article>
-          <article className="roadTrips__statCard">
-            <span className="roadTrips__statLabel">Miles</span>
-            <strong className="roadTrips__statValue">
-              {formatNumber(summary.taken.totalMiles)}
-            </strong>
-          </article>
-          <article className="roadTrips__statCard">
-            <span className="roadTrips__statLabel">Visited States</span>
-            <strong className="roadTrips__statValue">
-              {formatNumber(summary.taken.statesVisited.length)}
-            </strong>
-          </article>
-        </>
-      ) : (
-        <>
-          <article className="roadTrips__statCard">
-            <span className="roadTrips__statLabel">Trips Taken</span>
-            <strong className="roadTrips__statValue">
-              {formatNumber(summary.taken.tripCount)}
-            </strong>
-            <span className="roadTrips__statMeta">
-              {formatNumber(summary.taken.totalMiles)} miles logged
-            </span>
-          </article>
-          <article className="roadTrips__statCard">
-            <span className="roadTrips__statLabel">Trip Wishlist</span>
-            <strong className="roadTrips__statValue">
-              {formatNumber(summary.wishlist.tripCount)}
-            </strong>
-            <span className="roadTrips__statMeta">
-              {formatNumber(summary.wishlist.totalMiles)} planned miles
-            </span>
-          </article>
-          <article className="roadTrips__statCard">
-            <span className="roadTrips__statLabel">Visited States</span>
-            <strong className="roadTrips__statValue">
-              {formatNumber(summary.taken.statesVisited.length)}
-            </strong>
-            <span className="roadTrips__statMeta">
-              Filled in from completed trips
-            </span>
-          </article>
-          <article className="roadTrips__statCard">
-            <span className="roadTrips__statLabel">
-              All Covered U.S. States
-            </span>
-            <strong className="roadTrips__statValue">
-              {formatNumber(summary.totalStatesVisited.length)}
-            </strong>
-            <span className="roadTrips__statMeta">
-              Taken and wishlist combined
-            </span>
-          </article>
-        </>
-      )}
+      <article className="roadTrips__statCard">
+        <span className="roadTrips__statLabel">Trips Taken</span>
+        <strong className="roadTrips__statValue">
+          {formatNumber(summary.taken.tripCount)}
+        </strong>
+        <span className="roadTrips__statMeta">
+          {formatNumber(summary.taken.totalMiles)} miles logged
+        </span>
+      </article>
+      <article className="roadTrips__statCard">
+        <span className="roadTrips__statLabel">Trip Wishlist</span>
+        <strong className="roadTrips__statValue">
+          {formatNumber(summary.wishlist.tripCount)}
+        </strong>
+        <span className="roadTrips__statMeta">
+          {formatNumber(summary.wishlist.totalMiles)} planned miles
+        </span>
+      </article>
+      <article className="roadTrips__statCard">
+        <span className="roadTrips__statLabel">Visited States</span>
+        <strong className="roadTrips__statValue">
+          {formatNumber(summary.taken.statesVisited.length)}
+        </strong>
+        <span className="roadTrips__statMeta">
+          Filled in from completed trips
+        </span>
+      </article>
+      <article className="roadTrips__statCard">
+        <span className="roadTrips__statLabel">
+          All Covered U.S. States
+        </span>
+        <strong className="roadTrips__statValue">
+          {formatNumber(summary.totalStatesVisited.length)}
+        </strong>
+        <span className="roadTrips__statMeta">
+          Taken and wishlist combined
+        </span>
+      </article>
     </section>
   );
   const mapSection = (
@@ -550,6 +542,27 @@ function RoadTripShowcase({
           })}
         </MapContainer>
       </div>
+      {isMinimalEmbeddedView ? (
+        <dl className="roadTrips__mapStats">
+          <div>
+            <dt>Trips shown</dt>
+            <dd>{formatNumber(summary.totalTrips)}</dd>
+          </div>
+          <div>
+            <dt>Miles shown</dt>
+            <dd>{formatNumber(summary.totalMiles)}</dd>
+          </div>
+          <div className="roadTrips__mapStateCompletion">
+            <dt>State Completion</dt>
+            <dd>
+              {stateCompletion.visitedCount}/{stateCompletion.totalStates} visited
+              {" · "}
+              {stateCompletion.completionPercent}%
+              {completionMeter}
+            </dd>
+          </div>
+        </dl>
+      ) : null}
     </section>
   );
 
@@ -588,65 +601,53 @@ function RoadTripShowcase({
         </div>
       ) : null}
 
-      {mapFirst ? mapSection : summarySection}
-      {mapFirst ? summarySection : mapSection}
+      {!isMinimalEmbeddedView && !mapFirst ? summarySection : null}
+      {mapSection}
+      {!isMinimalEmbeddedView && mapFirst ? summarySection : null}
 
-      <section className="roadTrips__completionCard card-panel">
-        <div className="roadTrips__completionHeader">
-          <div>
-            <h2 className="roadTrips__sectionTitle">State Completion</h2>
-            {!isMinimalEmbeddedView ? (
+      {!isMinimalEmbeddedView ? (
+        <section className="roadTrips__completionCard card-panel">
+          <div className="roadTrips__completionHeader">
+            <div>
+              <h2 className="roadTrips__sectionTitle">State Completion</h2>
               <p className="roadTrips__sectionCopy">
                 Based on completed trips only. Wishlist routes do not count
                 toward visited-state completion.
               </p>
-            ) : null}
+            </div>
+            <div
+              className="roadTrips__completionBadge"
+              title={
+                stateCompletion.remainingCount > 0
+                  ? `States remaining: ${remainingStatesTooltip}`
+                  : "All tracked states are complete."
+              }
+            >
+              {stateCompletion.remainingCount} remaining
+            </div>
           </div>
-          <div
-            className="roadTrips__completionBadge"
-            title={
-              stateCompletion.remainingCount > 0
-                ? `States remaining: ${remainingStatesTooltip}`
-                : "All tracked states are complete."
-            }
-          >
-            {stateCompletion.remainingCount} remaining
+          {completionMeter}
+          <div className="roadTrips__completionStats">
+            <span>
+              {stateCompletion.visitedCount}/{stateCompletion.totalStates} states
+              visited
+            </span>
+            <span>{stateCompletion.completionPercent}% complete</span>
           </div>
-        </div>
-        <div
-          className="roadTrips__completionMeter"
-          aria-label={`${stateCompletion.visitedCount} of ${stateCompletion.totalStates} states visited`}
-        >
-          <div
-            className="roadTrips__completionFill"
-            style={{
-              width: `${stateCompletion.completionPercent}%`,
-              background: `linear-gradient(90deg, ${effectiveAppearanceSettings.takenLineColor} 0%, ${effectiveAppearanceSettings.takenStateFillColor} 100%)`,
-            }}
-          />
-        </div>
-        <div className="roadTrips__completionStats">
-          <span>
-            {stateCompletion.visitedCount}/{stateCompletion.totalStates} states
-            visited
-          </span>
-          <span>{stateCompletion.completionPercent}% complete</span>
-        </div>
-      </section>
+        </section>
+      ) : null}
 
-      {additionalVisitedPlaces.length > 0 ? (
+      {!isMinimalEmbeddedView && additionalVisitedPlaces.length > 0 ? (
         <section className="roadTrips__completionCard card-panel">
           <div className="roadTrips__sectionHeader roadTrips__sectionHeader--stacked">
             <div>
               <h2 className="roadTrips__sectionTitle">
                 Additional Visited Places
               </h2>
-              {!isMinimalEmbeddedView ? (
-                <p className="roadTrips__sectionCopy">
-                  Non-U.S. provinces, territories, and states reached on
-                  completed trips.
-                </p>
-              ) : null}
+              <p className="roadTrips__sectionCopy">
+                Non-U.S. provinces, territories, and states reached on
+                completed trips.
+              </p>
             </div>
           </div>
           <div className="roadTrips__stateList">

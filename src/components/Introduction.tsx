@@ -133,18 +133,15 @@ const Introduction: React.FC = () => {
               showHint={false}
             />
 
-            <div className="roadTrips__embedCallout card-panel">
-              <p className="roadTrips__embedCalloutCopy">
-                If you want to build a map like this for yourself, build it
-                here.
-              </p>
+            <p className="roadTrips__embedCallout">
               <a
                 className="roadTrips__embedCalloutLink"
                 href="/sideProjects/roadTrips"
               >
-                Open the Road Trip Atlas builder
+                Open the Road Trip Atlas builder to build your own
+                <i className="material-icons" aria-hidden="true">arrow_forward</i>
               </a>
-            </div>
+            </p>
 
             <p>
               As my youngest daughter grows older I would like to get back to

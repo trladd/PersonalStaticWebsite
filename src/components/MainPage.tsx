@@ -42,128 +42,130 @@ const MainPage: React.FC = () => {
               These projects are where I explore product ideas, sharpen my
               engineering skills, and build tools around problems I care about.
             </p>
-            <div className="card">
-              <div className="card-image waves-effect waves-block waves-light">
-                <img
-                  className="activator"
-                  src="images/emaily.PNG"
-                  alt="Emaily survey application preview"
-                />
+            <div className="portfolio-cards">
+              <div className="card">
+                <div className="card-image waves-effect waves-block waves-light">
+                  <img
+                    className="activator"
+                    src="images/emaily.PNG"
+                    alt="Emaily survey application preview"
+                  />
+                </div>
+                <div className="card-content">
+                  <span className="card-title activator grey-text text-darken-4">
+                    Emaily Survey Application (Earlier Project)
+                    <i className="material-icons right">more_vert</i>
+                  </span>
+                  <p>
+                    <a
+                      href="https://github.com/trladd/EmailyUdemyCourseRepo"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      View the source on GitHub
+                    </a>
+                  </p>
+                </div>
+                <div className="card-reveal">
+                  <span className="card-title grey-text text-darken-4">
+                    Emaily Survey Application (Earlier Project)
+                    <i className="material-icons right">close</i>
+                  </span>
+                  <p>
+                    I originally built Emaily after completing a full-stack
+                    JavaScript course, then expanded the course foundation with
+                    LinkedIn and Google OAuth, custom web surveys, reusable survey
+                    templates, and richer account management. The hosted demo is
+                    retired, but the project remains a useful snapshot of my
+                    earlier full-stack work.
+                  </p>
+                </div>
               </div>
-              <div className="card-content">
-                <span className="card-title activator grey-text text-darken-4">
-                  Emaily Survey Application (Earlier Project)
-                  <i className="material-icons right">more_vert</i>
-                </span>
-                <p>
-                  <a
-                    href="https://github.com/trladd/EmailyUdemyCourseRepo"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    View the source on GitHub
-                  </a>
-                </p>
-              </div>
-              <div className="card-reveal">
-                <span className="card-title grey-text text-darken-4">
-                  Emaily Survey Application (Earlier Project)
-                  <i className="material-icons right">close</i>
-                </span>
-                <p>
-                  I originally built Emaily after completing a full-stack
-                  JavaScript course, then expanded the course foundation with
-                  LinkedIn and Google OAuth, custom web surveys, reusable survey
-                  templates, and richer account management. The hosted demo is
-                  retired, but the project remains a useful snapshot of my
-                  earlier full-stack work.
-                </p>
-              </div>
-            </div>
 
-            <div className="card">
-              <div className="card-image waves-effect waves-block waves-light">
-                <img
-                  className="activator"
-                  src="images/tctd_main_logo_cropped.png"
-                  alt="True Cost To Drive project logo"
-                />
+              <div className="card">
+                <div className="card-image waves-effect waves-block waves-light">
+                  <img
+                    className="activator"
+                    src="images/tctd_main_logo_cropped.png"
+                    alt="True Cost To Drive project logo"
+                  />
+                </div>
+                <div className="card-content">
+                  <span className="card-title activator grey-text text-darken-4">
+                    TrueCostToDrive.com
+                    <i className="material-icons right">more_vert</i>
+                  </span>
+                  <p>
+                    <a
+                      href="https://www.truecosttodrive.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Visit the standalone site
+                    </a>
+                  </p>
+                  <p>
+                    <a href="/sideProjects/trueCostToDrive">
+                      Open it here inside my side projects
+                    </a>
+                  </p>
+                </div>
+                <div className="card-reveal">
+                  <span className="card-title grey-text text-darken-4">
+                    TrueCostToDrive.com
+                    <i className="material-icons right">close</i>
+                  </span>
+                  <p>
+                    True Cost To Drive is my deeper dive into helping people
+                    understand what vehicle ownership is really costing them. It
+                    goes beyond fuel economy to explore insurance, maintenance,
+                    depreciation, acquisition decisions, trip planning, and how
+                    different vehicles shape a household budget.
+                  </p>
+                  <p>
+                    I am building it as a standalone product so it has room to
+                    grow beyond a side-project calculator into a more guided and
+                    complete ownership-planning experience.
+                  </p>
+                </div>
               </div>
-              <div className="card-content">
-                <span className="card-title activator grey-text text-darken-4">
-                  TrueCostToDrive.com
-                  <i className="material-icons right">more_vert</i>
-                </span>
-                <p>
-                  <a
-                    href="https://www.truecosttodrive.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Visit the standalone site
-                  </a>
-                </p>
-                <p>
-                  <a href="/sideProjects/trueCostToDrive">
-                    Open it here inside my side projects
-                  </a>
-                </p>
-              </div>
-              <div className="card-reveal">
-                <span className="card-title grey-text text-darken-4">
-                  TrueCostToDrive.com
-                  <i className="material-icons right">close</i>
-                </span>
-                <p>
-                  True Cost To Drive is my deeper dive into helping people
-                  understand what vehicle ownership is really costing them. It
-                  goes beyond fuel economy to explore insurance, maintenance,
-                  depreciation, acquisition decisions, trip planning, and how
-                  different vehicles shape a household budget.
-                </p>
-                <p>
-                  I am building it as a standalone product so it has room to
-                  grow beyond a side-project calculator into a more guided and
-                  complete ownership-planning experience.
-                </p>
-              </div>
-            </div>
 
-            <div className="card">
-              <div className="card-image waves-effect waves-block waves-light">
-                <img
-                  className="activator"
-                  src="images/wrx.JPG"
-                  alt="Road Trip Atlas project preview"
-                />
-              </div>
-              <div className="card-content">
-                <span className="card-title activator grey-text text-darken-4">
-                  Road Trip Atlas
-                  <i className="material-icons right">more_vert</i>
-                </span>
-                <p>
-                  <a href="/sideProjects/roadTrips">
-                    Explore the reusable trip map and summary dashboard
-                  </a>
-                </p>
-              </div>
-              <div className="card-reveal">
-                <span className="card-title grey-text text-darken-4">
-                  Road Trip Atlas
-                  <i className="material-icons right">close</i>
-                </span>
-                <p>
-                  This side project is a reusable road-trip tracker that lets me
-                  load many multi-stop routes onto one map, shade the states I
-                  have covered, and keep wishlist trips in the same view without
-                  losing the distinction between planned and completed travel.
-                </p>
-                <p>
-                  The component is driven by config data so I can keep adding
-                  trips over time and have the cumulative miles, trip counts,
-                  and state coverage update automatically.
-                </p>
+              <div className="card">
+                <div className="card-image waves-effect waves-block waves-light">
+                  <img
+                    className="activator portfolio-cardPhoto"
+                    src="images/wrx.JPG"
+                    alt="Road Trip Atlas project preview"
+                  />
+                </div>
+                <div className="card-content">
+                  <span className="card-title activator grey-text text-darken-4">
+                    Road Trip Atlas
+                    <i className="material-icons right">more_vert</i>
+                  </span>
+                  <p>
+                    <a href="/sideProjects/roadTrips">
+                      Explore the reusable trip map and summary dashboard
+                    </a>
+                  </p>
+                </div>
+                <div className="card-reveal">
+                  <span className="card-title grey-text text-darken-4">
+                    Road Trip Atlas
+                    <i className="material-icons right">close</i>
+                  </span>
+                  <p>
+                    This side project is a reusable road-trip tracker that lets me
+                    load many multi-stop routes onto one map, shade the states I
+                    have covered, and keep wishlist trips in the same view without
+                    losing the distinction between planned and completed travel.
+                  </p>
+                  <p>
+                    The component is driven by config data so I can keep adding
+                    trips over time and have the cumulative miles, trip counts,
+                    and state coverage update automatically.
+                  </p>
+                </div>
               </div>
             </div>
 
