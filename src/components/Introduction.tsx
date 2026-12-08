@@ -111,11 +111,34 @@ const Introduction: React.FC = () => {
               Dakotas and plain states to Indiana.
             </p>
 
-            <img
-              className="materialboxed responsive-img mainImage"
-              src="images/wrx.JPG"
-              alt="Trevar's Subaru WRX on a road trip"
-            />
+            <div className="road-trip-photos">
+              <figure>
+                <img
+                  className="materialboxed responsive-img"
+                  src="/images/wrx.JPG"
+                  alt="Trevar's Subaru WRX on a road trip"
+                  width="3888"
+                  height="2592"
+                  loading="lazy"
+                />
+                <figcaption>My Subaru WRX</figcaption>
+              </figure>
+              <figure>
+                <img
+                  className="materialboxed responsive-img"
+                  src="/images/road-trip-waterfront-sunset.jpg"
+                  alt="Pink sunset reflected in the water behind a row of boat docks"
+                  width="640"
+                  height="360"
+                  loading="lazy"
+                />
+                <figcaption>
+                  <a href="https://www.instagram.com/trevarladd/p/Deb8VAZEeKl/">
+                    Sunset by the water on Instagram
+                  </a>
+                </figcaption>
+              </figure>
+            </div>
             <p>
               Below you can see a map of various road trips I've gone on, and
               some that I would really like to do. The blue line represents that
