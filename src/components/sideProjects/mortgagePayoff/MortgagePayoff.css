@@ -1,0 +1,497 @@
+.mortgage {
+  --mortgage-ink: #23322c;
+  --mortgage-muted: #52615a;
+  --mortgage-accent: #276455;
+  --mortgage-baseline: #687b72;
+  --mortgage-interest: #9a572d;
+  --mortgage-investment: #365ba7;
+  --mortgage-alternate: #984875;
+  --mortgage-surface: #fff;
+  --mortgage-subtle: #f3f6f2;
+  --mortgage-line: #d9e2db;
+  width: min(calc(100% - 28px), 1080px);
+  margin: 0 auto;
+  padding: 28px 0 40px;
+  color: var(--mortgage-ink);
+  font-size: 1rem;
+}
+
+.dark-mode .mortgage {
+  --mortgage-ink: #edf3ef;
+  --mortgage-muted: #bac8c0;
+  --mortgage-accent: #86cdbc;
+  --mortgage-baseline: #aab7b0;
+  --mortgage-interest: #edaf86;
+  --mortgage-investment: #9cb9ff;
+  --mortgage-alternate: #f1a8d3;
+  --mortgage-surface: #1b2420;
+  --mortgage-subtle: #232f2a;
+  --mortgage-line: #43534b;
+}
+
+.mortgage h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 5vw, 2.7rem);
+  font-weight: 650;
+}
+
+.mortgage h2 {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+
+.mortgage__header,
+.mortgage__sectionHead,
+.mortgage__scheduleControls,
+.mortgage__pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.mortgage__header {
+  margin-bottom: 18px;
+}
+
+.mortgage__header p {
+  margin: 6px 0 0;
+  color: var(--mortgage-muted);
+}
+
+.mortgage__example {
+  width: min(100%, 350px);
+}
+
+.mortgage__card {
+  margin-bottom: 14px;
+  padding: clamp(12px, 2.5vw, 22px);
+  border: 1px solid var(--mortgage-line);
+  border-radius: 12px;
+  background: var(--mortgage-surface);
+}
+
+.mortgage__fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+  gap: 10px 14px;
+}
+
+.mortgage__field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--mortgage-ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.mortgage .mortgage__field input,
+.mortgage select.browser-default {
+  width: 100%;
+  height: 42px;
+  margin: 0;
+  padding: 0 9px;
+  box-sizing: border-box;
+  border: 1px solid var(--mortgage-line);
+  border-radius: 6px;
+  background: var(--mortgage-surface);
+  color: var(--mortgage-ink);
+  font: inherit;
+}
+
+.mortgage .mortgage__field input::placeholder {
+  color: var(--mortgage-muted);
+  font-weight: 400;
+}
+
+.mortgage__target {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 290px));
+  align-items: start;
+  gap: 6px 14px;
+  margin-block: 12px;
+}
+
+.mortgage__minimum {
+  display: grid;
+  gap: 4px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.mortgage__minimum strong {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  padding-inline: 9px;
+  border-radius: 6px;
+  background: var(--mortgage-subtle);
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.mortgage__difference {
+  display: grid;
+  gap: 2px;
+  color: var(--mortgage-muted);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.mortgage__difference:not(:empty) {
+  margin-top: 4px;
+}
+
+.mortgage__minimum small,
+.mortgage__difference small {
+  color: var(--mortgage-muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.mortgage__target p {
+  grid-column: 1 / -1;
+}
+
+.mortgage__target p,
+.mortgage__detailBody p,
+.mortgage__note {
+  margin: 6px 0;
+  color: var(--mortgage-muted);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.mortgage__advanced details {
+  border-top: 1px solid var(--mortgage-line);
+}
+
+.mortgage__advanced summary {
+  padding: 10px 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.mortgage__advanced .mortgage__check + .mortgage__fields {
+  margin-top: 10px;
+}
+
+.mortgage__detailBody {
+  margin: 0 0 12px;
+}
+
+.mortgage__detailBody > p:first-child {
+  margin: 0 0 10px;
+}
+
+.mortgage__extra {
+  min-inline-size: 0;
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--mortgage-line);
+  border-radius: 7px;
+}
+
+.mortgage__extra legend {
+  padding-inline: 4px;
+  font-weight: 600;
+}
+
+.mortgage__check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mortgage-ink);
+  font-size: 0.95rem;
+}
+
+.mortgage .mortgage__check input[type="checkbox"] {
+  position: static;
+  opacity: 1;
+  pointer-events: auto;
+  accent-color: var(--mortgage-accent);
+}
+
+.mortgage .mortgage__check input[type="checkbox"] + span {
+  padding: 0;
+  height: auto;
+  color: inherit;
+  font: inherit;
+}
+
+.mortgage .mortgage__check input[type="checkbox"] + span::before,
+.mortgage .mortgage__check input[type="checkbox"] + span::after {
+  content: none;
+}
+
+.mortgage__button,
+.mortgage__choice button,
+.mortgage__textButton {
+  min-height: 38px;
+  padding: 5px 10px;
+  border: 1px solid var(--mortgage-line);
+  border-radius: 6px;
+  background: var(--mortgage-surface);
+  color: var(--mortgage-ink);
+  cursor: pointer;
+  font: inherit;
+}
+
+.mortgage__textButton {
+  padding-left: 0;
+  border: 0;
+  color: var(--mortgage-accent);
+  text-decoration: underline;
+}
+
+.mortgage__button:hover:not(:disabled),
+.mortgage__choice button:hover,
+.mortgage__choice button[aria-pressed="true"] {
+  background: var(--mortgage-subtle);
+  border-color: var(--mortgage-accent);
+}
+
+.mortgage__button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.mortgage__metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+  gap: 1px;
+  margin: 0 0 10px;
+  overflow: hidden;
+  border: 1px solid var(--mortgage-line);
+  border-radius: 7px;
+  background: var(--mortgage-line);
+}
+
+.mortgage__metrics > div {
+  padding: 8px 10px;
+  background: var(--mortgage-subtle);
+}
+
+.mortgage__metrics dt {
+  font-size: 0.8rem;
+  color: var(--mortgage-muted);
+}
+
+.mortgage__metrics dd {
+  margin: 3px 0 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.mortgage__sectionHead h2 {
+  margin: 0;
+}
+
+.mortgage__choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 0.9rem;
+}
+
+.mortgage__chart {
+  container: mortgage-chart / inline-size;
+  height: clamp(280px, 50vw, 360px);
+  margin-top: 10px;
+}
+
+.mortgage__chartView {
+  margin-top: 8px;
+}
+
+.mortgage__chartDialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(12px, 2vw, 28px);
+  box-sizing: border-box;
+  border: 0;
+  background: var(--mortgage-surface);
+  color: var(--mortgage-ink);
+}
+
+.mortgage__chartDialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.mortgage__chartDialog .mortgage__chart {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+}
+
+.mortgage__tooltip {
+  box-sizing: border-box;
+  max-width: min(680px, 100cqw, calc(100vw - 42px));
+  padding: 9px;
+  border: 1px solid var(--mortgage-line);
+  border-radius: 6px;
+  background: var(--mortgage-surface);
+  color: var(--mortgage-ink);
+  font-size: 0.82rem;
+}
+
+.mortgage__table th,
+.mortgage__table td,
+.mortgage__tooltip th,
+.mortgage__tooltip td {
+  padding: 5px 7px;
+  border: 0;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.mortgage__table th:first-child,
+.mortgage__tooltip th:first-child {
+  text-align: left;
+}
+
+.mortgage__tooltip th {
+  white-space: normal;
+}
+
+.mortgage__tooltipPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 10px;
+}
+
+.mortgage__tooltipPair span:last-child {
+  color: var(--mortgage-muted);
+}
+
+.mortgage__tooltipLabels {
+  margin-top: 2px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.mortgage__tooltip td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.mortgage__scheduleControls select.browser-default {
+  width: auto;
+  font-size: 0.9rem;
+}
+
+.mortgage__tableScroll {
+  margin-top: 8px;
+  overflow-x: auto;
+}
+
+.mortgage__table thead,
+.mortgage__table tbody tr:nth-child(even) {
+  background: var(--mortgage-subtle);
+}
+
+.mortgage__pagination {
+  justify-content: center;
+  margin-top: 10px;
+  font-size: 0.9rem;
+}
+
+.mortgage__empty {
+  padding: 12px;
+  border-radius: 7px;
+  background: var(--mortgage-subtle);
+  color: var(--mortgage-ink);
+}
+
+.mortgage__chartPending h2 {
+  display: none;
+}
+
+@media (min-width: 1000px) {
+  .mortgage {
+    width: calc(100% - clamp(32px, 4vw, 96px));
+  }
+
+  .mortgage__workspace {
+    display: grid;
+    grid-template-columns: clamp(410px, 41vw, 640px) minmax(0, 1fr);
+    grid-template-areas: "inputs chart" "summary chart";
+    align-items: start;
+    gap: 14px clamp(14px, 1.6vw, 28px);
+    margin-bottom: 14px;
+  }
+
+  .mortgage__inputs {
+    grid-area: inputs;
+    margin-bottom: 0;
+  }
+
+  .mortgage__summary {
+    grid-area: summary;
+  }
+
+  .mortgage__summary > :last-child {
+    margin-bottom: 0;
+  }
+
+  .mortgage__chartCard {
+    position: sticky;
+    z-index: 1;
+    top: 76px;
+    grid-area: chart;
+    min-width: 0;
+    margin-bottom: 0;
+  }
+
+  .mortgage__chartCard > .mortgage__chart {
+    height: clamp(320px, calc(100vh - 205px), 720px);
+  }
+
+  .mortgage__chartPending {
+    padding: clamp(12px, 2.5vw, 22px);
+    border: 1px solid var(--mortgage-line);
+    border-radius: 12px;
+    background: var(--mortgage-surface);
+  }
+
+  .mortgage__chartPending h2 {
+    display: block;
+  }
+
+  .mortgage__chartPending .mortgage__empty {
+    margin-bottom: 0;
+  }
+}
+
+@container mortgage-chart (max-width: 540px) {
+  .mortgage__tooltipPair {
+    grid-template-columns: 1fr;
+    gap: 1px;
+  }
+
+  .mortgage__tooltip th,
+  .mortgage__tooltip td {
+    padding: 3px 4px;
+  }
+}
+
+@media (max-width: 570px) {
+  .mortgage__target {
+    grid-template-columns: 1fr;
+  }
+
+  .mortgage__tooltip {
+    font-size: 0.75rem;
+  }
+}

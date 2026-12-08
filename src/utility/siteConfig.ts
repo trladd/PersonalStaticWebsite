@@ -5,6 +5,7 @@ import SiteDebugTools from "../components/sideProjects/siteDebugTools/SiteDebugT
 import CarCost from "../components/sideProjects/carCost/CarCost";
 import TrueCostToDriveEmbed from "../components/sideProjects/trueCostToDrive/TrueCostToDriveEmbed";
 import RoadTrips from "../components/sideProjects/roadTrips/RoadTrips";
+import MortgagePayoff from "../components/sideProjects/mortgagePayoff/MortgagePayoff";
 
 interface ComponentWithNavWrapperRefProps {
   navWrapperRef: React.RefObject<HTMLDivElement>;
@@ -109,6 +110,12 @@ const sideProjects: {
     label: "Road Trip Atlas",
     icon: "map",
     component: RoadTrips as ComponentWithNavWrapperRef,
+  },
+  {
+    link: "/sideProjects/mortgagePayoff",
+    label: "Mortgage Payoff Calculator",
+    icon: "home",
+    component: MortgagePayoff as ComponentWithNavWrapperRef,
   },
   {
     link: "/sideProjects/numeronym",
