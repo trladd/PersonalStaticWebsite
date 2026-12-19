@@ -6,6 +6,7 @@ import CarCost from "../components/sideProjects/carCost/CarCost";
 import TrueCostToDriveEmbed from "../components/sideProjects/trueCostToDrive/TrueCostToDriveEmbed";
 import RoadTrips from "../components/sideProjects/roadTrips/RoadTrips";
 import MortgagePayoff from "../components/sideProjects/mortgagePayoff/MortgagePayoff";
+import Sparkleberry from "../components/sideProjects/sparkleberry/Sparkleberry";
 
 interface ComponentWithNavWrapperRefProps {
   navWrapperRef: React.RefObject<HTMLDivElement>;
@@ -104,6 +105,12 @@ const sideProjects: {
     label: "Car Cost Calculator",
     icon: "directions_car",
     component: CarCost as ComponentWithNavWrapperRef,
+  },
+  {
+    link: "/sideProjects/sparkleberry/index.html",
+    label: "Sparkleberry Kingdom",
+    icon: "videogame_asset",
+    component: Sparkleberry as ComponentWithNavWrapperRef,
   },
   {
     link: "/sideProjects/roadTrips",

@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#251b42"><meta name="description" content="Explore Sparkleberry Kingdom with the royal family. Every map stop has its own adventure."><title>Sparkleberry Kingdom</title>
+<link rel="manifest" href="./sparkleberry.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icons/sparkleberry.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/sparkleberry-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sparkleberry">
+<style>
+:root{color-scheme:dark;--night:#22193b;--paper:#fff4dc;--ink:#39274b;--plum:#50336a;--gold:#ffd77d;font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;color:#fff7e9;background:radial-gradient(ellipse at 47% 0,#49356b,#211932 66%);min-height:100dvh}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #8be8ff;outline-offset:4px}button[hidden],[hidden]{display:none!important}.shell{max-width:1050px;margin:auto;padding:14px clamp(10px,3vw,32px) 24px}.mast{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:1px 2px 12px}.mast p,.scene-kicker{margin:0;color:#ffd78f;font-size:.86rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800}h1{font-family:Georgia,serif;font-size:clamp(1.7rem,5.3vw,3rem);margin:2px 0;line-height:1.04;font-weight:normal}h2{font-family:Georgia,serif;line-height:1.11;font-size:clamp(1.35rem,3.4vw,2rem);margin:3px 0 7px}.tag{border:1px solid #c6abc388;border-radius:50px;padding:7px 12px;font-size:.85rem;text-align:center;line-height:1.16;color:#ffebc6}.frame{position:relative;overflow:hidden;border-radius:24px;border:2px solid #bca0bb;background:#614b80;box-shadow:0 12px 32px #140e25a0;isolation:isolate}.art{width:100%;height:auto;display:block;user-select:none}.map-tap{cursor:crosshair}.scene-kicker{position:absolute;top:12px;left:12px;padding:7px 10px;border-radius:8px;background:#291e47dc;pointer-events:none}.map-pin{position:absolute;transform:translate(-50%,-50%);padding:5px 11px;min-height:40px;min-width:44px;white-space:nowrap;color:#271e3c;background:#ffefd4;border:2px solid #fff6e4;border-radius:14px;box-shadow:0 3px 0 #4d3257;font-size:clamp(.72rem,2.4vw,.95rem);font-weight:900}.map-pin.hot{background:#ffd77d;border-color:#fff1ca}.map-pin:hover,.spot:hover{background:white}.hero-token{position:absolute;transform:translate(-50%,-84%);width:clamp(30px,6.1vw,51px);height:auto;pointer-events:none;filter:drop-shadow(0 3px 2px #29203788);transition:left .65s ease,top .65s ease}.hero-token svg{width:100%;display:block}.panel{background:var(--paper);color:var(--ink);border-radius:19px;padding:14px clamp(13px,3vw,23px);margin-top:13px;box-shadow:0 5px 0 #bf94b3}.panel p{font-size:1rem;line-height:1.45;margin:4px 0 11px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pill,.go,.quiet{border-radius:12px;padding:9px 14px;min-height:44px;font-weight:800;border:2px solid transparent;line-height:1.15}.pill,.quiet{background:#ebd7ea;color:#422a54}.pill[aria-pressed=true]{background:#553970;color:#fff4df;border-color:#553970}.go{background:#5b3d76;color:#fff8e7}.go:hover,.pill:hover,.quiet:hover{border-color:#9c7096}.quiet{background:transparent;border-color:#c1a6c3;color:#4c3367}.controls{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between}.controls .row{gap:5px}.keys button{min-width:44px;min-height:44px;border-radius:10px;background:#3d2c57;color:#ffefd7;border:1px solid #a184aa;font-size:1rem;padding:2px 8px}.legend{color:#f4e0da;font-size:.87rem;margin:0}.replay{margin-left:auto}.spot{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #fff1c7;background:#ffe0a3;color:#4c2b46;width:clamp(37px,7vw,48px);height:clamp(37px,7vw,48px);font-size:1.18rem;font-weight:900;box-shadow:0 3px 0 #66465c}.spot.found{background:#c3e6b3;border-color:#edffe2}.hud{position:absolute;right:12px;top:12px;background:#33264ce8;border:1px solid #ffe5ba84;color:#fff2cd;border-radius:10px;padding:6px 9px;font-weight:800;font-size:.87rem;pointer-events:none}.portraits{display:flex;gap:5px;position:absolute;left:8px;bottom:2px;pointer-events:none}.portraits svg{width:clamp(42px,10vw,92px);height:auto;filter:drop-shadow(0 3px 2px #4c327633)}.dialog{min-height:2.9em}.dialog strong{color:#59396e}.small{font-size:.88rem!important;color:#664f6d}.quest-actions{justify-content:space-between}.caption{margin:8px 1px 0;color:#e8d6ef;font-size:.88rem}@media(max-width:520px){.mast{margin-bottom:9px}.tag{font-size:.72rem;padding:6px 8px}.frame{border-radius:17px}.map-pin{padding:4px 6px;border-radius:10px;min-height:37px}.scene-kicker{font-size:.7rem;top:6px;left:6px}.hud{right:6px;top:6px;font-size:.75rem}.panel{margin-top:10px}.controls{gap:6px}.legend{max-width:180px}}@media(prefers-reduced-motion:reduce){.hero-token{transition:none}}
+
+.mast-tools{display:flex;align-items:center;gap:8px;flex-shrink:0}.voice{background:#3d2c57;color:#ffeed2;border:1px solid #c4a6c9;border-radius:12px;min-height:44px;padding:6px 10px;font-weight:800}.voice[aria-pressed=true]{background:#f7d78d;color:#3b284a}.map-pin.locked{background:#ded5e6;color:#3c3250;border-color:#f6ecfb}.map-pin.locked::after{content:" 🔒"}.progress-banner{font-weight:800;color:#ffdda2;padding-right:5px}.panel .mission-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin:11px 0}.mission-card{padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px solid #ddc5d3;border-radius:12px;background:#fff9ef}.mission-card span{display:block;font-size:.88rem;line-height:1.25;color:#654d70;margin-top:3px}.mission-card .go{flex-shrink:0}.choices{display:flex;flex-wrap:wrap;gap:8px;margin:5px 0 12px}.choices .pill{flex:1 1 175px;text-align:left}.choices .pill:hover{background:#e3c6e2}.scene-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.scene-heading h2{flex:1 1 auto}.voiceReplay{font-size:.86rem;padding:6px 9px}.controls .map-status{display:flex;gap:4px;flex-direction:column}.panel .nudge{color:#5c4161;font-weight:800}.panel .try-again{color:#773342}.choices button:focus-visible,.panel button:focus-visible{outline-color:#644582}.completion{color:#345740!important}.art-stage{background:#53396d}.alt-art{min-height:118px}.caption{line-height:1.33}@media(max-width:520px){.tag{display:none}.map-pin{font-size:.73rem}.mast-tools{gap:0}.voice{font-size:.76rem}.progress-banner{font-size:.82rem}.choices .pill{flex:1 1 135px}.dialog{min-height:0}}
+
+.route-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0 10px}.route-top .quiet{color:#fff4dc;border-color:#ac8cae}.route-top h2{margin:0}.map-action{margin-top:9px}.meter-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:0 0 10px}.meter-group{background:#3a2c56;border:1px solid #8b739d;padding:8px 11px;border-radius:12px}.meter-label{display:flex;justify-content:space-between;gap:6px;font-size:.85rem;line-height:1.24;font-weight:800;color:#ffebc6;margin-bottom:5px}.meter{width:100%;height:10px;display:block;border:0;border-radius:999px;overflow:hidden;appearance:none;-webkit-appearance:none;background:#20182e}.meter::-webkit-progress-bar{background:#20182e;border-radius:999px}.meter::-webkit-progress-value{background:linear-gradient(90deg,#93c9b4,#d7eaa4);border-radius:999px}.meter::-moz-progress-bar{background:#b7dcaa;border-radius:999px}.mission-meter{margin:9px 0 12px}.mission-meter .meter-label{color:#543964}.mission-meter .meter,.mission-meter .meter::-webkit-progress-bar{background:#e3d1e4}.mission-meter .meter::-webkit-progress-value{background:linear-gradient(90deg,#755093,#a368a6)}.mission-meter .meter::-moz-progress-bar{background:#85559a}.map-pin.visited{background:#dbedd6}.map-pin.complete::after{content:' ✓';color:#185d52}.overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.region-card{display:flex;flex-direction:column;align-items:start;gap:5px;text-align:left;background:#3a2b53;border:1px solid #a48aab;color:#ffedcf;border-radius:12px;padding:10px 12px;min-height:68px;font:inherit;font-size:.84rem}.region-card strong{font-size:.97rem}.region-card[aria-current=true]{background:#65517b;border-color:#e2bad1}.region-card:disabled{color:#e0cde8;opacity:.85;cursor:default}.region-card span{line-height:1.22}.region-card:hover:not(:disabled){background:#56436d}@media(max-width:540px){.meter-card{gap:6px}.meter-group{padding:7px}.meter-label{font-size:.75rem}.overview{gap:5px}.region-card{padding:8px 6px;font-size:.75rem}.region-card strong{font-size:.8rem}.route-top{align-items:center}.route-top .quiet{padding:7px 9px;font-size:.79rem}}
+
+.overview{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.mast-tools{gap:6px}.mast-tools .tag{display:none}.cast-button{min-height:44px;padding:5px 9px;max-width:130px;border-radius:12px;background:#f3dfab;color:#3b244c;border:1px solid #ffe4a8;font-size:.8rem;font-weight:800;line-height:1.16}.cast-button span{display:block;font-size:.72rem;font-weight:600}.choose-dialog{width:min(92vw,450px);max-height:90dvh;box-sizing:border-box;border:2px solid #c09bc4;border-radius:22px;color:#422b57;background:#fff5de;padding:14px;box-shadow:0 15px 70px #1a112f}.choose-dialog::backdrop{background:#19102cd9}.pick-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.pick-head h2{margin:0}.pick-head .quiet{min-width:44px;padding:6px 10px}.choose-dialog .caption{color:#63446d;margin:6px 0 9px}.character-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#ad7cad #f5e6ed;border-radius:15px;position:relative;touch-action:pan-x pan-y}.character-card{flex:0 0 100%;scroll-snap-align:start;text-align:center;min-height:240px;background:radial-gradient(ellipse at 50% 0,#f8eadf,#eacfea);border:1px solid #d7b6ca;border-radius:15px;padding:8px 10px 14px}.character-card h3{font-family:Georgia,serif;font-size:1.45rem;margin:4px 0;color:#4e3262}.character-card p{margin:4px auto 10px;color:#5d4866}.character-card small{font-size:.77rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.pick-sprite svg{width:min(88px,22vw);height:auto;display:block;margin:0 auto}.pick-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:9px}.pick-nav .quiet:disabled{opacity:.42;cursor:default}.pick-nav span{font-weight:900}.choose-dialog button:focus-visible{outline-color:#583872}.hero-token.guest{width:clamp(37px,8vw,66px)}@media(max-width:520px){.overview{grid-template-columns:repeat(2,minmax(0,1fr))}.cast-button{font-size:.72rem;min-width:70px;padding:4px 5px}.cast-button span{font-size:.67rem}.mast-tools{gap:4px}h1{font-size:clamp(1.3rem,5.5vw,1.65rem)}.mast p{font-size:.7rem}.voice{padding:4px 6px}}
+
+.full-toggle{white-space:nowrap}.game-wide .shell{max-width:1440px;padding-inline:clamp(5px,1.4vw,20px)}.game-wide .mast p{display:none}.game-wide .mast{margin-bottom:7px}.game-wide .frame{border-radius:14px}@media(max-width:590px){.full-toggle span{display:none}.full-toggle{min-width:36px;font-size:1rem}.mast-tools{gap:4px}}
+
+.save-tools{margin-top:12px;color:#ffebcb;background:#3a2b53;border:1px solid #8b739d;border-radius:12px;padding:8px 11px}.save-tools summary{cursor:pointer;font-weight:800;min-height:34px;line-height:34px}.save-tools p{margin:5px 0 9px;color:#f3e3f4}.save-tools .quiet{color:#fff4dc}.save-tools .quiet:hover{background:#4d3a62}.save-tools [role=status]{min-height:1.25em;font-weight:700}
+</style></head>
+<body><audio id="speechAudio" preload="none"></audio><main class="shell">
+<header class="mast"><div><p>A playable bedtime story</p><h1>Sparkleberry Kingdom</h1></div><div class="mast-tools"><button class="cast-button" id="changeCharacter" type="button" aria-label="Change character">Character<span id="heroName">Blakely</span></button><button class="voice" id="voiceToggle" aria-pressed="false" type="button">🔇 Voices off</button><button type="button" id="fullToggle" class="voice full-toggle" aria-pressed="false" title="Full screen" aria-label="Full screen">⛶ <span>Full screen</span></button></div></header>
+<section id="world" aria-label="Explore the kingdom">
+<div class="meter-card" aria-label="Kingdom progress">
+<div class="meter-group"><div class="meter-label"><span>Missions complete</span><span id="progress" aria-live="polite"></span></div><progress class="meter" id="worldMeter" aria-label="Missions completed" value="0" max="5"></progress></div>
+<div class="meter-group"><div class="meter-label"><span>Maps unlocked</span><span id="mapProgress"></span></div><progress class="meter" id="mapMeter" aria-label="Maps unlocked" value="1" max="3"></progress></div></div>
+<div class="route-top"><h2 id="regionTitle">Castle Grounds</h2><button id="exitRegion" class="quiet" hidden>Back to Castle Grounds</button></div>
+<div class="frame" id="mapFrame"><div id="mapArt"></div><p class="scene-kicker" id="mapKicker">Outdoors</p><div id="pins"></div><div id="token" class="hero-token" aria-hidden="true"></div></div>
+<div class="controls"><p class="legend">Tap the map to walk, or pick a place.</p><div class="row keys" role="group" aria-label="Walk around"><button data-step="up" aria-label="Walk up">▲</button><button data-step="left" aria-label="Walk left">◀</button><button data-step="down" aria-label="Walk down">▼</button><button data-step="right" aria-label="Walk right">▶</button></div></div>
+<div class="panel"><h2 id="placeTitle">Castle Courtyard</h2><p id="placeDesc" aria-live="polite">Pick a princess and go where you like. Head for the castle doors to begin. Something inside smells like gingerbread.</p><div id="mapAction" class="row map-action" hidden></div><div id="missionList" class="mission-list" hidden></div></div><nav id="mapOverview" class="overview" aria-label="Kingdom maps"></nav><details class="save-tools"><summary>Saved progress</summary>
+<p>Completed missions, map unlocks, and your character save in this browser. To move them to another device or the other edition of the game, download a save file, then import it there.</p>
+<div class="row"><button class="quiet" id="exportSave" type="button">Download save</button><button class="quiet" id="loadSave" type="button">Import save</button></div>
+<input type="file" id="importSave" accept=".json,application/json" aria-label="Sparkleberry save file" hidden><p id="saveStatus" role="status"></p></details>
+</section>
+<section id="kitchen" aria-label="Castle Kitchen" hidden><div class="frame" id="kitchenFrame"><div id="kitchenArt"></div><p class="scene-kicker" id="kitchenLabel">Castle kitchen</p><div id="count" class="hud" aria-live="polite">0 / 3 cookies</div><div class="portraits" id="portraits" aria-hidden="true"></div><div id="spots"></div></div>
+<div class="panel"><div class="scene-heading"><h2>The Great Cookie Chase</h2><button class="quiet voiceReplay" id="replayKitchen">🔊 Hear line</button></div><div class="mission-meter"><div class="meter-label"><span>Cookies rescued</span><span id="cookieMeterLabel"></span></div><progress class="meter" id="cookieMeter" aria-label="Cookies rescued" value="0" max="3"></progress></div><p class="dialog" id="dialog" aria-live="polite"></p><p class="small nudge" id="hint"></p><div id="cookieChoices" class="choices" hidden></div><div class="row quest-actions"><div class="row"><button class="go" id="questNext">Start the story</button><button class="quiet" id="back">Back to the kingdom</button></div><button class="quiet replay" id="again" hidden>Play again</button></div></div></section>
+<section id="adventure" aria-label="Kingdom mission" hidden>
+<div class="frame art-stage"><div class="alt-art" id="adventureArt"></div><p class="scene-kicker" id="adventurePlace"></p><div class="hud" id="adventureScore" aria-live="polite"></div><div class="portraits" id="adventureActors" aria-hidden="true"></div></div>
+<div class="panel"><div class="scene-heading"><h2 id="adventureTitle"></h2><button class="quiet voiceReplay" id="replayAdventure">🔊 Hear line</button></div><div class="mission-meter"><div class="meter-label"><span>Mission progress</span><span id="sideMeterLabel"></span></div><progress class="meter" id="sideMeter" aria-label="Mission progress" value="0" max="3"></progress></div><p id="adventureLine" class="dialog" aria-live="polite"></p><p id="adventureHint" class="small nudge"></p><div id="adventureChoices" class="choices"></div><button class="quiet" id="adventureBack">Back to the kingdom</button></div></section>
+<dialog id="characterDialog" class="choose-dialog" aria-labelledby="characterTitle">
+<div class="pick-head"><h2 id="characterTitle">Choose a character</h2><button class="quiet" type="button" id="closeCharacters" aria-label="Close character picker">Close</button></div><p class="caption">Swipe through the royal family and their friends.</p>
+<div class="character-track" id="characterTrack" aria-label="Playable characters"></div><div class="pick-nav"><button type="button" class="quiet" id="charPrev" aria-label="Previous character">Previous</button><span aria-live="polite" id="characterPage">1 / 8</span><button type="button" class="quiet" id="charNext" aria-label="Next character">Next</button></div></dialog></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const artStart=(label,extra='')=>'<svg class="art '+extra+'" viewBox="0 0 900 530" role="img" aria-label="'+label+'" xmlns="http://www.w3.org/2000/svg">';
+const trees=(x,y,s=1)=>'<g transform="translate('+x+' '+y+') scale('+s+')"><ellipse cy="4" rx="31" ry="10" fill="#332e5d" opacity=".23"/><path d="M-5 2h10v-33H-5z" fill="#725162"/><path d="M0-82 27-39H17l19 26Q2 0-36-13l19-26h-10z" fill="#287e75"/><path d="M0-82 27-39H17l19 26Q11-3 1-6z" fill="#205f67"/><path d="M0-77l15 25-12-4-4 7-12-5z" fill="#c5ede1"/></g>';
+const bush=(x,y,s=1)=>'<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M-26 0Q-35-13-21-19q6-15 18-9Q12-39 19-23q19 2 15 16Q20 6-26 0z" fill="#5caa82"/><g fill="#e96d99"><circle cx="-16" cy="-13" r="3"/><circle cx="8" cy="-23" r="3"/><circle cx="21" cy="-11" r="3"/></g></g>';
+const snow=Array.from({length:56},(_,i)=>'<circle cx="'+((i*173+23)%904)+'" cy="'+((i*83+13)%525)+'" r="'+(i%4===0?2.8:1.5)+'" opacity="'+(i%3===0?.72:.37)+'"/>').join('');
+$('mapArt').innerHTML=artStart('Illustrated kingdom with a hilltop castle, snowy woods, and a basketball court','map-tap')+`
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#795da3"/><stop offset="1" stop-color="#f9aab7"/></linearGradient><linearGradient id="land" x2="0" y2="1"><stop stop-color="#95cbb5"/><stop offset="1" stop-color="#609e9b"/></linearGradient><linearGradient id="lake" x2="0" y2="1"><stop stop-color="#83d4e0"/><stop offset="1" stop-color="#5d8ec2"/></linearGradient></defs>
+<rect width="900" height="530" fill="url(#sky)"/><circle cx="760" cy="84" r="51" fill="#ffd9b1" opacity=".94"/><path d="M0 203 118 114l56 57 112-83 94 94 84-53 111 78 108-79 112 58 105-62v211H0Z" fill="#8278ab"/><path d="m57 166 61-52 27 29-31-11-19 21Zm173-36 56-42 44 44-44-18-17 20-17-12Zm420 18 33-20 46 24-45-9-12 8Z" fill="#e7c5de"/>
+<path d="M0 225Q146 150 277 212t237 13Q730 118 900 225v305H0Z" fill="url(#land)"/><path d="M0 348q111-96 261-35t293-5q160-60 346-31v253H0Z" fill="#77b8a4"/><path d="M0 454q148-43 261 13t281-15q173-70 358 22v56H0z" fill="#58968d"/><path d="M798 213q-62 30-28 76t-3 75q-12 31 61 68l72 19v79H695q-56-48 3-90 49-38 5-75t30-78q9-11-13-36-26-27 78-38z" fill="url(#lake)"/>
+<path d="M443 531q-38-89 15-143 20-29-14-65-54-62-24-101m27 167q-58-21-112-54t-175-56m293 120q55-17 122-11 46 4 98-25" fill="none" stroke="#5f7991" stroke-opacity=".45" stroke-linecap="round" stroke-width="35"/>
+<path d="M443 531q-38-89 15-143 20-29-14-65-54-62-24-101m27 167q-58-21-112-54t-175-56m293 120q55-17 122-11 46 4 98-25" fill="none" stroke="#f6ddb6" stroke-linecap="round" stroke-width="26"/>
+<path d="M694 386q41 4 86-20l-5-17q-39 19-85 20z" fill="#99656c"/><path d="m700 370 3 16m10-17 4 15m12-18 3 15m11-20 5 16m10-21 5 13" stroke="#e6ad86" stroke-width="3"/>
+<ellipse cx="427" cy="254" rx="135" ry="34" fill="#715b90" opacity=".32"/>
+<g stroke="#654b87" stroke-width="3" stroke-linejoin="round"><path d="M348 239V133h167v106z" fill="#dcb1d5"/><path d="M329 233V120h36v113zm167 0V120h36v113z" fill="#f9c9da"/><path d="M323 125l24-53 25 53zM490 125l24-53 25 53z" fill="#6c528b"/><path d="M391 185V96h67v89z" fill="#efc4dc"/><path d="M381 103l44-73 44 73z" fill="#7e5292"/><path d="M425 33V14l34 3-34 13" fill="#ffce83"/><path d="M393 232v-24a31 31 0 0 1 62 0v24" fill="#755988"/><path d="M351 159v-18m164 18v-18m-91-1v-24" stroke="#fff0c1" stroke-width="8" stroke-linecap="round"/><path d="M340 181h18m144 0h19m-130-21h74" stroke="#bd8db8" stroke-width="2"/></g>
+<path d="M475 237v-43l37-26 48 27v42Z" fill="#ecaaa8" stroke="#785b8d" stroke-width="3"/><path d="m469 198 43-36 53 36" fill="none" stroke="#874e79" stroke-width="13" stroke-linejoin="round"/><rect x="517" y="204" width="21" height="21" rx="4" fill="#ffdf85"/><path d="M527 205v19m-10-9h21" stroke="#ac6e6e" stroke-width="2"/>
+<ellipse cx="162" cy="279" rx="107" ry="48" fill="#d9ede7"/><ellipse cx="161" cy="308" rx="80" ry="15" fill="#9bc9c3" opacity=".6"/>`
++[[74,245,1],[106,255,1.2],[167,242,1.3],[202,273,1.08],[103,292,.82],[226,240,.8],[51,307,.68],[265,205,.82],[300,193,.97],[837,229,.92],[870,269,1.15],[811,306,.73],[656,258,1.1],[607,235,.72],[35,427,1.05],[79,447,.77],[232,453,.69],[269,460,.87],[840,496,.81]].map(v=>trees(...v)).join('')
++`<g transform="translate(598 335) skewX(-11)"><rect width="157" height="63" rx="13" fill="#ad6d89" stroke="#ead6bf" stroke-width="3"/><rect x="10" y="7" width="137" height="49" rx="4" fill="#d48891" stroke="#ffe0bd" stroke-width="2"/><path d="M79 7v49m-68-37h24v25H11m135-25h-24v25h24" fill="none" stroke="#ffe8c6" stroke-width="2"/><circle cx="79" cy="31" r="11" fill="none" stroke="#ffe8c6" stroke-width="2"/><path d="M141 31v-35l-16-6v17l16 3" fill="#dcecf1" stroke="#624c7b" stroke-width="2"/></g>`
++[[319,361,1],[353,374,.8],[377,462,.85],[531,430,.75],[222,378,.8],[563,274,.75],[297,295,.66],[799,438,.85],[177,440,.9]].map(v=>bush(...v)).join('')+
+'<g fill="#fff5ed">'+snow+'</g></svg>';
+const costumes={blakely:{hair:'#c98458',shine:'#e7ab78',eye:'#2d668e',dress:'#4c8fdd',light:'#83c4ed'},chloe:{hair:'#a98150',shine:'#c8a36c',eye:'#2d668e',dress:'#f1bb4a',light:'#ffe585'},adalyn:{hair:'#643945',shine:'#9b625c',eye:'#437a66',dress:'#8a64c7',light:'#bc9ce5'}};
+function princess(key){const c=costumes[key],t=key==='adalyn';return '<svg viewBox="0 0 100 132" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="123" rx="32" ry="7" fill="#44284b" opacity=".26"/><path d="M24 50Q19 20 42 19h20q22 4 17 34l'+(t?'8 39-33-7-37 9Z':'3 19-30 8-33-5Z')+'" fill="'+c.hair+'"/><path d="M35 82q-15 7-20 21m51-21q15 8 19 20" stroke="#efb38f" stroke-width="10" stroke-linecap="round"/><path d="M36 79q14 8 29 0l23 37q-34 11-76 0Z" fill="'+c.dress+'" stroke="#54436c" stroke-width="2"/><path d="M41 88q9 3 18 0l9 30q-17 5-37 1Z" fill="'+c.light+'"/><rect x="44" y="67" width="12" height="19" rx="5" fill="#e9a982"/><ellipse cx="50" cy="50" rx="23" ry="26" fill="#f5c1a2"/><path d="M26 47q-2-24 14-26 20-7 33 10l2 14q-13-2-27-15-7 12-22 17Z" fill="'+c.hair+'"/><path d="M32 35q13-15 31-8" stroke="'+c.shine+'" fill="none" stroke-width="4" stroke-linecap="round"/><path d="M33 24 32 13l10 5 8-11 8 11 11-5-2 11Z" fill="#ffd472" stroke="#a87354" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="18" r="3" fill="'+c.dress+'"/><ellipse cx="41" cy="52" rx="2.8" ry="3.7" fill="'+c.eye+'"/><ellipse cx="59" cy="52" rx="2.8" ry="3.7" fill="'+c.eye+'"/><path d="M45 62q5 5 10 0" stroke="#9e565f" stroke-width="2" stroke-linecap="round" fill="none"/><ellipse cx="34" cy="59" rx="4" ry="2.4" fill="#ef9d9b"/><ellipse cx="66" cy="59" rx="4" ry="2.4" fill="#ef9d9b"/></svg>';}
+function dog(){return '<svg viewBox="0 0 100 132" xmlns="http://www.w3.org/2000/svg"><ellipse cx="51" cy="123" rx="38" ry="6" fill="#44284b" opacity=".23"/><path d="M17 103Q-3 80 16 73q11-4 8 14" stroke="#f7ecd9" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M19 111q-5-19 15-26 32-10 51 10 9 9 3 24H24z" fill="#fffbeb" stroke="#c8a7a6" stroke-width="2"/><path d="M47 89q-14-5-7-24 10-9 18 0 13-8 26 6 12-7 11 10l-7 16Q64 109 47 89Z" fill="#fff9e9" stroke="#c8a7a6" stroke-width="2"/><path d="M49 66q12-6 12 6l-6 16q-9-4-6-22Z" fill="#dfccb9"/><circle cx="68" cy="78" r="2.7" fill="#433049"/><ellipse cx="88" cy="86" rx="5" ry="3.7" fill="#433049"/><path d="M78 91q4 4 9 0" stroke="#433049" stroke-width="1.5" fill="none"/><path d="M49 96q10 8 25 7" stroke="#9b6bbb" stroke-width="5" fill="none"/><circle cx="68" cy="105" r="4" fill="#f4c979"/></svg>';}
+function cow(){return '<svg viewBox="0 0 100 132" aria-hidden="true"><ellipse cx="49" cy="123" rx="44" ry="7" fill="#39274b" opacity=".28"/><path d="M18 83q-18-12-11-26" fill="none" stroke="#6e5472" stroke-width="5" stroke-linecap="round"/><path d="M23 99v21h11v-17m30-4v21h11v-22" fill="#f6e9db" stroke="#765576" stroke-width="3"/><ellipse cx="47" cy="89" rx="35" ry="22" fill="#fff2df" stroke="#765576" stroke-width="3"/><path d="M16 87q18-30 34-13l-4 22-22 3Z" fill="#694c6d"/><path d="m57 72-8-24 19 10m15-3 8-15 2 24" fill="#edd2a5" stroke="#775778" stroke-width="3"/><path d="M66 64q-20-17-20-4 0 10 16 13m27-9q20-16 10 4l-8 8" fill="#e9a9b4" stroke="#765576" stroke-width="3"/><ellipse cx="76" cy="80" rx="20" ry="23" fill="#fff3e1" stroke="#765576" stroke-width="3"/><path d="M59 68q12-18 21-10l-3 19-16 3Z" fill="#694c6d"/><ellipse cx="77" cy="91" rx="19" ry="11" fill="#f4abaa" stroke="#af758a" stroke-width="2"/><circle cx="64" cy="76" r="3" fill="#201831"/><circle cx="85" cy="75" r="3" fill="#201831"/><circle cx="70" cy="91" r="2.5" fill="#9d6377"/><circle cx="83" cy="91" r="2.5" fill="#9d6377"/><path d="M59 103q-21-7-14-13 9-5 22 8 7-11 13-8 8 8-11 16Z" fill="#aa67a5"/><circle cx="68" cy="102" r="4" fill="#f4c879"/></svg>';}
+function ginger(){return '<svg viewBox="0 0 100 132" aria-hidden="true"><ellipse cx="50" cy="123" rx="32" ry="6" fill="#39274b" opacity=".28"/><path d="M31 98 22 81Q12 75 20 66l17 8q14-8 26 0l16-11q8 4 5 13L69 99l8 16q-7 8-16 4l-10-13-10 14q-11 4-17-4Z" fill="#ba774d" stroke="#775477" stroke-width="3"/><circle cx="50" cy="53" r="24" fill="#ce8a55" stroke="#775477" stroke-width="3"/><path d="M26 51q14-3 22-14 11 11 25 9m-35 14q11 12 24 0" fill="none" stroke="#fff1d7" stroke-width="3.5" stroke-linecap="round"/><circle cx="42" cy="53" r="2.8" fill="#523449"/><circle cx="59" cy="53" r="2.8" fill="#523449"/><circle cx="50" cy="86" r="4" fill="#f2adba"/><circle cx="50" cy="96" r="4" fill="#d1e1ac"/><path d="M27 109q7 5 16 4m16-1q8 0 15-4" stroke="#fff3db" stroke-width="3" fill="none"/></svg>';}
+function royalSprite(key){
+ const queen=key==='queen', cape=queen?'#576aa5':'#8f395e', shade=queen?'#75b6aa':'#d48394', hair=queen?'#65414a':'#6b4b54';
+ return `<svg viewBox="0 0 100 132" aria-hidden="true">
+ <ellipse cx="50" cy="122" rx="37" ry="8" fill="#2f2345" opacity=".28"/>
+ <path d="M33 51q-21 15-23 63 18 10 41 6 24 3 40-8-1-37-24-62Z" fill="${cape}" stroke="#634466" stroke-width="3"/>
+ <path d="${queen?'M36 50h27l19 67q-32 13-64 0Z':'M32 53h35l9 56H23Z'}" fill="${shade}" stroke="#77536b" stroke-width="3"/>
+ <path d="${queen?'M45 64h10l9 53q-14 7-28 0Z':'M25 88h49v8H25Z'}" fill="${queen?'#a7d5b8':'#734259'}"/>
+ <path d="M31 63 18 87m52-24 13 24" fill="none" stroke="${shade}" stroke-width="11" stroke-linecap="round"/>
+ <circle cx="18" cy="87" r="6" fill="#f0ba94"/><circle cx="83" cy="87" r="6" fill="#f0ba94"/>
+ <path d="M31 29q-1-16 18-16 20 0 22 17v24q-5 12-20 12-22 0-24-12Z" fill="${hair}"/>
+ <path d="M33 37q5-13 17-11 13-2 18 11l-3 14q-6 12-15 12-12 0-16-12Z" fill="#f1be9b"/>
+ <path d="${queen?'M28 40q3-26 23-18l20 8-4 10q-13-2-19-13-3 10-20 13Z':'M31 38q-4-18 18-18 21 0 21 18-9-3-16-9-12 7-23 9Z'}" fill="${hair}"/>
+ <path d="m31 26-5-17 15 7 9-11 9 11 15-7-5 17Z" fill="#f6c971" stroke="#a47555" stroke-width="2" stroke-linejoin="round"/>
+ <circle cx="50" cy="18" r="3.5" fill="${cape}"/><circle cx="42" cy="42" r="2.2" fill="#57425d"/><circle cx="58" cy="42" r="2.2" fill="#57425d"/>
+ <path d="M45 52q5 5 10 0" fill="none" stroke="#9a5a66" stroke-width="2" stroke-linecap="round"/>
+ ${queen?'<g fill="#ffe08b"><circle cx="33" cy="52" r="3"/><circle cx="67" cy="52" r="3"/></g>':'<path d="M28 108h20v13H27zm24 0h20l2 13H52z" fill="#4f3655"/><rect x="46" y="86" width="10" height="10" rx="2" fill="#e9bb76"/>'}
+ <circle cx="50" cy="67" r="5" fill="#ffd386"/>
+ </svg>`;
+}
+
+const characters=[
+ {key:'blakely',name:'Princess Blakely',short:'Blakely',tag:'The castle’s clever detective',kind:'Princess'},
+ {key:'chloe',name:'Princess Chloe',short:'Chloe',tag:'Excellent at adventures. Also bananas.',kind:'Princess'},
+ {key:'adalyn',name:'Princess Adalyn',short:'Adalyn',tag:'Captain of the court and cool under pressure',kind:'Princess'},
+ {key:'king',name:'King Daddy',short:'King Daddy',tag:'Always up for an adventure. Usually brings cocoa.',kind:'Royal parent'},
+ {key:'queen',name:'Queen Mommy',short:'Queen Mommy',tag:'A brilliant baker and a very good person to have on your team.',kind:'Royal parent'},
+ {key:'mumu',name:'Lady Moo-Moo',short:'Lady Moo-Moo',tag:'A very distinguished cow with a very odd neigh',kind:'Guest character'},
+ {key:'ludo',name:'Ludo',short:'Ludo',tag:'A Great Pyrenees with enormous paws',kind:'Guest character'},
+ {key:'ginger',name:'Runaway Cookie',short:'Cookie',tag:'A gingerbread with big plans and little legs',kind:'Guest character'}
+];
+function sprite(key){return key==='mumu'?cow():key==='ludo'?dog():key==='ginger'?ginger():key==='king'||key==='queen'?royalSprite(key):princess(key);}
+function renderKitchenCast(){const cast=['blakely','chloe','adalyn','ludo'];if(!cast.includes(state.hero))cast.unshift(state.hero);$('portraits').innerHTML=cast.map(sprite).join('');}
+function bootPicker(){
+ const dialog=$('characterDialog'), track=$('characterTrack');
+ const cards=characters.map(c=>{
+  const card=document.createElement('article'), art=document.createElement('div'), kind=document.createElement('small'), name=document.createElement('h3'), bio=document.createElement('p'), play=document.createElement('button');
+  card.className='character-card';card.setAttribute('aria-label',c.name);art.className='pick-sprite';art.innerHTML=sprite(c.key);art.setAttribute('aria-hidden','true');
+  kind.textContent=c.kind;name.textContent=c.name;bio.textContent=c.tag;play.type='button';play.className='go';play.textContent='Play as '+c.short;
+  play.onclick=()=>{selectHero(c.key);dialog.close();};card.append(art,kind,name,bio,play);track.append(card);return card;
+ });
+ const sync=()=>{const first=cards[0].offsetLeft;const x=track.scrollLeft;let nearest=0;cards.forEach((card,i)=>{if(Math.abs(card.offsetLeft-first-x)<Math.abs(cards[nearest].offsetLeft-first-x))nearest=i;});$('characterPage').textContent=(nearest+1)+' / '+cards.length;$('charPrev').disabled=nearest===0;$('charNext').disabled=nearest===cards.length-1;return nearest;};
+ const showCard=(i,smooth)=>{const n=Math.max(0,Math.min(cards.length-1,i));track.scrollTo({left:cards[n].offsetLeft-cards[0].offsetLeft,behavior:smooth&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto'});if(!smooth)sync();};
+ track.addEventListener('scroll',sync,{passive:true});$('charPrev').onclick=()=>showCard(sync()-1,true);$('charNext').onclick=()=>showCard(sync()+1,true);
+ $('changeCharacter').onclick=()=>{dialog.showModal();showCard(characters.findIndex(c=>c.key===state.hero),false);$('closeCharacters').focus();};
+ $('closeCharacters').onclick=()=>dialog.close();dialog.addEventListener('close',()=>$('changeCharacter').focus());
+}
+
+function greatHallArt(asMap=true){
+ return artStart('The Great Hall with purple banners, a feast table, fireplace, thrones and a music balcony',asMap?'map-tap':'')+`
+ <defs><linearGradient id="ghg" x2="0" y2="1"><stop stop-color="#705481"/><stop offset="1" stop-color="#aa7898"/></linearGradient><linearGradient id="ghf" x2="0" y2="1"><stop stop-color="#a9778c"/><stop offset="1" stop-color="#efc2a4"/></linearGradient></defs>
+ <rect width="900" height="530" fill="url(#ghg)"/><path d="M0 272h900v258H0z" fill="url(#ghf)"/><path d="M0 302h900M0 351h900M0 417h900M0 488h900M247 271 129 530m216-259-62 259m165-259v259m95-259 70 259m54-259 126 259" stroke="#835b82" stroke-width="3" opacity=".45"/>
+ <path d="M365 530 411 255h76l49 275Z" fill="#ae557c"/><path d="M381 531 421 255m98 276-42-276" stroke="#ffd399" stroke-width="5"/>
+ <path d="M51 42h98v197l-49-24-49 24zm731 0h71v176l-36-20-35 20z" fill="#6d437d" stroke="#d49eb8" stroke-width="4"/><circle cx="100" cy="116" r="24" fill="#e8b27f"/><path d="m79 116 14 4 8-17 9 17 14-4-9 20H87Z" fill="#78477d"/>
+ <path d="M301 111V84a57 57 0 0 1 114 0v27Zm178 0V84a57 57 0 0 1 114 0v27Z" fill="#adcee2" stroke="#f3c9ae" stroke-width="7"/><path d="M358 30v78m178-78v78M305 79h108m68 0h109" stroke="#e9acb5" stroke-width="4"/>
+ <ellipse cx="445" cy="270" rx="120" ry="23" fill="#5d456e" opacity=".36"/><path d="M343 253h217v34H343l-22 12h264v-31l-25-14" fill="#d4a08f" stroke="#866080" stroke-width="3"/>
+ <g fill="#9361a4" stroke="#ebbc91" stroke-width="6"><path d="M390 249v-77q26-28 51 0v77Z"/><path d="M461 249v-77q27-28 51 0v77Z"/></g><path d="M383 208h67m4 0h67" stroke="#eec091" stroke-width="7" stroke-linecap="round"/>
+ <path d="M56 310v-120a72 51 0 0 1 144 0v120Z" fill="#bd8791" stroke="#f1ba9b" stroke-width="9"/><path d="M77 302v-77a51 43 0 0 1 103 0v77z" fill="#503655"/><path d="M111 288q-16-21 11-45-4 22 13 18l9-16q24 31 6 44z" fill="#f5a452"/><path d="M116 294h44" stroke="#c38c79" stroke-width="7" stroke-linecap="round"/><path d="M47 311h162" stroke="#f4bd9e" stroke-width="11" stroke-linecap="round"/>
+ <path d="M639 120h229v54H639z" fill="#d7ae9b" stroke="#775374" stroke-width="6"/><path d="M642 131h222m-208 0v39m25-39v39m25-39v39m25-39v39m25-39v39m25-39v39m25-39v39m25-39v39" stroke="#fdd8ab" stroke-width="5"/>
+ <ellipse cx="707" cy="411" rx="141" ry="40" fill="#654565" opacity=".22"/><path d="M595 357v62m235-62v62" stroke="#735670" stroke-width="12"/><path d="M562 346q132-105 292 0v42H562Z" fill="#b47585" stroke="#784d72" stroke-width="6"/><path d="M568 346q134-91 280 0v25H568Z" fill="#ffc49b"/><path d="M645 366h125v34H645Z" fill="#e28ba8"/><g fill="#eae5d7" stroke="#ad7589" stroke-width="3"><ellipse cx="622" cy="346" rx="17" ry="9"/><ellipse cx="680" cy="322" rx="16" ry="9"/><ellipse cx="755" cy="326" rx="16" ry="9"/><ellipse cx="806" cy="350" rx="17" ry="9"/></g>
+ <path d="M448 0v49m-57 3q54 43 112 0m-109-4v-18m24 33V45m59 18V45m24 2V29" fill="none" stroke="#ffce8c" stroke-width="5"/><g fill="#ffefb4"><circle cx="394" cy="28" r="5"/><circle cx="418" cy="44" r="5"/><circle cx="477" cy="44" r="5"/><circle cx="501" cy="28" r="5"/></g>
+ </svg>`;
+}
+function townArt(asMap=true,shop=''){
+ const building=(x,y,c,roof,sign)=>`<g transform="translate(${x} ${y})"><path d="M16 111V32l74-27 74 27v79Z" fill="${c}" stroke="#725578" stroke-width="4"/><path d="M2 38 90 0l89 38-6 13L90 16 8 51Z" fill="${roof}"/><path d="M61 111V72a14 14 0 0 1 29 0v39Z" fill="#805b7d"/><rect x="105" y="63" width="41" height="29" rx="6" fill="#fbdf9d" stroke="#9d7087" stroke-width="3"/><path d="M125 63v29m-20-14h40" stroke="#ba8897" stroke-width="2"/><rect x="52" y="35" width="78" height="20" rx="7" fill="#fff0cf"/><text x="91" y="49" fill="#633d67" text-anchor="middle" font-size="13" font-weight="800">${sign}</text></g>`;
+ if(!asMap){
+ const bakery=shop==='buns';
+ const items=bakery?'<g fill="#db9253" stroke="#a46363" stroke-width="3"><circle cx="589" cy="325" r="19"/><circle cx="631" cy="329" r="17"/><circle cx="674" cy="325" r="20"/><circle cx="715" cy="330" r="17"/></g><path d="M584 326q15-14 13 2m28 2q14-13 14 2m28-5q16-15 16 2m24 3q15-13 15 0" fill="none" stroke="#fcdb96" stroke-width="3"/>':'<path d="M590 335q24-5 31-34 14-11 24 3l22 5-23 9q-18 31-53 17Z" fill="#ffcf75" stroke="#bd7e73" stroke-width="3"/><circle cx="635" cy="309" r="3" fill="#583b5f"/><path d="M685 336v-30h41v30z" fill="#c27caf" stroke="#7d527f" stroke-width="3"/><ellipse cx="705" cy="305" rx="21" ry="7" fill="#f6cd9d"/>';
+ return artStart(bakery?'A warm bakery counter with cinnamon buns':'The toy shop with a little wooden duck and drum')+`<rect width="900" height="530" fill="#e5a9af"/><path d="M0 392h900v138H0Z" fill="#ad7190"/><path d="M0 427h900m-900 45h900m-668-79-101 137m265-137-30 137m149-137 57 137m71-137 145 137" stroke="#91607e" stroke-width="3" opacity=".56"/><path d="M91 274V143a115 72 0 0 1 230 0v131Z" fill="#8b7fb2" stroke="#ffd6ac" stroke-width="9"/><circle cx="256" cy="151" r="31" fill="#ffe3a6"/><path d="M206 76v200M94 181h226" stroke="#f2c6b5" stroke-width="6"/><path d="M500 352h305v77H500Z" fill="#975f83" stroke="#714e77" stroke-width="4"/><rect x="487" y="333" width="327" height="28" rx="12" fill="#f4c291"/><path d="M493 200h305" stroke="#8c5683" stroke-width="12"/><path d="M504 198q19-58 43 0m27 0v-46h35v46m28 0q15-60 49 0m42 0v-36h38v36" fill="#f2cfbc" stroke="#a16b84" stroke-width="3"/>`+items+'</svg>';
+ }
+ return artStart('A storybook Brownsburg with a bakery, a toy shop, town square, and fountain','map-tap')+`
+ <rect width="900" height="530" fill="#b998c6"/><circle cx="703" cy="88" r="53" fill="#ffd6a1"/><path d="M0 236q214-108 419-15t481-1v310H0Z" fill="#9bc6b0"/>
+ <path d="M0 322q137-42 270-8t630-25v241H0Z" fill="#80b6a6"/><path d="M432 530q-38-131 36-192t-33-97m-109 133q154-42 336-6" fill="none" stroke="#e9ccaa" stroke-width="38" stroke-linecap="round"/>
+ <ellipse cx="475" cy="374" rx="119" ry="67" fill="#ebc7b5"/><ellipse cx="674" cy="398" rx="69" ry="29" fill="#8194ae"/><ellipse cx="674" cy="391" rx="61" ry="24" fill="#9dd2da"/><path d="M674 393v-40m0 0q-31-22-41 20m41-20q31-22 41 20" fill="none" stroke="#f2edf1" stroke-width="6" stroke-linecap="round"/>
+ `+building(117,163,'#eda6aa','#885681','BAKERY')+building(585,149,'#bca2cd','#674e85','TOY SHOP')+building(362,123,'#ddb4b8','#775885','TOWN HALL')+
+ [[68,299,1.2],[101,395,1.34],[313,275,.9],[351,272,.78],[813,274,1.16],[848,345,1.2],[822,457,1.08],[276,473,1.1],[532,288,.85]].map(v=>trees(...v)).join('')+
+ '<g fill="#fff4e3">'+snow+'</g></svg>';
+}
+
+const groundsArt=$('mapArt').innerHTML;
+const places=[
+ {id:'road-town',region:'grounds',name:'Brownsburg Road',label:'Brownsburg',x:31,y:87,desc:'The lane leaves the castle grounds and winds into a little storybook town.',dest:'town',landing:'town-gate',enter:'Go to Brownsburg',requires:'chimes',locked:'Help finish The Missing Dinner Chimes in the Great Hall to open the road to Brownsburg.'},
+ {id:'hall-entry',region:'greathall',name:'Great Hall Doors',label:'Hall Doors',x:48,y:86,desc:'Warm light and the smell of supper sweep through the doorway. A chime is missing some of its notes.',dest:'castle',landing:'hall',enter:'Return to the castle rooms'},
+ {id:'hall-fire',region:'greathall',name:'Fireplace',label:'Fireplace',x:15,y:58,desc:'Two chairs face the hearth. The fire crackles, and a little gold ribbon hangs from a chair.'},
+ {id:'hall-table',region:'greathall',name:'Feast Table',label:'Feast Table',x:79,y:71,desc:'Queen Mommy laid out plates and mugs. Something under the tablecloth has a very fluffy tail.'},
+ {id:'hall-music',region:'greathall',name:'Music Balcony',label:'Balcony',x:82,y:28,desc:'An upright piano sits overlooking the room. Listen closely and the smallest keys play themselves.'},
+ {id:'hall-dais',region:'greathall',name:'Throne Dais',label:'Thrones',x:50,y:43,desc:'The dinner chime sits between the two thrones. King Daddy is looking for three missing notes.'},
+ {id:'town-gate',region:'town',name:'Castle Lane',label:'Castle Lane',x:46,y:87,desc:'The cobbled lane curves back toward the castle grounds.',dest:'grounds',landing:'road-town',enter:'Return to Castle Grounds'},
+ {id:'town-square',region:'town',name:'Town Square',label:'Town Square',x:49,y:60,desc:'Somebody has set out a table for the town picnic. The town hall clock is three seconds fast, according to the banana.'},
+ {id:'town-bakery',region:'town',name:'Brownsburg Bakery',label:'Bakery',x:23,y:45,desc:'Warm cinnamon fills the doorway. A baker waves from behind a very wobbly tray.'},
+ {id:'town-toys',region:'town',name:'Brownsburg Toy Shop',label:'Toy Shop',x:75,y:42,desc:'There’s a gap in the window display where the wind-up duck used to be.'},
+ {id:'town-fountain',region:'town',name:'Market Fountain',label:'Fountain',x:78,y:75,desc:'The stone fountain bubbles beside a bench. Lady Moo-Moo likes to stop here and watch the water.'},
+ {id:'castle-door',region:'grounds',name:'Castle Doors',label:'Castle Doors',x:51,y:46,desc:'A warm draft smells like cinnamon. Beyond the doors are the kitchen, the library and the great hall.',dest:'castle',landing:'foyer',enter:'Enter the castle'},
+ {id:'woods-gate',region:'grounds',name:'Woodland Gate',label:'Woodland Gate',x:18,y:53,desc:'The path leads to a whole new map across the snowy trees.',dest:'woodlands',landing:'trailhead',enter:'Enter Snowy Woodlands',requires:'cookies',locked:'Finish The Great Cookie Chase in the Castle Kitchen to open this gate.'},
+ {id:'court',region:'grounds',name:'Basketball Court',label:'Court',x:71,y:72,desc:'Adalyn and her teammates are warming up for a practice challenge.',requires:'ludo',locked:'Find Ludo’s bell in the Snowy Woodlands to clear the path to the court.'},
+ {id:'courtyard',region:'grounds',name:'Castle Courtyard',label:'Courtyard',x:49,y:78,desc:'Head for the castle doors to begin. Something inside smells like gingerbread.'},
+ {id:'foyer',region:'castle',name:'Castle Foyer',label:'Foyer',x:50,y:76,desc:'The halls branch toward the kitchen, library and Great Hall. The front doors lead back outside.',dest:'grounds',landing:'castle-door',enter:'Go outside'},
+ {id:'kitchen',region:'castle',name:'Castle Kitchen',label:'Kitchen',x:23,y:56,desc:'Something on Queen Mommy’s cookie tray just giggled. Come back after the chase to try another mission.'},
+ {id:'library',region:'castle',name:'Castle Library',label:'Library',x:76,y:53,desc:'The king is looking for a book to read aloud. One of the shelves just sneezed.',requires:'cookies',locked:'Return after The Great Cookie Chase and help King Daddy find a bedtime book.'},
+ {id:'hall',region:'castle',name:'Great Hall',label:'Great Hall',x:51,y:29,desc:'Beyond the doors are two thrones, a huge fireplace, and tables set for dinner.',dest:'greathall',landing:'hall-entry',enter:'Enter the Great Hall'},
+ {id:'trailhead',region:'woodlands',name:'Trailhead',label:'Trailhead',x:48,y:79,desc:'A trail marker points back to the castle. Big paw prints head deeper into the woods.',dest:'grounds',landing:'woods-gate',enter:'Return to Castle Grounds'},
+ {id:'woods',region:'woodlands',name:'Pine Hollow',label:'Pine Hollow',x:26,y:55,desc:'Ludo’s jingle bell has gone quiet. Follow the clues to find him.'},
+ {id:'bridge',region:'woodlands',name:'Jingle Creek Bridge',label:'Creek Bridge',x:66,y:60,desc:'Put an ear to the rail and you can hear the creek gurgling under the snow.'},
+ {id:'lookout',region:'woodlands',name:'Lantern Lookout',label:'Lookout',x:70,y:30,desc:'You can see the castle windows from here. Along the ridge someone has tied tiny gold lanterns to the trees.'}
+];
+const regions=[
+ {id:'grounds',name:'Castle Grounds',label:'Kingdom outdoors',landing:'courtyard',note:'Courtyard and basketball court'},
+ {id:'castle',name:'Inside the Castle',label:'Castle floor plan',landing:'foyer',note:'Foyer, kitchen, hall and library'},
+ {id:'greathall',name:'Great Hall',label:'Inside the castle',landing:'hall-entry',note:'Thrones, fireplace, feast table and balcony'},
+ {id:'woodlands',name:'Snowy Woodlands',label:'Woodland trails',landing:'trailhead',requires:'cookies',note:'Pine Hollow, bridge and lookout',locked:'Finish the Cookie Chase'},
+ {id:'town',name:'Brownsburg',label:'Storybook town',landing:'town-gate',requires:'chimes',note:'Town square, bakery, toy shop and fountain',locked:'Finish the Great Hall dinner chimes'}
+];
+// Tiny adventures at every map stop; the longer chapters remain replayable.
+const spotQuestData=[
+ ['road-town','wayward-sign','The Wayward Road Sign','Help travelers find Brownsburg.',[
+ ['A windy morning left the Brownsburg sign pointing at a hedge. Chloe spots the old screw holes on the side that faces the road.','Turn it to face the road','The arrow points toward town again. A passing cart finally takes the right turn.','Follow the arrow into the hedge','Only a sparrow lives in the hedge. It is not taking visitors.','Use the old screw holes as a clue.']
+ ],'King Daddy checked the arrow. He said getting lost was officially optional again.'],
+ ['hall-entry','door-mat','The Welcome Mat Mix-Up','Get the Great Hall ready for company.',[
+ ['The Great Hall mat is upside down. Guests can still read it if they stand on their heads, but Queen Mommy suggests a simpler plan.','Turn the mat right side up','The letters spell Welcome again. Ludo walks across it twice to make sure.','Ask everyone to do a handstand','The first guest is carrying soup. This is not a promising arrangement.','Fix the mat, not the guests.']
+ ],'Chloe welcomed the next guest with a bow. The guest was the runaway cookie, and it bowed back.'],
+ ['hall-fire','hearth','The Blanket Before Supper','Make a safe cozy corner by the hearth.',[
+ ['Ludo is cold and has dragged his blanket close to the fireplace. The empty chair is warm but well away from the sparks.','Make a blanket nest by the chair','Ludo circles three times and flops into the safest warm spot in the room.','Move the blanket onto the hearth','A spark makes everyone step back. A blanket belongs away from the fire.','Choose the spot that is warm, not hot.']
+ ],'The snores were so loud that Blakely briefly mistook Ludo for a second fireplace.'],
+ ['hall-table','places','The Upside-Down Place Cards','Help Queen Mommy set the feast table.',[
+ ['Queen Mommy set out name cards for dinner. A sneaky cookie turned the banana’s card upside down and stuck it on King Daddy’s plate.','Read the cards and set them right','King Daddy gets his seat back. The banana keeps its honorary place beside Chloe.','Switch all the plates without looking','Adalyn ends up with the dog biscuit. She would like to appeal.','Read each name before moving a plate.']
+ ],'Queen Mommy carried in dinner. The cookie was allowed to stay as long as it stopped seating the fruit.'],
+ ['hall-music','piano','The Piano’s Polite Encore','Find out why the piano won’t stop playing.',[
+ ['The piano has been playing the same note since breakfast. Adalyn finds a peppermint wedged between two keys.','Lift the peppermint gently','The key springs back up. For the first time all morning, the hall is quiet.','Keep playing over the stuck note','The piano now sounds like a goose trying to sing a duet.','The stuck key needs to be freed, not outplayed.']
+ ],'Blakely played one last soft note. The piano sounded so relieved that everyone applauded.'],
+ ['hall-dais','crown','The Crown That Wouldn’t Sit Still','Catch a runaway crown before the royal portrait.',[
+ ['King Daddy takes off his crown for the royal portrait. It rolls down the dais and rattles between the thrones.','Catch it with a cushion','The crown runs into the soft cushion and lands without a dent.','Chase it with a broom','The crown dodges beautifully. The broom knocks over an empty footstool.','Give it a soft place to stop.'],
+ ['The crown is safe but keeps sliding off the royal cushion. Blakely spots a shallow velvet tray next to the painter.','Set it in the velvet tray','The tray keeps the crown from rolling. At last, the painter can finish.','Put it on the very edge again','The crown gives a suspicious little wobble. Everyone holds their breath.','Use something with a rim.']
+ ],'The portrait came out beautifully. The painter gave the crown a slightly guilty expression.'],
+ ['town-gate','parcels','The Parcel With Two Addresses','Get the delivery cart pointed the right way.',[
+ ['A cart at Castle Lane has two packages. One tag says Castle Kitchen. The other is a drawing of a cinnamon bun.','Send the bun parcel to the bakery','The baker opens the right box. It holds the new paper bags.','Send both parcels to the toy shop','The toy shop has no use for a box of paper bags, although the duck seems interested.','Match the drawing to the shop.']
+ ],'The driver waved and rolled away. His cart now had the right packages and precisely the wrong number of cinnamon buns.'],
+ ['town-square','clock','The Clock That Skipped Lunch','Get the town clock and picnic back in sync.',[
+ ['Brownsburg’s clock is one hour fast. The picnic helpers think lunch is over, even though the sandwiches have just arrived.','Check the baker’s clock and tell the caretaker','The caretaker checks the time and resets the square clock. Lunch is saved.','Put the sandwiches away','Everyone hears a very loud stomach growl. Chloe insists it wasn’t the banana.','Check another clock before packing up.']
+ ],'Blakely declared that this was the first time lunch had arrived an hour early and still been right on time.'],
+ ['town-bakery','fair-buns','The Bakery’s Fair Share','Pack the bakery’s order for the picnic.',[
+ ['The baker has six little buns for three picnic tables. Queen Mommy wants each table to get the same number.','Put two buns in each bag','All three bags are even. Chloe gives each a little check mark.','Put all six buns in one bag','One table is delighted. The other two have questions and empty plates.','Share six buns evenly among three bags.'],
+ ['The bags look the same, and one table asked for plain buns. Blakely remembers that the plain buns are in the blue-lined bag.','Label the blue-lined bag plain','The right bag reaches the right table. Nobody has to guess.','Shake the bags to see which tastes plain','All the bags sound like bags. This method needs work.','Use the color Blakely remembered.']
+ ],'The baker thanked everyone. Queen Mommy surprised the helpers with an extra little bun to share.'],
+ ['town-toys','race','The Wind-Up Race','Set up a fair race in the toy shop.',[
+ ['A wind-up rabbit and a wind-up duck want a race. Adalyn notices one lane ends in a pile of blocks.','Clear both lanes','The rabbit and the duck both get a clear road to the finish line.','Give the blocks to the duck’s lane','The duck adds an unplanned obstacle course and files a loud quack of protest.','Give both racers the same conditions.'],
+ ['The rabbit is set to go, but the duck’s wheels haven’t been wound. Both racers are waiting at the line.','Wind the duck and start them together','The racers start at the same moment. It is a photo finish, if someone can get the rabbit to hold still.','Let the rabbit go now','The rabbit has already won before the duck takes a step.','Make sure both toys are ready before the start.']
+ ],'The duck and the rabbit tied. King Daddy gave the trophy to both, which made it very difficult for anyone to carry.'],
+ ['town-fountain','paper-boat','The Fountain Boat Rescue','Bring a paper boat back to harbor.',[
+ ['Chloe’s paper boat is stuck by the fountain edge. Its little ribbon is within reach from the bench.','Catch the ribbon from dry ground','The boat comes safely ashore with exactly one passenger: an extremely patient leaf.','Climb over the fountain rim','The stone is slick. Adalyn calls everyone back onto dry ground.','Reach the ribbon from a safe spot.']
+ ],'Chloe renamed the boat The Unsinkable Banana. The leaf accepted its new captain.'],
+ ['castle-door','knocker','The Knocker That Went Knock-Knock','Solve the castle door’s funny request.',[
+ ['The bronze door knocker is telling a knock-knock joke, but someone forgot to answer it. It starts over every time it gets to the question.','Ask who’s there','The knocker finally gets to finish its joke. It was terrible. Everyone laughs anyway.','Knock louder than the knocker','Now it thinks it has an audience of two knockers and starts over again.','Answer the joke instead of adding more knocks.']
+ ],'The castle doors opened. Blakely promised not to tell the knocker that the spoon was funnier.'],
+ ['woods-gate','boots','The Little Boot Exchange','Sort out the boots at the woodland gate.',[
+ ['Two left boots and two right boots sit by the gate. The big pair has pine trees on it, and the small pair has stars.','Match the patterns into pairs','The boots line up neatly. No one has to walk into the woods with two left feet.','Pair every left boot with another left boot','Chloe tests the idea for two steps and announces that both feet want to go the same way.','Each pair needs one left and one right with the same pattern.']
+ ],'The princesses set the boots on the rack. Ludo declined both pairs, having brought four feet of his own.'],
+ ['court','assists','Adalyn’s Pass-First Challenge','Create a basket with a teammate.',[
+ ['Adalyn has two defenders near her. Quinn is open by the hoop, waving both hands.','Pass to Quinn','Quinn catches it and scores. Adalyn gets the assist.','Shoot over both defenders','The ball meets a hand before it gets anywhere near the hoop.','Look for the unguarded teammate.'],
+ ['The next play starts with Ava open on the wing. Cordy points to an empty lane behind the defenders.','Pass to Ava, then cut through the open lane','Ava gives the ball back right where it belongs. Adalyn catches and scores.','Stand still after the pass','The defenders settle in and the open lane closes.','Keep moving after you pass.']
+ ],'The team counted two good passes. Chloe counted the snacks and asked why nobody kept an official snack score.'],
+ ['courtyard','kites','The Courtyard Kite Rescue','Get a kite down without tearing it.',[
+ ['Blakely’s paper kite has snagged on a low branch. The string is looped twice around it.','Loosen the loops one at a time','The kite slips free. Its ribbon tail is still in one piece.','Pull the string as hard as you can','The kite shivers. If the string gets any tighter, the paper might tear.','Free the loop nearest the kite first.']
+ ],'King Daddy held the kite up for another launch. Nobody asked the tree if it wanted another turn.'],
+ ['foyer','boots-and-bows','The Foyer’s Missing Mittens','Find mittens before everyone goes outside.',[
+ ['One blue mitten is on the hall bench. A trail of little blue wool fuzz leads under Ludo’s favorite rug.','Check under the rug','The second mitten is right where the fuzz ends. Ludo acts as surprised as everyone else.','Look in the umbrella stand','The umbrellas are all present and extremely unhelpful.','Follow the blue wool fuzz.']
+ ],'Blakely put on both mittens. Ludo was paid one chin scratch for his entirely accidental assistance.'],
+ ['kitchen','pancakes','The Pancake With a Passport','Help Queen Mommy rescue breakfast.',[
+ ['A pancake on Queen Mommy’s griddle has folded itself into a tiny envelope. It’s still stuck on one edge.','Let Queen Mommy loosen it with a spatula','The whole pancake lifts without tearing. Breakfast appears to have mail.','Poke it with the whisk','The whisk is great for batter and terrible for delivering envelopes.','Use a flat tool and let Queen Mommy handle the griddle.'],
+ ['Inside the fold is a blueberry pretending to be a stamp. There is also a perfectly good plate waiting.','Slide it onto the plate blueberry-side up','The blueberry stays on the pancake. The kingdom’s breakfast mail is delivered.','Hold the pancake upside down','The stamp rolls away. Chloe calls this an international incident.','Keep the blueberry on top.']
+ ],'Queen Mommy made another pancake shaped like a letter. This time it was addressed to whoever wanted seconds.'],
+ ['library','atlas','The Atlas That Sneezed','Find the page that’s making the library dusty.',[
+ ['The map atlas sneezes every time someone turns a page. King Daddy sees dust piled up around one very old map.','Dust the page gently with a soft brush','The dust goes away, and the atlas finally has a quiet moment.','Blow on the dusty page','A little cloud fills the room. This time Adalyn sneezes too.','Lift the dust without sending it into the air.'],
+ ['One corner of the clean map is curling up. King Daddy has a book weight and a jar of glue nearby.','Hold the corner with a book weight','The map lies flat without losing a single drawn tree.','Glue the page shut','Blakely pulls the glue away. Nobody wants a map you can never look at.','Use something you can lift off the page later.']
+ ],'King Daddy and the girls found the road to Brownsburg on the map. The atlas gave an extremely polite little sniff.'],
+ ['hall','banner','The Crooked Castle Banner','Set the banner straight outside the Great Hall.',[
+ ['The welcome banner is low on one end. Blakely sees a loose ribbon on the same side, right at hand height.','Retie the low ribbon','The banner hangs straight again, just in time for supper.','Untie the other end too','The whole banner falls onto the rug. It is now equally low on both sides.','Tie up the side that droops.']
+ ],'Queen Mommy walked past and admired the banner. Blakely neglected to mention its brief career as a rug.'],
+ ['trailhead','hiking','The Trailhead Supply Check','Pack well for a short snowy walk.',[
+ ['Adalyn wants a short walk before dusk. The trailhead basket holds a map, a spare flashlight, a drinking bottle, and one very large horn.','Bring the map, light, and water','Everyone is ready for the walk, and the squirrels can keep their peace.','Bring only the giant horn','The horn is loud, but it has never helped anyone see in the dark.','Pack for finding your way and staying comfortable.']
+ ],'Chloe brought one additional banana. It was unanimously declared a reasonable emergency snack.'],
+ ['woods','snow-ears','The Snowman’s Missing Ears','Repair a friend in Pine Hollow.',[
+ ['The little snowman’s twig ears keep falling out. Blakely feels that the surface snow is loose, but the snow just under it packs together.','Pack a little snow firmly around each twig','The ears stay put. The snowman looks ready to listen to absolutely everything.','Set the twigs on top of the loose snow','One twig promptly slides off and becomes a mustache.','Push the twigs somewhere they can hold tight.'],
+ ['The snowman is ready for a scarf. Chloe has a short cloth ribbon and a long turnip leaf. A breeze keeps pulling at anything loose.','Tie the ribbon in a gentle knot','The ribbon stays in place. Adalyn gives the snowman full marks for style.','Balance the leaf on its nose','The leaf takes off on a trip down to the creek.','Choose something that can be tied.']
+ ],'The girls waved goodbye to the repaired snowman. It did not wave back, but it looked like it had listened.'],
+ ['bridge','creek-boats','The Creek Racer’s Finish Line','Set up a safe race from Jingle Creek Bridge.',[
+ ['A pinecone boat is floating past the bridge. The deck and railing give everyone a good view, and the snowy bank below is slippery.','Watch it pass from behind the railing','The pinecone crosses the finish line, which everyone agrees is the big flat rock.','Climb down the slippery bank to chase it','Adalyn stops the race. No pinecone is worth wet boots and a fall.','Stay on the dry bridge and let the boat float.']
+ ],'The pinecone won by a mile. Blakely noted that it was the only competitor, which was a very clever strategy.'],
+ ['lookout','lantern-answer','The Lantern Lookout Signal','Guide the last hikers back before supper.',[
+ ['The castle is visible from the lookout. A hiker on the right trail signals with one slow lantern flash.','Answer with one slow flash','The hiker sees the lookout and follows the lantern path back.','Wave the lantern as fast as possible','The light looks like a confused firefly. The hiker pauses at the fork.','Match the slow, clear signal.']
+ ],'Two little lights blinked in the snow. The castle windows stayed bright until everyone was home.']
+];
+const spotQuests=spotQuestData.map(([place,id,title,brief,stages,ending],index)=>({
+ place,id,title,brief,total:stages.length,ending,
+ steps:stages.map(([words,right,win,wrong,miss,hint],step)=>{
+  const choices=[[right,1,win],[wrong,0,miss,hint]];
+  if((index+step)%2)choices.reverse();
+  return {who:'Narrator',words,choices};
+ })
+}));
+
+const missionInfo=[
+ {id:'chimes',place:'hall-dais',title:'The Missing Dinner Chimes',brief:'Track down three magical notes to unlock the road to town.',total:3},
+ {id:'buns',place:'town-bakery',title:'The Cinnamon Bun Tumble',brief:'Help the bakery deliver its bouncy buns to the square.',total:2},
+ {id:'toys',place:'town-toys',title:'The Runaway Toy Parade',brief:'Find the toy shop’s wind-up duck and drummer.',total:2},
+ {id:'cookies',place:'kitchen',title:'The Great Cookie Chase',brief:'Find three runaway cookies and figure out how to catch them.',total:3},
+ {id:'icing',place:'kitchen',title:'The Royal Icing Mix-Up',brief:'Save the party tray with Queen Mommy.',requires:'cookies',locked:'Unlocks after The Great Cookie Chase.',total:2},
+ {id:'library',place:'library',title:'The Book That Went to Bed',brief:'Help King Daddy find the bedtime book.',total:2},
+ {id:'ludo',place:'woods',title:'Ludo and the Lost Jingle Bell',brief:'Read the tracks, find Ludo, and get his bell back.',total:3},
+ {id:'hoops',place:'court',title:'Adalyn’s Three-Shot Challenge',brief:'Read the court, choose your shot, and earn three baskets.',total:3},
+ ...spotQuests.map(({place,id,title,brief,total})=>({place,id,title,brief,total}))
+];
+const storageKey='sparkleberry-awards-v2';
+function readSave(){try{const data=JSON.parse(localStorage.getItem(storageKey)||'[]');return Array.isArray(data)?data.filter(id=>missionInfo.some(m=>m.id===id)):[];}catch{return [];}}
+const awards=new Set(readSave());
+function savedHero(){try{return localStorage.getItem('sparkleberry-hero')||'blakely';}catch{return 'blakely';}}
+const state={hero:'blakely',x:48,y:86,place:null,region:'grounds',scene:'world',phase:'idle',read:0,found:new Set(),action:null,side:{},active:null};
+const pinbox=$('pins');
+const pins={};
+let visited=new Set();
+function isOpen(item){return !item.requires||awards.has(item.requires);}
+function currentPlaces(){return places.filter(p=>p.region===state.region);}
+function setMeter(key,n,total){const m=$(key+'Meter');m.max=total;m.value=n;$(key+'MeterLabel').textContent=n+' / '+total;}
+function renderProgress(){
+ $('progress').textContent=awards.size+' / '+missionInfo.length;$('worldMeter').max=missionInfo.length;$('worldMeter').value=awards.size;
+ const maps=regions.filter(isOpen).length;$('mapProgress').textContent=maps+' / '+regions.length;$('mapMeter').max=regions.length;$('mapMeter').value=maps;
+ currentPlaces().forEach(p=>{
+  const b=pins[p.id];if(!b)return;
+  b.textContent=p.label;b.classList.toggle('locked',!isOpen(p));b.classList.toggle('hot',isOpen(p)&&(!!p.dest||missionInfo.some(m=>m.place===p.id)));b.classList.toggle('visited',visited.has(p.id));
+  const here=missionInfo.filter(m=>m.place===p.id);
+  b.classList.toggle('complete',!!here.length&&here.every(m=>awards.has(m.id)));
+  b.setAttribute('aria-label','Walk to '+p.name+(!isOpen(p)?' (locked)':''));
+ });
+ const atlas=$('mapOverview');atlas.replaceChildren();
+ for(const r of regions){
+  const b=document.createElement('button'), t=document.createElement('strong'), note=document.createElement('span');
+  b.type='button';b.className='region-card';b.disabled=!isOpen(r);b.setAttribute('aria-current',String(state.region===r.id));
+  t.textContent=r.name;note.textContent=isOpen(r)?r.note:'🔒 '+r.locked;b.append(t,note);
+  b.onclick=()=>{if(state.region!==r.id){setRegion(r.id);focusMap();}};atlas.append(b);
+ }
+}
+function mergeAwards(ids){
+ // Re-read the last saved awards so an older iframe or tab cannot erase them.
+ for(const id of [...readSave(),...ids])if(missionInfo.some(m=>m.id===id))awards.add(id);
+ try{localStorage.setItem(storageKey,JSON.stringify([...awards]));return true;}catch{return false;}
+}
+function award(id){
+ const fresh=!awards.has(id)&&!readSave().includes(id);
+ mergeAwards([id]);renderProgress();return fresh;
+}
+function refreshLoadedAwards(){
+ const latest=readSave();
+ const changes=latest.some(id=>!awards.has(id));
+ for(const id of latest)awards.add(id);
+ if(changes){
+  if(state.scene==='world'&&state.place)arrive(currentPlaces().find(p=>p.id===state.place));
+  else renderProgress();
+ }
+}
+window.addEventListener('storage',event=>{if(event.key===storageKey)refreshLoadedAwards();});
+window.addEventListener('pageshow',refreshLoadedAwards);
+function makeSave(){
+ return {game:'sparkleberry-kingdom',version:1,completed:[...new Set([...readSave(),...awards])],character:state.hero};
+}
+function loadSave(data){
+ if(!data||data.game!=='sparkleberry-kingdom'||data.version!==1||!Array.isArray(data.completed)||data.completed.length>120||data.completed.some(id=>typeof id!=='string'||id.length>64))throw new Error('Invalid save');
+ const ids=data.completed.filter(id=>missionInfo.some(m=>m.id===id));
+ if(data.completed.length&&!ids.length)throw new Error('Unknown save version');
+ const persistent=mergeAwards(ids);
+ if(characters.some(c=>c.key===data.character))selectHero(data.character);
+ if(state.scene==='world'&&state.place)arrive(currentPlaces().find(p=>p.id===state.place));
+ else renderProgress();
+ return {persistent,completed:awards.size};
+}
+$('exportSave').onclick=()=>{
+ const blob=new Blob([JSON.stringify(makeSave(),null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='sparkleberry-save.json';document.body.append(a);a.click();a.remove();
+ window.setTimeout(()=>URL.revokeObjectURL(url),30000);
+ $('saveStatus').textContent='Save file ready. Import it in the game you want to move to.';
+};
+$('loadSave').onclick=()=>$('importSave').click();
+$('importSave').onchange=async event=>{
+ const file=event.target.files?.[0];event.target.value='';if(!file)return;
+ try{
+  if(file.size>16384)throw new Error('Save file too large');
+  const {persistent,completed}=loadSave(JSON.parse(await file.text()));
+  $('saveStatus').textContent=persistent?'Save imported. '+completed+' missions complete.':'Save loaded for this visit, but this browser is blocking permanent storage.';
+ }catch{$('saveStatus').textContent='That wasn’t a Sparkleberry save file. Your progress hasn’t changed.';}
+};
+function interiorArt(scene=false){
+ const room=(x,y,w,h,fill)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="12" fill="'+fill+'" stroke="#775477" stroke-width="7"/>';
+ if(scene)return artStart('Castle library with bookshelves, copper lamps and a tall window')+`
+ <rect width="900" height="530" fill="#b28fa9"/><path d="M0 416h900v114H0z" fill="#925f80"/>
+ <path d="M340 370V169a110 110 0 0 1 220 0v201Z" fill="#ecb6d1" stroke="#6f4b74" stroke-width="9"/>
+ <path d="M360 349V170a90 90 0 0 1 180 0v179Z" fill="#7e86b7"/><circle cx="463" cy="155" r="34" fill="#ffe0a4"/><path d="M450 83v265m-90-89h180" stroke="#f8cfb6" stroke-width="7"/>
+ <ellipse cx="456" cy="464" rx="220" ry="29" fill="#d8a7b7"/>`
+ +[55,644].map(x=>'<g transform="translate('+x+' 119)"><rect rx="9" width="195" height="292" fill="#704a72" stroke="#e6b799" stroke-width="9"/>'+[42,111,181,249].map((r,i)=>'<path d="M12 '+(r+16)+'h170" stroke="#e9b8a0" stroke-width="6"/>'+Array.from({length:10},(_,j)=>'<rect x="'+(18+j*16)+'" y="'+(r-14+(j*5+i*3)%13)+'" width="13" height="'+(28-(j*5+i*3)%13)+'" rx="2" fill="'+['#dca6a8','#99c1b1','#d8af7d','#ae9bc7'][(i+j)%4]+'"/>').join('')).join('')+'</g>').join('')+'</svg>';
+ return artStart('Floor plan of the castle with four rooms and connecting passageways','map-tap')+`
+ <defs><pattern id="tilesCastle" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0v30" fill="none" stroke="#fae0c9" stroke-opacity=".35" stroke-width="2"/></pattern></defs>
+ <rect width="900" height="530" fill="#66517f"/><rect x="52" y="29" width="797" height="465" rx="25" fill="#9e7d9d" stroke="#e8b9ca" stroke-width="8"/>
+ <rect x="67" y="44" width="767" height="435" rx="20" fill="#dec0ad"/><rect x="67" y="44" width="767" height="435" rx="20" fill="url(#tilesCastle)"/>
+ <path d="M451 127v356m-296-201h590" stroke="#956787" stroke-width="56" opacity=".4"/><path d="M451 127v358m-296-203h590" stroke="#f5d0ad" stroke-width="46"/>`
+ +room(81,159,258,211,'#f3b397')+room(557,154,260,213,'#b1a2cf')+room(355,55,190,155,'#d594b2')+room(359,343,183,131,'#b3ccba')+`
+ <path d="M334 255h11v55h-11zm217 0h12v55h-12zM425 204h55v11h-55zm0 134h55v10h-55z" fill="#f5d0ad"/>
+ <g fill="#875a75"><rect x="102" y="180" width="66" height="96" rx="9"/><rect x="239" y="179" width="77" height="27" rx="5"/><rect x="579" y="176" width="30" height="135" rx="4"/><rect x="761" y="175" width="30" height="135" rx="4"/><rect x="421" y="75" width="62" height="90" rx="23"/><rect x="416" y="380" width="67" height="75" rx="18"/></g>
+ <g fill="#ffda9f"><circle cx="134" cy="208" r="15"/><circle cx="134" cy="244" r="12"/><circle cx="446" cy="102" r="7"/><circle cx="457" cy="133" r="9"/></g>
+ <path d="M424 463h52v35h-52z" fill="#f3c692" stroke="#8c6384" stroke-width="4"/>
+ <path d="M626 219h106m-116 70h127m-626 28h105" stroke="#f4d4ab" stroke-width="12" stroke-linecap="round"/>
+ </svg>`;
+}
+function woodsMap(){
+ return artStart('A snowy woodland map with Pine Hollow, a creek bridge and a ridge lookout','map-tap')+`
+ <rect width="900" height="530" fill="#98aecd"/><path d="M0 183 121 105l77 51 117-87 136 123 99-65 121 59 108-70 121 51v363H0Z" fill="#8595bb"/>
+ <path d="M0 254q143-102 321-38t250-15q169-68 329 33v296H0Z" fill="#d0e5e7"/>
+ <path d="M680 530q-151-95-85-214t99-127q43-25-22-89" stroke="#81b8cb" stroke-width="74" fill="none"/>
+ <path d="M431 494q-83-126-170-157l-62-50m159 79q114-65 210-42t129-45q51-51-54-120" stroke="#ead5ba" stroke-width="23" stroke-linecap="round" fill="none"/>
+ <path d="M537 319q72-6 143-25l6 24q-77 21-147 25z" fill="#ab7b88" stroke="#795779" stroke-width="4"/>
+ <path d="m551 319 2 20m26-24 3 21m28-26 3 20m26-24 5 20m23-24 5 19" stroke="#e8b898" stroke-width="4"/>
+ <g fill="#b993a4"><ellipse cx="639" cy="162" rx="74" ry="30"/><ellipse cx="246" cy="310" rx="76" ry="29" opacity=".35"/></g>`
+ +[[56,291,1.3],[108,272,1.5],[143,321,1.15],[192,231,1.5],[264,233,1.38],[327,283,1.41],[390,296,.97],[445,246,1.14],[498,269,1.3],[536,211,1.36],[771,223,1.31],[827,271,1.53],[858,333,1.09],[777,395,1.45],[815,462,1.31],[452,422,.97],[298,438,1.27],[211,438,1.44],[93,438,1.68],[39,401,1.18]].map(v=>trees(...v)).join('')
+ +'<g fill="#fff8ef">'+snow+'</g></svg>';
+}
+function setRegion(id,landing){
+ const r=regions.find(x=>x.id===id);if(!r||!isOpen(r))return;
+ state.region=id;$('regionTitle').textContent=r.name;$('mapKicker').textContent=r.label;$('exitRegion').hidden=id==='grounds';$('exitRegion').textContent=id==='greathall'?'Back to castle rooms':'Back to Castle Grounds';
+ $('mapArt').innerHTML=id==='grounds'?groundsArt:id==='castle'?interiorArt():id==='greathall'?greatHallArt():id==='town'?townArt():woodsMap();
+ pinbox.replaceChildren();
+ for(const p of currentPlaces()){
+  const b=document.createElement('button');b.type='button';b.className='map-pin';b.style.left=p.x+'%';b.style.top=p.y+'%';b.onclick=()=>arrive(p);pinbox.append(b);pins[p.id]=b;
+ }
+ arrive(currentPlaces().find(p=>p.id===(landing||r.landing)));
+}
+function focusMap(){const p=state.place;pins[p]?.focus();}
+$('exitRegion').onclick=()=>{const from=state.region;if(from==='greathall')setRegion('castle','hall');else setRegion('grounds',from==='castle'?'castle-door':from==='town'?'road-town':'woods-gate');focusMap();};
+function move(x,y){state.x=Math.max(5,Math.min(94,x));state.y=Math.max(12,Math.min(96,y));$('token').style.left=state.x+'%';$('token').style.top=state.y+'%';}
+function selectHero(key){
+ const c=characters.find(c=>c.key===key)||characters[0];state.hero=c.key;
+ try{localStorage.setItem('sparkleberry-hero',c.key);}catch{}
+ $('heroName').textContent=c.short;$('token').innerHTML=sprite(c.key);$('token').classList.toggle('guest',c.kind==='Guest character');
+ renderKitchenCast();
+ if(state.scene==='adventure'){const p=state.side[state.active];$('adventureActors').innerHTML=sprite(c.key)+((state.active==='ludo'&&p?.at===3&&c.key!=='ludo')?dog():'');}
+}
+function arrive(p){
+ state.place=p.id;move(p.x,p.y+9);
+ const open=isOpen(p);if(open)visited.add(p.id);
+ $('placeTitle').textContent=p.name;$('placeDesc').textContent=open?p.desc:p.locked;
+ const portal=$('mapAction');portal.replaceChildren();portal.hidden=!(open&&p.dest);
+ if(open&&p.dest){const b=document.createElement('button');b.className='go';b.textContent=p.enter;b.onclick=()=>{setRegion(p.dest,p.landing);focusMap();};portal.append(b);}
+ const list=$('missionList');list.replaceChildren();list.hidden=true;renderProgress();
+ if(!open)return;
+ const missions=missionInfo.filter(m=>m.place===p.id);list.hidden=!missions.length;
+ for(const m of missions){
+  const can=isOpen(m),done=awards.has(m.id),card=document.createElement('div');card.className='mission-card';
+  const info=document.createElement('div'), title=document.createElement('strong'), detail=document.createElement('span');
+  const resumed=m.id==='cookies'?state.phase!=='idle'&&state.phase!=='done':!!state.side[m.id]&&state.side[m.id].mode!=='done';
+  const checkpoints=m.id==='cookies'?state.found.size:state.side[m.id]?.at||0;
+  title.textContent=m.title;detail.textContent=can?(done?'✓ Completed · ':resumed?checkpoints+' / '+m.total+' checkpoints · ':'')+m.brief:m.locked;info.append(title,detail);card.append(info);
+  if(can){const b=document.createElement('button');b.type='button';b.className='go';b.id='play-'+m.id;b.textContent=resumed?'Resume':done?'Replay':'Play';b.setAttribute('aria-label',b.textContent+' '+m.title);b.onclick=()=>openMission(m.id);card.append(b);}
+  list.append(card);
+ }
+}
+function leavePlace(){state.place=null;$('placeTitle').textContent='Exploring '+regions.find(r=>r.id===state.region).name.toLowerCase();$('placeDesc').textContent='Follow a path or tap a place to see what’s there.';$('missionList').hidden=true;$('mapAction').hidden=true;}
+function roam(x,y){const near=currentPlaces().find(p=>Math.hypot(p.x-x,p.y+6-y)<8);if(near){arrive(near);return;}move(x,y);if(state.place!==null)leavePlace();}
+$('mapArt').addEventListener('click',event=>{const r=$('mapArt').getBoundingClientRect();roam((event.clientX-r.left)*100/r.width,(event.clientY-r.top)*100/r.height);});
+const step={up:[0,-6],down:[0,6],left:[-6,0],right:[6,0]};
+function takeStep(d){const [dx,dy]=step[d];const x=Math.max(5,Math.min(94,state.x+dx)),y=Math.max(12,Math.min(96,state.y+dy));const near=currentPlaces().find(p=>Math.hypot(p.x-x,p.y+8-y)<4);if(near&&near.id!==state.place){arrive(near);}else{move(x,y);if(state.place&&Math.hypot(currentPlaces().find(p=>p.id===state.place).x-x,currentPlaces().find(p=>p.id===state.place).y+8-y)>12){leavePlace();}}}
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>takeStep(b.dataset.step));
+
+window.addEventListener('keydown',e=>{const d={ArrowUp:'up',ArrowRight:'right',ArrowLeft:'left',ArrowDown:'down',w:'up',d:'right',a:'left',s:'down'}[e.key];if(d&&!$('characterDialog').open&&state.scene==='world'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();takeStep(d);}});
+setRegion('grounds');selectHero(savedHero());bootPicker();
+$('kitchenArt').innerHTML=artStart('Cozy illustrated royal kitchen with a window, mixing bowl, cookie tin and oven')+`
+<defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#b78d9d"/><stop offset="1" stop-color="#f3c5ad"/></linearGradient><linearGradient id="floor" x2="0" y2="1"><stop stop-color="#b4778f"/><stop offset="1" stop-color="#e1a39b"/></linearGradient><linearGradient id="glass" x2="0" y2="1"><stop stop-color="#6879b4"/><stop offset="1" stop-color="#d4afdb"/></linearGradient></defs>
+<rect width="900" height="530" fill="url(#wall)"/><path d="M0 390h900v140H0z" fill="url(#floor)"/><path d="M0 411h900m-900 38h900m-900 48h900M210 389 96 530m245-141-66 141m177-141v141m103-141 70 141m51-141 140 141" stroke="#95627d" stroke-width="3" opacity=".52"/>
+<path d="M0 39h900v13H0zM0 375h900v16H0z" fill="#8d5875"/>
+<g transform="translate(104 72)"><path d="M0 155V65a91 65 0 0 1 182 0v90Z" fill="#724f72" stroke="#f8d6b9" stroke-width="9"/><path d="M12 145V65a79 53 0 0 1 158 0v80Z" fill="url(#glass)"/><circle cx="118" cy="48" r="20" fill="#ffe3b2"/><path d="M12 117l49-34 44 34 33-19 32 21v26H12z" fill="#e4d9ed"/><path d="M91 13v133M11 83h159" stroke="#f2c2a9" stroke-width="6"/><path d="M-12 155h206v17H-12z" fill="#82536e"/><g fill="#fff4e6"><circle cx="36" cy="44" r="2"/><circle cx="67" cy="72" r="3"/><circle cx="125" cy="70" r="2"/><circle cx="138" cy="90" r="2.5"/><circle cx="46" cy="100" r="2"/></g></g>
+<path d="M315 145q135 48 275-16" stroke="#447966" stroke-width="13" fill="none"/><g fill="#fa8597"><circle cx="334" cy="152" r="6"/><circle cx="393" cy="166" r="6"/><circle cx="452" cy="166" r="6"/><circle cx="518" cy="151" r="6"/><circle cx="563" cy="140" r="6"/></g>
+<path d="M623 156h213v13H623z" fill="#8b586b"/><path d="M647 152q-9-28 1-41h23q8 13 1 41zm56 0v-31h37v31zm70 0q-11-19 12-34h15q22 14 10 34Z" fill="#e7eee0" stroke="#a56c81" stroke-width="3"/><path d="M759 189q34-4 52 0v22q-30 8-52 0z" fill="#6e4671"/><path d="M794 214v57m-15-56v43m-16-43v51" stroke="#9a647f" stroke-width="6" stroke-linecap="round"/>
+<path d="M45 305h264v82H45zM636 299h220v89H636z" fill="#8b6187"/><path d="M37 289h280v24H37zM628 281h236v24H628z" fill="#ffdcbb" stroke="#ab728d" stroke-width="3"/>
+<path d="M60 326h103v42H60zm116 0h111v42H176zm472-3h193v47H648z" fill="#ac7d9e" stroke="#65486f" stroke-width="2"/><path d="M97 341h26m90 0h30m469 0h40" stroke="#f8d5b1" stroke-width="4" stroke-linecap="round"/>
+<g><rect x="691" y="242" width="64" height="44" rx="10" fill="#945e89" stroke="#603e6e" stroke-width="3"/><ellipse cx="723" cy="242" rx="34" ry="9" fill="#c487ab" stroke="#603e6e" stroke-width="3"/><path d="M702 263h42" stroke="#ffcf9c" stroke-width="5" stroke-linecap="round"/></g>
+<path d="M25 286q37-24 80-5l-5 9H30z" fill="#4e967e"/><g fill="#ee8397"><circle cx="38" cy="280" r="6"/><circle cx="56" cy="277" r="7"/><circle cx="76" cy="279" r="6"/></g>
+<g><path d="M310 428v49h15l14-49m237 0 12 49h15v-49" fill="#8f5974"/><ellipse cx="452" cy="481" rx="162" ry="13" fill="#966880" opacity=".45"/><path d="M291 399v38q140 32 322 0v-38z" fill="#9a5e78"/><ellipse cx="452" cy="395" rx="174" ry="31" fill="#e7a880" stroke="#8b5c78" stroke-width="5"/><ellipse cx="452" cy="389" rx="158" ry="25" fill="#ffca9a"/></g>
+<g><path d="M405 356q12 51 49 49t51-49z" fill="#568f99" stroke="#545276" stroke-width="3"/><ellipse cx="455" cy="355" rx="50" ry="13" fill="#9ad1c6" stroke="#545276" stroke-width="3"/><path d="m454 361 34-52" stroke="#a96e65" stroke-width="8" stroke-linecap="round"/></g>
+<g><rect x="535" y="277" width="86" height="103" rx="9" fill="#554465" stroke="#e5b59e" stroke-width="4"/><rect x="550" y="316" width="56" height="43" rx="6" fill="#2d2d4d" stroke="#b89299" stroke-width="3"/><path d="M562 332h30" stroke="#f5a477" stroke-width="5" stroke-linecap="round"/><g fill="#ffd7af"><circle cx="553" cy="294" r="4"/><circle cx="571" cy="294" r="4"/><circle cx="591" cy="294" r="4"/></g></g>
+<path d="m309 369 26-20 46 6-24 23z" fill="#987286" stroke="#805e7f" stroke-width="2"/><g fill="#d07d51"><circle cx="338" cy="359" r="5"/><circle cx="353" cy="362" r="5"/></g>
+</svg>`;
+
+const intro=[
+ ['Queen Mommy','I baked gingerbread for the Christmas party. I did not bake them legs.'],
+ ['Blakely','Then why is one of them wearing my oven mitt like a sleeping bag?'],
+ ['Chloe','I brought a banana. Every good detective has a banana.'],
+ ['Adalyn','Name two.'],
+ ['Chloe','Me, and this banana.'],
+ ['Queen Mommy','Three cookies are hiding. Let’s bring them back before they learn to open the pantry.']
+];
+const targets=[
+ {id:'sill',name:'Window sill',x:21,y:42,first:['Blakely','Got one! It was drawing a tiny escape map in the frost.'],hint:'A cookie wanted to see the snow.',correct:true},
+ {id:'bowl',name:'Mixing bowl',x:50,y:67,first:['Chloe','Hello, cookie. You can come out. The banana is a witness, not a judge.'],hint:'A cookie splashed into something made for stirring.',correct:true},
+ {id:'tin',name:'Cookie tin',x:80,y:48,first:['Adalyn','Got it. One bounce off the tin lid, right into the tray. Nothing but gingerbread.'],hint:'The last hiding place rattled like a little drum.',correct:true},
+ {id:'berries',name:'Sprig of berries',x:8,y:52,first:['Blakely','Just berries. Unless the cookies have learned to disguise themselves as jam.']},
+ {id:'oven',name:'Oven window',x:64,y:61,first:['Queen Mommy','Only the warm glow in there. Let’s look somewhere we can reach safely.']},
+ {id:'shelf',name:'Cup shelf',x:78,y:28,first:['Adalyn','Three mugs, no cookies. One of them does look guilty, though.']}
+];
+const finale=[
+ ['King Daddy','I brought the cocoa! Why is there a banana sitting at the head of the table?'],
+ ['Chloe','That’s the chief detective. I’m on a snack break.'],
+ ['Blakely','We should give him a badge. A peel-and-stick one.'],
+ ['Queen Mommy','One cocoa for each detective. And Ludo, that clean plate in the pantry is not a fourth cookie.'],
+ ['Narrator','Ludo padded back, looking very official. The family tucked into warm gingerbread, and the last cookie stayed put. It was too busy being dunked in cocoa.']
+];
+// The dialogue is pre-rendered locally and bundled as regular audio clips.
+const audioPlayer=$('speechAudio');
+audioPlayer.preload='none';
+let speechOn=false,lastLine=null;
+try{speechOn=localStorage.getItem('sparkleberry-voices')==='on';}catch{}
+function voiceId(who,words){
+ const input=who+'\u0000'+words;let h=2166136261;
+ for(let i=0;i<input.length;i++)h=Math.imul(h^input.charCodeAt(i),16777619);
+ return (h>>>0).toString(16).padStart(8,'0');
+}
+const narrated = new Map([["I baked gingerbread for the Christmas party. I did not bake them legs.", "Queen Mommy had baked gingerbread for the Christmas party. She was fairly certain she hadn’t baked them legs."], ["Then why is one of them wearing my oven mitt like a sleeping bag?", "Blakely spotted a cookie wearing her oven mitt like a sleeping bag."], ["I brought a banana. Every good detective has a banana.", "Chloe had brought a banana. She explained that every good detective had one."], ["Name two.", "Adalyn challenged her sister to name two such detectives."], ["Me, and this banana.", "Chloe counted herself and the banana."], ["Three cookies are hiding. Let’s bring them back before they learn to open the pantry.", "Queen Mommy asked the girls to find three runaway cookies before they learned to open the pantry."], ["I brought the cocoa! Why is there a banana sitting at the head of the table?", "King Daddy brought the cocoa and wondered why a banana was sitting at the head of the table."], ["That’s the chief detective. I’m on a snack break.", "Chloe had promoted the banana to chief detective. She intended to take a snack break."], ["We should give him a badge. A peel-and-stick one.", "Blakely thought the banana deserved a badge. A peel-and-stick one."], ["One cocoa for each detective. And Ludo, that clean plate in the pantry is not a fourth cookie.", "Queen Mommy poured cocoa for each detective. The clean plate Ludo had found was definitely not a fourth cookie."], ["Come in, sweetheart. The cookies are supposed to cool on the tray. I think they have other plans.", "Queen Mommy welcomed the girls into the kitchen. The cookies were supposed to cool on the tray, but apparently they had other plans."], ["Let’s check the hiding places. The cookies can run, but their crumbs can’t.", "Blakely wanted to check the hiding places. The cookies could run, but their crumbs couldn’t."], ["That one is already safe on the tray.", "Blakely checked the tray. That cookie was already back where it belonged."], ["Just berries. Unless the cookies have learned to disguise themselves as jam.", "Blakely found nothing but berries, unless a cookie had learned to dress up as jam."], ["Only the warm glow in there. Let’s look somewhere we can reach safely.", "Queen Mommy pointed out that the oven was warm. She suggested looking somewhere the girls could reach safely."], ["Three mugs, no cookies. One of them does look guilty, though.", "Adalyn counted three mugs and no cookies. She did think one of the mugs looked guilty."], ["It wants to see the snow. It also appears to be drawing a tiny prison-break map. How do we get it down?", "Blakely found a cookie drawing a tiny escape map in the frost. It wanted to see the snow, but how would they get it down?"], ["It says the bowl is its soup boat. I think it needs a dock.", "Chloe decided that the mixing bowl was the cookie’s soup boat. Perhaps the boat needed a dock."], ["It’s bouncing off the lid. Maybe we can meet it where it lands.", "Adalyn saw the cookie bouncing off the lid. She wondered if they could meet it where it landed."], ["Scoot over, everyone. I’ll read to you and to the book. And yes, Chloe, the banana may listen too.", "King Daddy made room for everyone at story time. He even said the banana could listen."], ["I promised a bedtime story. The bedtime book, however, appears to have gone to bed without us.", "King Daddy had promised a bedtime story. Somehow the bedtime book had gone to bed without them."], ["It’s hiding under a bookmark like a blanket. Do you suppose it needs a bedtime story too?", "Blakely found the book curled under a bookmark like a blanket. Maybe the book needed a story too."], ["We did it. One star for each baker. And Ludo, yours is a dog biscuit. I made it special.", "Queen Mommy had made one star for each baker and a very special biscuit just for Ludo."], ["Oh, sweetheart. The stars are swimming off their cookies. The icing is too runny. What should we do?", "Queen Mommy’s icing was so runny that the stars swam right off the cookies. How could the girls fix it?"], ["The cookie tray needs a parade route. The catapult is tempting, but Queen Mommy just gave us The Look.", "Blakely considered a cookie catapult, right up until Queen Mommy gave her the look. The tray would need another way across the room."], ["Next time you’re lost, Ludo, just leave your usual trail of enormous hair. It worked beautifully today.", "Blakely hoped Ludo would leave another trail of enormous hair the next time he got lost. It had worked beautifully today."], ["Two trails! One has deep, round paw prints. The other has tiny hopping prints. Which one looks like a Great Pyrenees?", "Blakely found deep, round prints on one trail and tiny hopping prints on the other. Which belonged to a Great Pyrenees?"], ["I heard a jingle past that little creek! There’s a footbridge and some sparkly ice.", "Chloe heard a jingle across the creek. She could see a footbridge and some sparkly ice."], ["Found him! Ludo’s bell is stuck on a twig. Ludo thinks the twig is his new best friend.", "Adalyn spotted Ludo at last. His bell was stuck on a twig, and he appeared to have mistaken the twig for a new friend."], ["That jingle came from below the hill. There’s a path with lanterns and a sled track that dives into a snowbank.", "Chloe heard the bell below the hill. She found a lantern path and a sled track that dived into a snowbank."], ["Three baskets! I brought cocoa for the team. The ball cart did not make the team, but we’re proud of it anyway.", "King Daddy brought cocoa for the team after the third basket. The ball cart hadn’t made the team, but he was proud of it anyway."], ["Three baskets. No rush. Cordy set cones near the long shot. Quinn’s holding the lane open by the hoop.", "Adalyn wanted three baskets, with no rush. Cordy had put cones near the long shot, and Quinn was holding the lane open by the hoop."], ["There’s a defender straight ahead, but Phoebe is open on the wing. In unrelated news, my knee just thought it could dribble.", "Blakely spotted a defender ahead and Phoebe open on the wing. Blakely’s knee, in unrelated news, had just tried to dribble."], ["Last one. Addy’s got the rebound. Blakely, try getting your feet set before you shoot.", "Addy caught the rebound. Adalyn reminded Blakely to set her feet for the final shot."]]);
+function spokenLine(who,words){if(who==="Narrator")return words;if(!narrated.has(words))throw new Error("Missing narration: "+who);return narrated.get(words);}
+// Full-page game mode also works when a phone browser does not expose true fullscreen.
+let wideMode=false;
+function updateFull(){
+ const native=!!document.fullscreenElement, expanded=native||wideMode;
+ document.documentElement.classList.toggle('game-wide',expanded);
+ const b=$('fullToggle'), label=native?'Exit full screen':wideMode?'Exit expanded view':'Full screen';
+ b.setAttribute('aria-pressed',String(expanded));b.setAttribute('aria-label',label);b.title=label;
+ b.innerHTML=(expanded?'×':'⛶')+' <span>'+label+'</span>';
+}
+$('fullToggle').onclick=async()=>{
+ if(document.fullscreenElement){await document.exitFullscreen?.();return;}
+ if(wideMode){wideMode=false;updateFull();return;}
+ if(document.fullscreenEnabled&&document.documentElement.requestFullscreen){
+  try{await document.documentElement.requestFullscreen();updateFull();return;}catch{}
+ }
+ wideMode=true;updateFull();
+};
+document.addEventListener('fullscreenchange',updateFull);
+function stopVoice(){audioPlayer.pause();}
+function speak(){
+ if(!lastLine)return;
+ const path='./voices/'+voiceId('Narrator',spokenLine(...lastLine))+'.mp3';
+ stopVoice();audioPlayer.src=path;
+ const retry=state.scene==='kitchen'?$('replayKitchen'):$('replayAdventure');
+ retry.textContent='🔊 Hear line';
+ audioPlayer.play().catch(err=>{if(err.name!=='AbortError'&&audioPlayer.getAttribute('src')===path)retry.textContent='🔊 Tap to play';});
+}
+function updateVoice(){
+ $('voiceToggle').setAttribute('aria-pressed',String(speechOn));$('voiceToggle').textContent=speechOn?'🔊 Voices on':'🔇 Voices off';
+}
+updateVoice();
+$('voiceToggle').onclick=()=>{speechOn=!speechOn;try{localStorage.setItem('sparkleberry-voices',speechOn?'on':'off');}catch{}updateVoice();if(speechOn)speak();else stopVoice();};
+$('replayKitchen').onclick=$('replayAdventure').onclick=speak;
+
+function line(who,words){
+ const d=state.scene==='kitchen'?$('dialog'):$('adventureLine');
+ lastLine=[who,words];d.replaceChildren();if(who!=='Narrator'){const b=document.createElement('strong');b.textContent=who+': ';d.append(b);}d.append(document.createTextNode(words));
+ if(speechOn)speak();
+}
+function setHint(s,failed=false){$('hint').textContent=s;$('hint').classList.toggle('try-again',failed);}
+function makeChoices(holder,choices){
+ holder.replaceChildren();holder.hidden=!choices.length;
+ for(const c of choices){const b=document.createElement('button');b.type='button';b.className=c.primary?'go':'pill';b.textContent=c.text;b.onclick=c.run;holder.append(b);}
+}
+function screen(name){state.scene=name;$('world').hidden=name!=='world';$('kitchen').hidden=name!=='kitchen';$('adventure').hidden=name!=='adventure';}
+function backToWorld(id){
+ stopVoice();lastLine=null;screen('world');
+ const m=missionInfo.find(m=>m.id===id);
+ const p=places.find(p=>p.id===m.place);if(state.region!==p.region)setRegion(p.region,p.id);else arrive(p);$('play-'+id)?.focus();
+}
+const catches={
+ sill:{line:['Blakely','It wants to see the snow. It also appears to be drawing a tiny prison-break map. How do we get it down?'],options:[
+ ['Offer a better view from the tray',true,'It climbed onto the tray all by itself. Blakely promised it a window seat.'],
+ ['Make an oven-mitt sled',true,'It slid down the mitt and stopped right on the tray. “One star for the brakes,” said Blakely.'],
+ ['Reach straight for it',false,'It saw your shadow and zipped behind the curtain.','Give it a way down that doesn’t look like a giant hand.']
+ ]},
+ bowl:{line:['Chloe','It says the bowl is its soup boat. I think it needs a dock.'],options:[
+ ['Build a spoon bridge',true,'It marched up the spoon. Chloe charged it one imaginary banana coin for the crossing.'],
+ ['Tip the bowl gently toward the tray',true,'The cookie slid onto the tray. “Ten out of ten for the ride!” it squeaked.'],
+ ['Bang on the bowl',false,'BONG! The cookie ducked behind the spoon and refused to come out.','Try something calmer. It needs a way out.']
+ ]},
+ tin:{line:['Adalyn','It’s bouncing off the lid. Maybe we can meet it where it lands.'],options:[
+ ['Catch it on the soft napkin',true,'It landed with a tiny puff. Adalyn called it a perfect dismount.'],
+ ['Set the tray under its bounce',true,'One bounce, right into the tray. Nothing but gingerbread.'],
+ ['Chase it around the counter',false,'The cookie bounced the other way. Ludo followed you both with his eyes.','Watch where the cookie comes back down.']
+ ]}
+};
+for(const t of targets){
+ const b=document.createElement('button');b.className='spot';b.type='button';b.dataset.spot=t.id;b.style.left=t.x+'%';b.style.top=t.y+'%';b.textContent='?';b.title=t.name;b.setAttribute('aria-label','Look at '+t.name);b.onclick=()=>inspect(t,b);$('spots').append(b);
+}
+const cookieChoices=$('cookieChoices');
+const showSpots=show=>{$('spots').hidden=!show;};
+function enterKitchen(){
+ screen('kitchen');
+ if(state.phase==='idle'){
+  showSpots(false);line('Queen Mommy','Come in, sweetheart. The cookies are supposed to cool on the tray. I think they have other plans.');
+  setHint('Find the three runaway cookies.');
+ }else if(state.cookieLine)line(...state.cookieLine);
+ focusKitchen();
+}
+function focusKitchen(){
+ const el=cookieChoices.querySelector('button');
+ if(!cookieChoices.hidden&&el)el.focus();
+ else if(!$('questNext').hidden)$('questNext').focus();
+ else if(!$('spots').hidden)$('spots').querySelector('button:not(.found)')?.focus();
+ else $('back').focus();
+}
+function kitchenLine(...words){state.cookieLine=words;line(...words);}
+function setButton(label,action){state.action=action;$('questNext').textContent=label;$('questNext').hidden=!action;}
+function count(){const n=state.found.size;$('count').textContent=n+' / 3 cookies';setMeter('cookie',n,3);}
+function reset(open=true){
+ state.found.clear();state.phase='idle';state.read=0;state.cookieLine=null;count();showSpots(false);makeChoices(cookieChoices,[]);$('again').hidden=true;
+ document.querySelectorAll('.spot').forEach(b=>{b.classList.remove('found');b.textContent='?';const t=targets.find(t=>t.id===b.dataset.spot);b.setAttribute('aria-label','Look at '+t.name);});
+ setButton('Start the story',start);if(open)enterKitchen();
+}
+function start(){state.phase='intro';state.read=0;playIntro();}
+function playIntro(){
+ kitchenLine(...intro[state.read]);
+ if(state.read<intro.length-1)setButton('Next',()=>{state.read++;playIntro();});
+ else setButton('Look around',hunt);
+}
+function nextCookieHint(){const next=targets.find(x=>x.correct&&!state.found.has(x.id));return next?.hint||'';}
+function hunt(){
+ state.phase='hunt';showSpots(true);kitchenLine('Blakely','Let’s check the hiding places. The cookies can run, but their crumbs can’t.');
+ setHint('Tap a question mark. '+nextCookieHint());setButton('',null);focusKitchen();
+}
+function inspect(t,b){
+ if(state.phase!=='hunt')return;
+ if(state.found.has(t.id)){kitchenLine('Blakely','That one is already safe on the tray.');return;}
+ if(!t.correct){kitchenLine(...t.first);setHint(nextCookieHint());return;}
+ chooseCatch(t,b);
+}
+function chooseCatch(t,b){
+ state.phase='catch';showSpots(false);kitchenLine(...catches[t.id].line);setHint('Pick a way to catch it.');
+ makeChoices(cookieChoices,catches[t.id].options.map(([text,success,result,clue])=>({text,run:()=>{
+  if(state.phase!=='catch')return;
+  kitchenLine('Narrator',result);
+  if(!success){
+   state.phase='retry';setHint(clue+' The other cookies are safe.',true);
+   makeChoices(cookieChoices,[{text:'Try this cookie again',primary:true,run:()=>chooseCatch(t,b)},{text:'Look somewhere else',run:hunt}]);
+   focusKitchen();return;
+  }
+  makeChoices(cookieChoices,[]);state.found.add(t.id);b.textContent='✓';b.classList.add('found');b.setAttribute('aria-label',t.name+', cookie found');count();
+  if(state.found.size<3){state.phase='hunt';showSpots(true);setHint(nextCookieHint());}
+  else{state.phase='ending';state.read=-1;setHint('All three are back on the tray!');setButton('Bring the tray to the table',playEnd);}
+  focusKitchen();
+ }})));focusKitchen();
+}
+function playEnd(){
+ showSpots(false);state.read++;kitchenLine(...finale[state.read]);setHint('');
+ if(state.read<finale.length-1)setButton('Next',playEnd);
+ else{
+  state.phase='done';const fresh=award('cookies');
+  setHint(fresh?'Unlocked: Snowy Woodlands, the Library, and The Royal Icing Mix-Up!':'Adventure complete. The kingdom is still open to explore.');
+  setButton('',null);$('again').hidden=false;$('back').focus();
+ }
+}
+$('questNext').onclick=()=>state.action?.();$('back').onclick=()=>backToWorld('cookies');$('again').onclick=()=>reset();setButton('Start the story',start);count();
+
+// Every choice has a consequence. Failed choices replay the current checkpoint,
+// not the whole mission. Alternate successful routes have their own outcomes.
+const stories={
+ ...Object.fromEntries(spotQuests.map(q=>[q.id,{place:places.find(p=>p.id===q.place).name,score:'checkpoints',goal:q.total,steps:q.steps,ending:['Narrator',q.ending],done:'Adventure complete!'}])),
+ chimes:{place:'Great Hall',score:'chimes found',goal:3,steps:[
+ {who:'Narrator',words:'The Great Hall’s dinner chime has lost three notes. Blakely spots a ribbon caught on the chair by the fireplace. What should the princesses investigate?',choices:[
+ ['Follow the ribbon to the fireplace chair',1,'A tiny gold note was warming its feet by the fire. Blakely tucked it into an empty teacup.'],
+ ['Check the hearth rug with Queen Mommy',1,'Queen Mommy lifted the corner of the rug. Out rolled a gold note, drowsy and perfectly safe.'],
+ ['Search the garden out back',0,'The only sound outside was a sneeze from Lady Moo-Moo. It was loud, but it wasn’t a dinner chime.','The ribbon ends inside, by the fireplace.']
+ ]},
+ {who:'Narrator',words:'Adalyn hears a second note bounce near the feast table. It only rings when something moves underneath.',choices:[
+ ['Peek under the tablecloth',1,'The note was riding on Ludo’s tail. One wag sent it right into Blakely’s cup.'],
+ ['Ask Ludo to come out',1,'Ludo crawled into the open and shook his fur. The note landed neatly on a saucer.'],
+ ['Set out louder plates',0,'The plates clattered, but the note only hid farther under the table.','Try looking or listening beneath the tablecloth.']
+ ]},
+ {who:'Narrator',words:'The last note is on the music balcony. Chloe notices that it wiggles along when someone hums.',choices:[
+ ['Hum a tune',1,'The note floated right down the stairs. Chloe bowed, and for some reason so did the banana.'],
+ ['Play one quiet note on the piano',1,'The little chime answered the piano and drifted back to the cup.'],
+ ['Yell for the note',0,'The echo yelled right back. The little note stayed exactly where it was.','A gentle sound will draw it out.']
+ ]}],ending:['Narrator','King Daddy rang the chime. Dinner could begin! Queen Mommy handed Blakely the key to the Brownsburg road, and Chloe checked whether the banana needed a jacket.'],done:'The dinner chime is fixed. Brownsburg is unlocked!'},
+ buns:{place:'Brownsburg Bakery',score:'bakery fixes',goal:2,steps:[
+ {who:'Narrator',words:'The bakery’s warm cinnamon buns are hopping off the tray. Queen Mommy notices a loose lid and a big draft under the door.',choices:[
+ ['Close the drafty door',1,'The tray stopped rattling. Three buns made one last tiny hop, then settled down.'],
+ ['Move the tray away from the draft',1,'Adalyn found a still corner behind the counter. The buns stopped their gymnastics.'],
+ ['Open the front and back doors',0,'A gust lifted a napkin like a kite. The buns practiced another round of jumping.','Stop the draft or find a sheltered spot.']
+ ]},
+ {who:'Narrator',words:'The buns need to get to the town square without another hop. The baker has a wide basket and a box with a good lid.',choices:[
+ ['Line the basket and carry it together',1,'Blakely and Chloe kept the basket level all the way. The buns sat as quietly as librarians.'],
+ ['Close the box and use the little handcart',1,'Adalyn rolled the cart slowly across the square. Not even the smallest bun got away.'],
+ ['Roll the buns down the street',0,'One bun rolled straight back uphill. Apparently it had very strong opinions.','Give the buns something steady to ride in.']
+ ]}],ending:['Narrator','The baker shared the first warm cinnamon bun with the princesses. Chloe gave Queen Mommy the sticky middle, because that was the best bit.'],done:'Cinnamon buns delivered to the town square!'},
+ toys:{place:'Brownsburg Toy Shop',score:'toys brought home',goal:2,steps:[
+ {who:'Narrator',words:'The toy shop’s wind-up duck has wandered off. Blakely sees little wheel tracks and a trail of yellow feathers near a toy train.',choices:[
+ ['Follow the wheel tracks',1,'The tracks ended inside a toy tunnel. A tiny wooden beak poked out and quacked once.'],
+ ['Check the toy train',1,'The duck was riding in the last carriage like it had purchased a first-class ticket.'],
+ ['Wind up every toy at once',0,'A chorus of bells and whistles drowned out the duck entirely.','Look for a clue that leads to the duck, not more noise.']
+ ]},
+ {who:'Narrator',words:'The duck is home, but the drummer is still on the loose. Adalyn notices a steady tap coming from an empty gift box.',choices:[
+ ['Open the gift box gently',1,'There sat the little drummer, playing a very serious solo to three squares of tissue paper.'],
+ ['Tap along with the drummer',1,'The box lid lifted. The drummer marched out to finish the duet with Adalyn.'],
+ ['Shake the toy shelves',0,'The shelves only rattled. The mystery drummer played one extremely rude drumroll.','Listen for the tapping, or answer it with a beat.']
+ ]}],ending:['Narrator','The duck and the drummer went back in the window. Blakely named their band The Quack Street Boys. Chloe asked if it took bananas as members.'],done:'The toy shop window has its band back!'},
+
+ library:{
+   place:'Castle Library',score:'clues solved',goal:2,
+   steps:[
+    {who:'King Daddy',words:'I promised a bedtime story. The bedtime book, however, appears to have gone to bed without us.',choices:[
+     ['Listen for a little snore',1,'A tiny snore came from behind the books on the low shelf. Blakely whispered, “At least somebody listened at bedtime.”'],
+     ['Follow the trail of paper stars',1,'A trail of paper stars led along the rug to the low shelf. Chloe picked one up for her banana.'],
+     ['Ring the thunder bell',0,'DONG. Every book flapped its pages, and someone on the tall shelf said, “Five more minutes.”','Try a quiet clue. The book is hiding close to the floor.']
+    ]},
+    {who:'Blakely',words:'It’s hiding under a bookmark like a blanket. Do you suppose it needs a bedtime story too?',choices:[
+     ['Whisper the beginning of a story',1,'The little book peeked out, then opened right to its best page.'],
+     ['Offer it a cozy spot by the lamp',1,'The book shuffled into the light. Chloe tucked her banana beside it so it wouldn’t be lonely.'],
+     ['Pull it out by the bookmark',0,'The book curled tighter under the blanket. King Daddy said, “I think that means no, thank you.”','Give it a reason to peek out on its own.']
+    ]}
+   ],
+   ending:['King Daddy','Scoot over, everyone. I’ll read to you and to the book. And yes, Chloe, the banana may listen too.'],
+   done:'Bedtime story found! The castle is still open to explore.'
+ },
+
+ icing:{
+  place:'Castle Kitchen',score:'trays rescued',goal:2,
+  steps:[
+   {who:'Queen Mommy',words:'Oh, sweetheart. The stars are swimming off their cookies. The icing is too runny. What should we do?',choices:[
+    ['Whisk in powdered sugar',1,'The icing thickened into soft peaks. Queen Mommy let Blakely pipe the first star.'],
+    ['Start a fresh bowl with Queen Mommy',1,'Queen Mommy measured while Chloe stirred. The new icing held a star without sliding.'],
+    ['Pour in more milk',0,'The star slid all the way off the tray. “First cookie to learn the backstroke,” said Blakely.','Milk makes it thinner. Try thickening it or starting over.']
+   ]},
+   {who:'Blakely',words:'The cookie tray needs a parade route. The catapult is tempting, but Queen Mommy just gave us The Look.',choices:[
+    ['Carry it together',1,'Adalyn called out the corners while her sisters carried the tray. Not one star slid.'],
+    ['Roll it on the low tea cart',1,'Chloe walked beside the tray, announcing every bump. There were no bumps. She kept announcing them anyway.'],
+    ['Launch it from the cookie catapult',0,'Three cookies landed frosting-first. Ludo inspected the floor with suspicious enthusiasm.','Slow and steady keeps the stars on top.']
+   ]}
+  ],
+  ending:['Queen Mommy','We did it. One star for each baker. And Ludo, yours is a dog biscuit. I made it special.'],
+  done:'Party tray delivered! Snowy Woods is still open whenever you want to explore.'
+ },
+ ludo:{
+  place:'Snowy Woods',score:'clues solved',goal:3,
+  steps:[
+   {who:'Blakely',words:'Two trails! One has deep, round paw prints. The other has tiny hopping prints. Which one looks like a Great Pyrenees?',choices:[
+    ['Follow the big paw prints',1,'The big prints led you down to a creek. There was a little bridge upstream.',null,'creek'],
+    ['Look for white fur on the low branches',1,'The tufts led uphill to an old sled trail. “Our dog sheds directions,” said Blakely.',null,'ridge'],
+    ['Follow the little hopping prints',0,'A rabbit stared at you. It was not wearing a bell and seemed offended by the question.','Look for a clue a very big, fluffy dog would leave.']
+   ]},
+   {who:'Chloe',words:'I heard a jingle past that little creek! There’s a footbridge and some sparkly ice.',choices:[
+    ['Use the footbridge',1,'Over the bridge you went. Halfway across, a fluffy white tail waved from the far bank.'],
+    ['Follow the dry bank around',1,'The dry path went the long way, but it brought you right to the sound of the bell.'],
+    ['Dash across the ice',0,'Your boot slid at the edge. Adalyn steadied you, and everyone backed onto dry ground.','Use the bridge or stick to dry ground.']
+   ]},
+   {who:'Adalyn',words:'Found him! Ludo’s bell is stuck on a twig. Ludo thinks the twig is his new best friend.',choices:[
+    ['Call Ludo over, then unhook the bell',1,'Ludo bounded over. Blakely unhooked the bell and put it safely in her pocket.'],
+    ['Ask Ludo to sit while you free the bell',1,'Ludo sat very slowly, like a snowdrift settling. The twig let go, and the bell jingled again.'],
+    ['Shake every branch',0,'PLOOF. A lump of snow landed on your hat. Ludo looked delighted. The bell stayed put.','Try getting Ludo still, then free the bell gently.']
+   ]}
+  ],
+  alternate:{1:{who:'Chloe',words:'That jingle came from below the hill. There’s a path with lanterns and a sled track that dives into a snowbank.',choices:[
+   ['Follow the lantern path',1,'The lanterns led around the hill. Around the last bend was a giant white tail.'],
+   ['Call for Ludo, then follow the bark downhill',1,'One big WOOF came from the pines. You took the trail down to the sound.'],
+   ['Slide down the steep sled track',0,'You slid straight into a soft snowbank. Chloe called it an emergency snow hug.','Pick a safe path downhill or listen for Ludo.']
+  ]}},
+  ending:['Blakely','Next time you’re lost, Ludo, just leave your usual trail of enormous hair. It worked beautifully today.'],
+  done:'Ludo is home. The basketball court is unlocked!'
+ },
+ hoops:{
+  place:'Basketball Court',score:'baskets made',goal:3,
+  steps:[
+   {who:'Adalyn',words:'Three baskets. No rush. Cordy set cones near the long shot. Quinn’s holding the lane open by the hoop.',choices:[
+    ['Take the open layup',1,'Off the glass and in. Ava clapped. Chloe awarded the backboard one point for helping.'],
+    ['Pass to Quinn and cut in',1,'Quinn passed it right back. You scored from an even easier spot.'],
+    ['Try a half-court heave',0,'The ball landed six feet short. “Very threatening to the floor,” said Adalyn.','Start close, or pass and move into an open spot.']
+   ]},
+   {who:'Blakely',words:'There’s a defender straight ahead, but Phoebe is open on the wing. In unrelated news, my knee just thought it could dribble.',choices:[
+    ['Pass to Phoebe and move',1,'A quick give-and-go opened the middle. You took the return pass and scored.'],
+    ['Change direction into the open lane',1,'One clean change of direction and there was space for your shot. Swish.'],
+    ['Dribble straight into the defender',0,'The ball popped away. Isla rolled it back for another turn.','Move toward the open space, or use a pass.']
+   ]},
+   {who:'Adalyn',words:'Last one. Addy’s got the rebound. Blakely, try getting your feet set before you shoot.',choices:[
+    ['Set your feet, then shoot',1,'The shot brushed the net. Three baskets! The whole bench cheered.'],
+    ['Step closer and aim off the glass',1,'Tap, swish. Chloe held up three fingers and double-checked them just in case.'],
+    ['Throw backwards with your eyes closed',0,'The shot missed the hoop and landed in the ball cart. King Daddy gave the cart a standing ovation.','Face the hoop and give yourself a steady shot.']
+   ]}
+  ],
+  ending:['King Daddy','Three baskets! I brought cocoa for the team. The ball cart did not make the team, but we’re proud of it anyway.'],
+  done:'Three baskets made! You can replay any adventure or roam the kingdom.'
+ }
+};
+function illustrated(id){
+ const q=spotQuests.find(q=>q.id===id);
+ if(q){
+  const p=places.find(p=>p.id===q.place);
+  if(p.id==='court')return baseIllustrated('hoops');
+  if(p.id==='kitchen')return baseIllustrated('icing');
+  if(p.id==='library')return baseIllustrated('library');
+  if(p.id==='town-bakery'||p.id==='town-toys')return townArt(false,p.id==='town-bakery'?'buns':'toys');
+  if(p.region==='greathall')return greatHallArt(false);
+  if(p.region==='woodlands')return woodsMap();
+  if(p.region==='town')return townArt();
+  if(p.region==='castle')return interiorArt();
+  return groundsArt;
+ }
+ return baseIllustrated(id);
+}
+function baseIllustrated(id){
+ if(id==='chimes')return greatHallArt(false);
+ if(id==='buns'||id==='toys')return townArt(false,id);
+ if(id==='library')return interiorArt(true);
+ if(id==='icing')return $('kitchenArt').innerHTML.replaceAll(/\b(wall|floor|glass)\b/g,'icing-$1');
+ if(id==='ludo')return artStart('Snowy woods with a wooden bridge across a narrow creek')+`
+ <rect width="900" height="530" fill="#adbedb"/><circle cx="689" cy="81" r="42" fill="#fff0c6"/>
+ <path d="M0 242 139 124 224 196 350 88 493 200 599 136 753 215 900 144v179H0Z" fill="#8494c0"/>
+ <path d="M0 273Q240 207 477 267t423-14v277H0Z" fill="#cee3e6"/>
+ <path d="M495 530Q372 449 446 368t39-91q-14-20-83-35" fill="none" stroke="#7fb2cb" stroke-width="72"/>
+ <path d="M0 460q144-37 238-23t125 93H0Zm900-38q-165-46-301 108h301z" fill="#e3f0ef"/>
+ <path d="M358 371q102-43 202 0l-3 25q-99-34-196 1z" fill="#ac7d87" stroke="#70566e" stroke-width="3"/>
+ <path d="M359 366q96-40 204-2m-185 4v20m31-30v22m36-28v24m38-23v24m38-20v23m31-11v19" fill="none" stroke="#e3b394" stroke-width="5"/>`
+ +[[41,339,1.5],[112,287,1.8],[167,320,1.5],[210,275,1.25],[283,326,1.52],[337,286,1.18],[608,293,1.28],[666,326,1.37],[744,307,1.67],[813,352,1.82],[867,283,1.45],[65,428,1.34],[844,435,1.43]].map(v=>trees(...v)).join('')
+ +'<g fill="#fff4ed">'+snow+'</g></svg>';
+ return artStart('Outdoor basketball court with a lavender hoop and snowy hills')+`
+ <rect width="900" height="530" fill="#be9fc9"/><circle cx="722" cy="82" r="45" fill="#ffd9a0"/>
+ <path d="M0 255Q123 136 280 223t294-8 326 7v308H0Z" fill="#a2c4c0"/>
+ <path d="M0 335q217-93 468-35t432-29v259H0Z" fill="#92bfb3"/>`
+ +[[31,307,1.23],[96,251,1.08],[162,278,1.0],[214,258,.79],[825,247,1.08],[862,278,1.11]].map(v=>trees(...v)).join('')
+ +`<path d="M48 479 174 306h570l113 173Z" fill="#be818f" stroke="#f8d6b4" stroke-width="6"/>
+ <path d="M452 307v169M122 385h137l-27 63H76m734-63H669l25 63h143" fill="none" stroke="#f9e5c7" stroke-width="4"/>
+ <ellipse cx="451" cy="387" rx="68" ry="36" fill="none" stroke="#f9e5c7" stroke-width="4"/>
+ <path d="M687 395V209" stroke="#705276" stroke-width="14" stroke-linecap="round"/>
+ <rect x="617" y="165" width="111" height="76" rx="8" fill="#f8e2d3" stroke="#745879" stroke-width="5"/>
+ <path d="M645 217v-21h41v21" fill="none" stroke="#a77790" stroke-width="4"/>
+ <path d="m643 225 8 37h31l9-37m-41 2 22 35m12-36-16 36" fill="none" stroke="#f9ebde" stroke-width="3"/>
+ <ellipse cx="668" cy="224" rx="28" ry="7" fill="none" stroke="#a95861" stroke-width="5"/>
+ <circle cx="570" cy="399" r="24" fill="#e99e58" stroke="#8c545c" stroke-width="4"/><path d="M548 400h44m-22-24v45m-13-40q14 9 3 36m23-36q-14 9-3 36" stroke="#8c545c" fill="none" stroke-width="2"/></svg>`;
+}
+function renderSide(){
+ const id=state.active, s=state.side[id], story=stories[id];
+ setMeter('side',s.at,story.goal);
+ const holder=$('adventureChoices'), hint=$('adventureHint');
+ $('adventureActors').innerHTML=sprite(state.hero)+((id==='ludo'&&s.at===story.goal&&state.hero!=='ludo')?dog():'');
+ const option=(text,run,primary=false)=>({text,run,primary});
+ $('adventureScore').textContent=s.at+' / '+story.goal+' '+story.score;
+ hint.classList.toggle('try-again',s.mode==='fail');hint.classList.toggle('completion',s.mode==='done');
+ if(s.mode==='choice'){
+  const stage=(s.route==='ridge'&&story.alternate?.[s.at])||story.steps[s.at];line(stage.who,stage.words);hint.textContent='What will you do?';
+  makeChoices(holder,stage.choices.map(c=>option(c[0],()=>{if(s.mode==='choice'){s.result=c;s.mode=c[1]?'success':'fail';if(c[1]){s.at++;if(c[4])s.route=c[4];}renderSide();}})));
+ }else if(s.mode==='done'){
+  line(...story.ending);hint.textContent=story.done;
+  makeChoices(holder,[option('Play again',()=>{state.side[id]={at:0,mode:'choice'};renderSide();},true)]);
+ }else{
+  line('Narrator',s.result[2]);hint.textContent=s.mode==='fail'?s.result[3]+' Try this checkpoint again.':'Checkpoint complete.';
+  makeChoices(holder,s.mode==='fail'?[option('Try again',()=>{s.mode='choice';renderSide();},true)]:
+   [option(s.at===story.goal?'Finish adventure':'Keep going',()=>{s.mode=s.at===story.goal?'done':'choice';if(s.mode==='done')award(id);renderSide();},true)]);
+ }
+ holder.querySelector('button')?.focus();
+}
+function openMission(id){
+ const info=missionInfo.find(m=>m.id===id), p=places.find(p=>p.id===info.place);
+ if(!isOpen(info)||!isOpen(p))return;
+ state.active=id;
+ if(id==='cookies'){if(state.phase==='done')reset(false);enterKitchen();return;}
+ const story=stories[id];
+ if(!state.side[id]||state.side[id].mode==='done')state.side[id]={at:0,mode:'choice'};
+ screen('adventure');$('adventureTitle').textContent=info.title;$('adventurePlace').textContent=story.place;
+ $('adventureArt').innerHTML=illustrated(id);
+ renderSide();
+}
+$('adventureBack').onclick=()=>backToWorld(state.active);
+
+</script></body></html>
