@@ -1,0 +1,51 @@
+.sparkleberry-project {
+  width: min(100%, 1200px);
+  margin: 0 auto;
+  padding: 1rem clamp(0.65rem, 3vw, 1.75rem) 2rem;
+}
+.sparkleberry-project__heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.sparkleberry-project__heading h1 {
+  font-size: clamp(1.65rem, 5vw, 2.6rem);
+  line-height: 1.12;
+  margin: 0;
+}
+.sparkleberry-project__heading p { margin: 0.4rem 0 0; }
+.sparkleberry-project__launch {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  background: #583c76;
+  color: #fff6e5;
+  font-weight: 700;
+  border: 1px solid #9f83b3;
+  border-radius: 0.65rem;
+  padding: 0.45rem 0.8rem;
+}
+.sparkleberry-project__launch:hover { background: #6c4c8b; color: #fff6e5; }
+.sparkleberry-project__launch:focus-visible { outline: 3px solid #a076c8; outline-offset: 3px; }
+.sparkleberry-project__notice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin: 0.85rem 0 0.7rem;
+  padding: 0.5rem 0.7rem;
+  border-inline-start: 4px solid #b27532;
+  border-radius: 0.25rem;
+  background: #fff0d3;
+  color: #4e3219;
+}
+.sparkleberry-project__game {
+  display: block;
+  width: 100%;
+  height: max(560px, 78vh);
+  height: max(560px, 78dvh);
+  background: #251b42;
+  border: 1px solid #a38bad;
+  border-radius: 0.75rem;
+}
