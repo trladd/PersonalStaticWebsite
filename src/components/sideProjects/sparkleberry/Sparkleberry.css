@@ -49,3 +49,18 @@
   border: 1px solid #a38bad;
   border-radius: 0.75rem;
 }
+
+.sparkleberry-project__about {
+  margin: 0.85rem 0 1rem;
+  max-width: 49rem;
+}
+.sparkleberry-project__about h2 {
+  font-size: clamp(1.2rem, 3vw, 1.5rem);
+  line-height: 1.2;
+  margin: 0 0 0.35rem;
+}
+.sparkleberry-project__about p { margin: 0.35rem 0; line-height: 1.5; }
+.sparkleberry-project__save-note {
+  font-size: 0.92rem;
+  margin-top: 0.6rem !important;
+}

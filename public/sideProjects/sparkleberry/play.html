@@ -12,6 +12,8 @@
 .overview{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.mast-tools{gap:6px}.mast-tools .tag{display:none}.cast-button{min-height:44px;padding:5px 9px;max-width:130px;border-radius:12px;background:#f3dfab;color:#3b244c;border:1px solid #ffe4a8;font-size:.8rem;font-weight:800;line-height:1.16}.cast-button span{display:block;font-size:.72rem;font-weight:600}.choose-dialog{width:min(92vw,450px);max-height:90dvh;box-sizing:border-box;border:2px solid #c09bc4;border-radius:22px;color:#422b57;background:#fff5de;padding:14px;box-shadow:0 15px 70px #1a112f}.choose-dialog::backdrop{background:#19102cd9}.pick-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.pick-head h2{margin:0}.pick-head .quiet{min-width:44px;padding:6px 10px}.choose-dialog .caption{color:#63446d;margin:6px 0 9px}.character-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#ad7cad #f5e6ed;border-radius:15px;position:relative;touch-action:pan-x pan-y}.character-card{flex:0 0 100%;scroll-snap-align:start;text-align:center;min-height:240px;background:radial-gradient(ellipse at 50% 0,#f8eadf,#eacfea);border:1px solid #d7b6ca;border-radius:15px;padding:8px 10px 14px}.character-card h3{font-family:Georgia,serif;font-size:1.45rem;margin:4px 0;color:#4e3262}.character-card p{margin:4px auto 10px;color:#5d4866}.character-card small{font-size:.77rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.pick-sprite svg{width:min(88px,22vw);height:auto;display:block;margin:0 auto}.pick-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:9px}.pick-nav .quiet:disabled{opacity:.42;cursor:default}.pick-nav span{font-weight:900}.choose-dialog button:focus-visible{outline-color:#583872}.hero-token.guest{width:clamp(37px,8vw,66px)}@media(max-width:520px){.overview{grid-template-columns:repeat(2,minmax(0,1fr))}.cast-button{font-size:.72rem;min-width:70px;padding:4px 5px}.cast-button span{font-size:.67rem}.mast-tools{gap:4px}h1{font-size:clamp(1.3rem,5.5vw,1.65rem)}.mast p{font-size:.7rem}.voice{padding:4px 6px}}
 
 .full-toggle{white-space:nowrap}.game-wide .shell{max-width:1440px;padding-inline:clamp(5px,1.4vw,20px)}.game-wide .mast p{display:none}.game-wide .mast{margin-bottom:7px}.game-wide .frame{border-radius:14px}@media(max-width:590px){.full-toggle span{display:none}.full-toggle{min-width:36px;font-size:1rem}.mast-tools{gap:4px}}
+
+.save-tools{margin-top:12px;color:#ffebcb;background:#3a2b53;border:1px solid #8b739d;border-radius:12px;padding:8px 11px}.save-tools summary{cursor:pointer;font-weight:800;min-height:34px;line-height:34px}.save-tools p{margin:5px 0 9px;color:#f3e3f4}.save-tools .quiet{color:#fff4dc}.save-tools .quiet:hover{background:#4d3a62}.save-tools [role=status]{min-height:1.25em;font-weight:700}
 </style></head>
 <body><audio id="speechAudio" preload="none"></audio><main class="shell">
 <header class="mast"><div><p>A playable bedtime story</p><h1>Sparkleberry Kingdom</h1></div><div class="mast-tools"><button class="cast-button" id="changeCharacter" type="button" aria-label="Change character">Character<span id="heroName">Blakely</span></button><button class="voice" id="voiceToggle" aria-pressed="false" type="button">🔇 Voices off</button><button type="button" id="fullToggle" class="voice full-toggle" aria-pressed="false" title="Full screen" aria-label="Full screen">⛶ <span>Full screen</span></button></div></header>
@@ -22,7 +24,10 @@
 <div class="route-top"><h2 id="regionTitle">Castle Grounds</h2><button id="exitRegion" class="quiet" hidden>Back to Castle Grounds</button></div>
 <div class="frame" id="mapFrame"><div id="mapArt"></div><p class="scene-kicker" id="mapKicker">Outdoors</p><div id="pins"></div><div id="token" class="hero-token" aria-hidden="true"></div></div>
 <div class="controls"><p class="legend">Tap the map to walk, or pick a place.</p><div class="row keys" role="group" aria-label="Walk around"><button data-step="up" aria-label="Walk up">▲</button><button data-step="left" aria-label="Walk left">◀</button><button data-step="down" aria-label="Walk down">▼</button><button data-step="right" aria-label="Walk right">▶</button></div></div>
-<div class="panel"><h2 id="placeTitle">Castle Courtyard</h2><p id="placeDesc" aria-live="polite">Pick a princess and go where you like. Head for the castle doors to begin. Something inside smells like gingerbread.</p><div id="mapAction" class="row map-action" hidden></div><div id="missionList" class="mission-list" hidden></div></div><nav id="mapOverview" class="overview" aria-label="Kingdom maps"></nav>
+<div class="panel"><h2 id="placeTitle">Castle Courtyard</h2><p id="placeDesc" aria-live="polite">Pick a princess and go where you like. Head for the castle doors to begin. Something inside smells like gingerbread.</p><div id="mapAction" class="row map-action" hidden></div><div id="missionList" class="mission-list" hidden></div></div><nav id="mapOverview" class="overview" aria-label="Kingdom maps"></nav><details class="save-tools"><summary>Saved progress</summary>
+<p>Completed missions, map unlocks, and your character save in this browser. To move them to another device or the other edition of the game, download a save file, then import it there.</p>
+<div class="row"><button class="quiet" id="exportSave" type="button">Download save</button><button class="quiet" id="loadSave" type="button">Import save</button></div>
+<input type="file" id="importSave" accept=".json,application/json" aria-label="Sparkleberry save file" hidden><p id="saveStatus" role="status"></p></details>
 </section>
 <section id="kitchen" aria-label="Castle Kitchen" hidden><div class="frame" id="kitchenFrame"><div id="kitchenArt"></div><p class="scene-kicker" id="kitchenLabel">Castle kitchen</p><div id="count" class="hud" aria-live="polite">0 / 3 cookies</div><div class="portraits" id="portraits" aria-hidden="true"></div><div id="spots"></div></div>
 <div class="panel"><div class="scene-heading"><h2>The Great Cookie Chase</h2><button class="quiet voiceReplay" id="replayKitchen">🔊 Hear line</button></div><div class="mission-meter"><div class="meter-label"><span>Cookies rescued</span><span id="cookieMeterLabel"></span></div><progress class="meter" id="cookieMeter" aria-label="Cookies rescued" value="0" max="3"></progress></div><p class="dialog" id="dialog" aria-live="polite"></p><p class="small nudge" id="hint"></p><div id="cookieChoices" class="choices" hidden></div><div class="row quest-actions"><div class="row"><button class="go" id="questNext">Start the story</button><button class="quiet" id="back">Back to the kingdom</button></div><button class="quiet replay" id="again" hidden>Play again</button></div></div></section>
@@ -298,11 +303,55 @@ function renderProgress(){
   b.onclick=()=>{if(state.region!==r.id){setRegion(r.id);focusMap();}};atlas.append(b);
  }
 }
-function award(id){
- const fresh=!awards.has(id);
- awards.add(id);try{localStorage.setItem(storageKey,JSON.stringify([...awards]));}catch{}
- renderProgress();return fresh;
+function mergeAwards(ids){
+ // Re-read the last saved awards so an older iframe or tab cannot erase them.
+ for(const id of [...readSave(),...ids])if(missionInfo.some(m=>m.id===id))awards.add(id);
+ try{localStorage.setItem(storageKey,JSON.stringify([...awards]));return true;}catch{return false;}
 }
+function award(id){
+ const fresh=!awards.has(id)&&!readSave().includes(id);
+ mergeAwards([id]);renderProgress();return fresh;
+}
+function refreshLoadedAwards(){
+ const latest=readSave();
+ const changes=latest.some(id=>!awards.has(id));
+ for(const id of latest)awards.add(id);
+ if(changes){
+  if(state.scene==='world'&&state.place)arrive(currentPlaces().find(p=>p.id===state.place));
+  else renderProgress();
+ }
+}
+window.addEventListener('storage',event=>{if(event.key===storageKey)refreshLoadedAwards();});
+window.addEventListener('pageshow',refreshLoadedAwards);
+function makeSave(){
+ return {game:'sparkleberry-kingdom',version:1,completed:[...new Set([...readSave(),...awards])],character:state.hero};
+}
+function loadSave(data){
+ if(!data||data.game!=='sparkleberry-kingdom'||data.version!==1||!Array.isArray(data.completed)||data.completed.length>120||data.completed.some(id=>typeof id!=='string'||id.length>64))throw new Error('Invalid save');
+ const ids=data.completed.filter(id=>missionInfo.some(m=>m.id===id));
+ if(data.completed.length&&!ids.length)throw new Error('Unknown save version');
+ const persistent=mergeAwards(ids);
+ if(characters.some(c=>c.key===data.character))selectHero(data.character);
+ if(state.scene==='world'&&state.place)arrive(currentPlaces().find(p=>p.id===state.place));
+ else renderProgress();
+ return {persistent,completed:awards.size};
+}
+$('exportSave').onclick=()=>{
+ const blob=new Blob([JSON.stringify(makeSave(),null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='sparkleberry-save.json';document.body.append(a);a.click();a.remove();
+ window.setTimeout(()=>URL.revokeObjectURL(url),30000);
+ $('saveStatus').textContent='Save file ready. Import it in the game you want to move to.';
+};
+$('loadSave').onclick=()=>$('importSave').click();
+$('importSave').onchange=async event=>{
+ const file=event.target.files?.[0];event.target.value='';if(!file)return;
+ try{
+  if(file.size>16384)throw new Error('Save file too large');
+  const {persistent,completed}=loadSave(JSON.parse(await file.text()));
+  $('saveStatus').textContent=persistent?'Save imported. '+completed+' missions complete.':'Save loaded for this visit, but this browser is blocking permanent storage.';
+ }catch{$('saveStatus').textContent='That wasn’t a Sparkleberry save file. Your progress hasn’t changed.';}
+};
 function interiorArt(scene=false){
  const room=(x,y,w,h,fill)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="12" fill="'+fill+'" stroke="#775477" stroke-width="7"/>';
  if(scene)return artStart('Castle library with bookshelves, copper lamps and a tall window')+`
